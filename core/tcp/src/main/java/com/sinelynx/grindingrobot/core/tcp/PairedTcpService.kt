@@ -65,6 +65,7 @@ class PairedTcpService internal constructor(private val runtime: ChannelRuntime,
     private var target: SlLink.ControlCommand? = null
     private var requireNeutral = false
     private var lastManualSent = 0L
+    private var lastQueuedManualTarget: SlLink.ControlCommand? = null
     @Volatile private var lastAckTrace = 0L
     @Volatile private var foregroundAt = 0L
     init {
@@ -91,14 +92,9 @@ class PairedTcpService internal constructor(private val runtime: ChannelRuntime,
                     val oldestPending = peer.manualAcks.values.minOfOrNull { it.sentAt }
                     if (oldestPending != null && current - oldestPending >= 1000) {
                         drop(peer, "遥控确认超时")
-                    } else if (current - lastManualSent >= 100) {
+                    } else {
                         synchronized(targetLock) {
-                            target?.let { command ->
-                                val bytes = SlMessageBuilder.buildControlCommandRaw(command.toByteArray(), 0x10u)
-                                if (peer.enqueue(Outbound(bytes, manualEpoch = epoch.get(), manualRevision = revision.get()))) {
-                                    lastManualSent = current
-                                }
-                            }
+                            if (peer.current()) enqueueManualTarget(peer, current, renew = true)
                         }
                     }
                 }
@@ -447,6 +443,7 @@ class PairedTcpService internal constructor(private val runtime: ChannelRuntime,
         val peer = controlPeer
         if (stop) {
             target = null
+            lastQueuedManualTarget = null
             epoch.incrementAndGet()
             requireNeutral = false
             return@synchronized peer?.takeIf { it.ready }?.enqueue(
@@ -455,13 +452,35 @@ class PairedTcpService internal constructor(private val runtime: ChannelRuntime,
         if (peer?.ready != true) return@synchronized false
         if (!foreground || now() - mainPulseAt >= 300 || requireNeutral) return@synchronized false
         target = SlLink.ControlCommand.parseFrom(bytes.copyOfRange(15, bytes.size - 3))
-        revision.incrementAndGet()
+        enqueueManualTarget(peer, now(), renew = false)
         true
+    }
+
+    // Call under targetLock. Send the first input immediately, coalesce drag
+    // changes to at most 20 Hz, and renew an unchanged command at 10 Hz.
+    private fun enqueueManualTarget(peer: Peer, timestamp: Long, renew: Boolean) {
+        val command = target ?: return
+        val previous = lastQueuedManualTarget
+        val elapsed = timestamp - lastManualSent
+        if (previous != null) {
+            if (command == previous && (!renew || elapsed < 100)) return
+            if (command != previous && elapsed < 50) return
+        }
+        // With delayed ACKs, return to the original renewal rate rather than
+        // filling the confirmation budget with intermediate drag positions.
+        val pendingAcks = peer.manualAcks.size
+        if (pendingAcks >= 11 || (pendingAcks >= 2 && elapsed < 100 && previous != null)) return
+        val bytes = SlMessageBuilder.buildControlCommandRaw(command.toByteArray(), 0x10u)
+        if (peer.enqueue(Outbound(bytes, manualEpoch = epoch.get(), manualRevision = revision.incrementAndGet()))) {
+            lastQueuedManualTarget = command
+            lastManualSent = timestamp
+        }
     }
     private fun cancelManual(reason: String, expectedEpoch: Long? = null) = synchronized(targetLock) {
         if (expectedEpoch != null && expectedEpoch != epoch.get()) return@synchronized
         if (target == null) return@synchronized
         target = null
+        lastQueuedManualTarget = null
         requireNeutral = true
         runtime.trace("manual_cancel reason=$reason ${diagnostic(controlPeer)}")
         epoch.incrementAndGet()

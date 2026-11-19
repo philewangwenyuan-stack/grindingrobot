@@ -22,10 +22,11 @@ class PairedTcpServiceTest {
         private val timer = Executors.newSingleThreadScheduledExecutor { Thread(it).apply { isDaemon = true } }
         @Volatile var mainAlive = true
         @Volatile var pulse: (() -> Unit)? = null
+        @Volatile var fixedTimeMs: Long? = null
         val traces = CopyOnWriteArrayList<String>()
         override fun trace(message: String) { traces.add(message) }
         init { timer.scheduleAtFixedRate({ if (mainAlive) pulse?.invoke() }, 0, 50, java.util.concurrent.TimeUnit.MILLISECONDS) }
-        override fun now() = System.nanoTime() / 1_000_000
+        override fun now() = fixedTimeMs ?: (System.nanoTime() / 1_000_000)
         override fun startMainPulse(pulse: () -> Unit) { this.pulse = pulse }
         override fun stopMainPulse() { pulse = null }
         override fun observeNetwork(available: () -> Unit) {}
@@ -179,6 +180,29 @@ class PairedTcpServiceTest {
                 assertTrue("ACK latency must not stretch wire renewal: $intervals",
                     intervals.all { it < 280 })
                 assertTrue(service.isControlReady())
+            } finally { service.release() }
+        }
+    }
+
+    @Test fun changedTargetCanSendBeforeRenewalAndStopInvalidatesDeferredInput() {
+        Board().use { board ->
+            val runtime = Runtime()
+            val service = paired(board, runtime)
+            try {
+                val start = runtime.now()
+                runtime.fixedTimeMs = start
+                assertTrue(service.sendManualData(command(1f), false))
+                until { board.movements().contains(1f) }
+                runtime.fixedTimeMs = start + 50
+                assertTrue(service.sendManualData(command(0.5f), false))
+                until { board.movements().contains(0.5f) }
+                assertTrue(service.sendManualData(command(0.25f), false))
+                assertTrue(service.sendManualData(command(0f), true))
+                until { board.movements().lastOrNull() == 0f }
+                runtime.fixedTimeMs = start + 150
+                assertTrue(service.sendManualData(command(0.75f), false))
+                until { board.movements().lastOrNull() == 0.75f }
+                assertEquals(listOf(1f, 0.5f, 0f, 0.75f), board.movements())
             } finally { service.release() }
         }
     }
