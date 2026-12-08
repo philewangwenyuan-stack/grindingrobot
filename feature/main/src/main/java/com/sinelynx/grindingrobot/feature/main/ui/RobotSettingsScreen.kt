@@ -73,6 +73,8 @@ import com.sinelynx.grindingrobot.feature.main.ui.component.ConfirmOverlayDialog
 import com.sinelynx.grindingrobot.feature.main.ui.component.DownloadProgressDialog
 import com.sinelynx.grindingrobot.feature.main.ui.component.UpdateAvailableDialog
 import com.sinelynx.grindingrobot.feature.main.viewmodel.ClearCacheCategory
+import com.sinelynx.grindingrobot.feature.main.viewmodel.LogArchiveViewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.sinelynx.grindingrobot.feature.main.viewmodel.BaseLaserField
 import com.sinelynx.grindingrobot.feature.main.viewmodel.FootprintPointUi
 import com.sinelynx.grindingrobot.feature.main.viewmodel.PathPlanningSettingsUiState
@@ -91,6 +93,7 @@ private enum class SettingsMenuItem(val label: String) {
     SystemStatus("系统状态"),
     SystemUpgrade("系统升级"),
     ClearCache("清除缓存"),
+    LogArchive("日志管理"),
     RobotConfig("机器设置"),
     NavigationConfig("导航参数"),
     PathPlanning("路径规划")
@@ -256,6 +259,11 @@ private fun RobotSettingsContent(
                         .fillMaxHeight()
                 )
             }
+
+            SettingsMenuItem.LogArchive -> {
+                val logArchiveViewModel: LogArchiveViewModel = hiltViewModel()
+                LogArchiveScreen(logArchiveViewModel, Modifier.weight(1f).fillMaxHeight())
+            }
         }
     }
 
@@ -317,6 +325,12 @@ private fun SettingsMenuPanel(
             text = SettingsMenuItem.ClearCache.label,
             selected = selectedItem == SettingsMenuItem.ClearCache,
             onClick = { onItemSelected(SettingsMenuItem.ClearCache) }
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        SettingsMenuButton(
+            text = SettingsMenuItem.LogArchive.label,
+            selected = selectedItem == SettingsMenuItem.LogArchive,
+            onClick = { onItemSelected(SettingsMenuItem.LogArchive) }
         )
         Spacer(modifier = Modifier.height(18.dp))
 

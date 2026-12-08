@@ -11,16 +11,20 @@ import com.sinelynx.grindingrobot.core.model.state.TaskExecutionHistoryPayload
 import com.sinelynx.grindingrobot.core.model.state.TaskSchedulerStream
 import com.sinelynx.grindingrobot.core.util.log.LogUtils
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import sl_link.SlLink
+import sl_link.SlMessageBuilder
 import sl_link.SlLink.ControlCommand
 import sl_link.SlLink.MapEditCommand
 import java.time.LocalTime
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -215,8 +219,9 @@ class TcpManager @Inject constructor(
     )
 
     // 记录最后一次连接参数
-    private var lastHost: String? = null
-    private var lastPort: Int? = null
+    @Volatile private var lastHost: String? = null
+    @Volatile private var lastPort: Int? = null
+    private val logRequests = ConcurrentHashMap<String, CompletableDeferred<SlLink.LogArchiveResponse>>()
 
     init {
         slLinkManager.setOnRadarMapSyncResponse {
@@ -229,6 +234,11 @@ class TcpManager @Inject constructor(
         // 设置回调
         tcpService.setCallback(object : PairedTcpService.Callback {
             override fun onFrameReceived(frame: sl_link.SlFrame, arrivalMonotonicS: Double, controlChannel: Boolean) {
+                if (!controlChannel && frame.msgId.toInt() == SlLink.MessageId.MSG_ID_LOG_ARCHIVE_RESPONSE_VALUE) {
+                    val reply = runCatching { SlLink.LogArchiveResponse.parseFrom(frame.payload) }.getOrNull()
+                    if (reply != null) logRequests[reply.requestId]?.complete(reply)
+                    return
+                }
                 slLinkManager.handleParsedFrame(frame, arrivalMonotonicS, controlChannel)
             }
             override fun onControlConnectionChanged(ready: Boolean) {
@@ -300,6 +310,32 @@ class TcpManager @Inject constructor(
      */
     fun getConnectionStateFlow(): StateFlow<ConnectionState> {
         return tcpService.connectionState
+    }
+
+    fun logArchiveEndpoint(): String? = lastHost?.let { "$it:$lastPort" }
+
+    suspend fun requestLogArchive(
+        endpoint: String,
+        request: SlLink.LogArchiveRequest.Builder
+    ): SlLink.LogArchiveResponse {
+        if (endpoint != logArchiveEndpoint() || !isConnected()) throw IOException("设备连接不可用")
+        val id = UUID.randomUUID().toString()
+        val response = CompletableDeferred<SlLink.LogArchiveResponse>()
+        logRequests[id] = response
+        try {
+            val frame = SlMessageBuilder.buildFrame(
+                SlLink.MessageId.MSG_ID_LOG_ARCHIVE_REQUEST_VALUE.toUShort(),
+                request.setRequestId(id).build().toByteArray(),
+                dstId = 0x10u,
+                compId = 0x00u
+            )
+            if (!tcpService.sendData(frame, null)) throw IOException("日志请求未发送")
+            return withTimeoutOrNull(5_000) { response.await() }
+                ?.takeIf { endpoint == logArchiveEndpoint() }
+                ?: throw IOException("日志请求超时或设备已切换")
+        } finally {
+            logRequests.remove(id)
+        }
     }
 
     /**

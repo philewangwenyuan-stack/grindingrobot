@@ -338,6 +338,14 @@ public final class SlLink {
      * <code>MSG_ID_MAP_DRAFT_RESPONSE = 1341;</code>
      */
     MSG_ID_MAP_DRAFT_RESPONSE(1341),
+    /**
+     * <code>MSG_ID_LOG_ARCHIVE_REQUEST = 1342;</code>
+     */
+    MSG_ID_LOG_ARCHIVE_REQUEST(1342),
+    /**
+     * <code>MSG_ID_LOG_ARCHIVE_RESPONSE = 1343;</code>
+     */
+    MSG_ID_LOG_ARCHIVE_RESPONSE(1343),
     UNRECOGNIZED(-1),
     ;
 
@@ -657,6 +665,14 @@ public final class SlLink {
      * <code>MSG_ID_MAP_DRAFT_RESPONSE = 1341;</code>
      */
     public static final int MSG_ID_MAP_DRAFT_RESPONSE_VALUE = 1341;
+    /**
+     * <code>MSG_ID_LOG_ARCHIVE_REQUEST = 1342;</code>
+     */
+    public static final int MSG_ID_LOG_ARCHIVE_REQUEST_VALUE = 1342;
+    /**
+     * <code>MSG_ID_LOG_ARCHIVE_RESPONSE = 1343;</code>
+     */
+    public static final int MSG_ID_LOG_ARCHIVE_RESPONSE_VALUE = 1343;
 
 
     public final int getNumber() {
@@ -762,6 +778,8 @@ public final class SlLink {
         case 1339: return MSG_ID_DRAWING_DRAFT_RESPONSE;
         case 1340: return MSG_ID_MAP_DRAFT_REQUEST;
         case 1341: return MSG_ID_MAP_DRAFT_RESPONSE;
+        case 1342: return MSG_ID_LOG_ARCHIVE_REQUEST;
+        case 1343: return MSG_ID_LOG_ARCHIVE_RESPONSE;
         default: return null;
       }
     }
@@ -3937,6 +3955,137 @@ public final class SlLink {
     }
 
     // @@protoc_insertion_point(enum_scope:sl_link.MapDraftOperation)
+  }
+
+  /**
+   * <pre>
+   * Log exports are read-only requests on the authenticated data channel.
+   * All offsets and sizes are bytes. Start is inclusive and end is exclusive.
+   * </pre>
+   *
+   * Protobuf enum {@code sl_link.LogArchiveOperation}
+   */
+  public enum LogArchiveOperation
+      implements com.google.protobuf.ProtocolMessageEnum {
+    /**
+     * <code>LOG_ARCHIVE_LIST = 0;</code>
+     */
+    LOG_ARCHIVE_LIST(0),
+    /**
+     * <code>LOG_ARCHIVE_PREPARE = 1;</code>
+     */
+    LOG_ARCHIVE_PREPARE(1),
+    /**
+     * <code>LOG_ARCHIVE_READ = 2;</code>
+     */
+    LOG_ARCHIVE_READ(2),
+    /**
+     * <code>LOG_ARCHIVE_RELEASE = 3;</code>
+     */
+    LOG_ARCHIVE_RELEASE(3),
+    UNRECOGNIZED(-1),
+    ;
+
+    /**
+     * <code>LOG_ARCHIVE_LIST = 0;</code>
+     */
+    public static final int LOG_ARCHIVE_LIST_VALUE = 0;
+    /**
+     * <code>LOG_ARCHIVE_PREPARE = 1;</code>
+     */
+    public static final int LOG_ARCHIVE_PREPARE_VALUE = 1;
+    /**
+     * <code>LOG_ARCHIVE_READ = 2;</code>
+     */
+    public static final int LOG_ARCHIVE_READ_VALUE = 2;
+    /**
+     * <code>LOG_ARCHIVE_RELEASE = 3;</code>
+     */
+    public static final int LOG_ARCHIVE_RELEASE_VALUE = 3;
+
+
+    public final int getNumber() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalArgumentException(
+            "Can't get the number of an unknown enum value.");
+      }
+      return value;
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     * @deprecated Use {@link #forNumber(int)} instead.
+     */
+    @java.lang.Deprecated
+    public static LogArchiveOperation valueOf(int value) {
+      return forNumber(value);
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     */
+    public static LogArchiveOperation forNumber(int value) {
+      switch (value) {
+        case 0: return LOG_ARCHIVE_LIST;
+        case 1: return LOG_ARCHIVE_PREPARE;
+        case 2: return LOG_ARCHIVE_READ;
+        case 3: return LOG_ARCHIVE_RELEASE;
+        default: return null;
+      }
+    }
+
+    public static com.google.protobuf.Internal.EnumLiteMap<LogArchiveOperation>
+        internalGetValueMap() {
+      return internalValueMap;
+    }
+    private static final com.google.protobuf.Internal.EnumLiteMap<
+        LogArchiveOperation> internalValueMap =
+          new com.google.protobuf.Internal.EnumLiteMap<LogArchiveOperation>() {
+            public LogArchiveOperation findValueByNumber(int number) {
+              return LogArchiveOperation.forNumber(number);
+            }
+          };
+
+    public final com.google.protobuf.Descriptors.EnumValueDescriptor
+        getValueDescriptor() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalStateException(
+            "Can't get the descriptor of an unrecognized enum value.");
+      }
+      return getDescriptor().getValues().get(ordinal());
+    }
+    public final com.google.protobuf.Descriptors.EnumDescriptor
+        getDescriptorForType() {
+      return getDescriptor();
+    }
+    public static final com.google.protobuf.Descriptors.EnumDescriptor
+        getDescriptor() {
+      return sl_link.SlLink.getDescriptor().getEnumTypes().get(25);
+    }
+
+    private static final LogArchiveOperation[] VALUES = values();
+
+    public static LogArchiveOperation valueOf(
+        com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+      if (desc.getType() != getDescriptor()) {
+        throw new java.lang.IllegalArgumentException(
+          "EnumValueDescriptor is not for this type.");
+      }
+      if (desc.getIndex() == -1) {
+        return UNRECOGNIZED;
+      }
+      return VALUES[desc.getIndex()];
+    }
+
+    private final int value;
+
+    private LogArchiveOperation(int value) {
+      this.value = value;
+    }
+
+    // @@protoc_insertion_point(enum_scope:sl_link.LogArchiveOperation)
   }
 
   public interface WifiConfigOrBuilder extends
@@ -142177,6 +142326,4751 @@ public final class SlLink {
 
   }
 
+  public interface LogArchiveRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:sl_link.LogArchiveRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>.sl_link.LogArchiveOperation operation = 1;</code>
+     * @return The enum numeric value on the wire for operation.
+     */
+    int getOperationValue();
+    /**
+     * <code>.sl_link.LogArchiveOperation operation = 1;</code>
+     * @return The operation.
+     */
+    sl_link.SlLink.LogArchiveOperation getOperation();
+
+    /**
+     * <code>uint64 start_ms = 2;</code>
+     * @return The startMs.
+     */
+    long getStartMs();
+
+    /**
+     * <code>uint64 end_ms = 3;</code>
+     * @return The endMs.
+     */
+    long getEndMs();
+
+    /**
+     * <code>string archive_id = 4;</code>
+     * @return The archiveId.
+     */
+    java.lang.String getArchiveId();
+    /**
+     * <code>string archive_id = 4;</code>
+     * @return The bytes for archiveId.
+     */
+    com.google.protobuf.ByteString
+        getArchiveIdBytes();
+
+    /**
+     * <code>string export_id = 5;</code>
+     * @return The exportId.
+     */
+    java.lang.String getExportId();
+    /**
+     * <code>string export_id = 5;</code>
+     * @return The bytes for exportId.
+     */
+    com.google.protobuf.ByteString
+        getExportIdBytes();
+
+    /**
+     * <code>uint64 offset = 6;</code>
+     * @return The offset.
+     */
+    long getOffset();
+
+    /**
+     * <code>uint32 page_offset = 7;</code>
+     * @return The pageOffset.
+     */
+    int getPageOffset();
+
+    /**
+     * <code>string request_id = 8;</code>
+     * @return The requestId.
+     */
+    java.lang.String getRequestId();
+    /**
+     * <code>string request_id = 8;</code>
+     * @return The bytes for requestId.
+     */
+    com.google.protobuf.ByteString
+        getRequestIdBytes();
+  }
+  /**
+   * Protobuf type {@code sl_link.LogArchiveRequest}
+   */
+  public static final class LogArchiveRequest extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:sl_link.LogArchiveRequest)
+      LogArchiveRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use LogArchiveRequest.newBuilder() to construct.
+    private LogArchiveRequest(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private LogArchiveRequest() {
+      operation_ = 0;
+      archiveId_ = "";
+      exportId_ = "";
+      requestId_ = "";
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new LogArchiveRequest();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return sl_link.SlLink.internal_static_sl_link_LogArchiveRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return sl_link.SlLink.internal_static_sl_link_LogArchiveRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              sl_link.SlLink.LogArchiveRequest.class, sl_link.SlLink.LogArchiveRequest.Builder.class);
+    }
+
+    public static final int OPERATION_FIELD_NUMBER = 1;
+    private int operation_ = 0;
+    /**
+     * <code>.sl_link.LogArchiveOperation operation = 1;</code>
+     * @return The enum numeric value on the wire for operation.
+     */
+    @java.lang.Override public int getOperationValue() {
+      return operation_;
+    }
+    /**
+     * <code>.sl_link.LogArchiveOperation operation = 1;</code>
+     * @return The operation.
+     */
+    @java.lang.Override public sl_link.SlLink.LogArchiveOperation getOperation() {
+      sl_link.SlLink.LogArchiveOperation result = sl_link.SlLink.LogArchiveOperation.forNumber(operation_);
+      return result == null ? sl_link.SlLink.LogArchiveOperation.UNRECOGNIZED : result;
+    }
+
+    public static final int START_MS_FIELD_NUMBER = 2;
+    private long startMs_ = 0L;
+    /**
+     * <code>uint64 start_ms = 2;</code>
+     * @return The startMs.
+     */
+    @java.lang.Override
+    public long getStartMs() {
+      return startMs_;
+    }
+
+    public static final int END_MS_FIELD_NUMBER = 3;
+    private long endMs_ = 0L;
+    /**
+     * <code>uint64 end_ms = 3;</code>
+     * @return The endMs.
+     */
+    @java.lang.Override
+    public long getEndMs() {
+      return endMs_;
+    }
+
+    public static final int ARCHIVE_ID_FIELD_NUMBER = 4;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object archiveId_ = "";
+    /**
+     * <code>string archive_id = 4;</code>
+     * @return The archiveId.
+     */
+    @java.lang.Override
+    public java.lang.String getArchiveId() {
+      java.lang.Object ref = archiveId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        archiveId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string archive_id = 4;</code>
+     * @return The bytes for archiveId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getArchiveIdBytes() {
+      java.lang.Object ref = archiveId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        archiveId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int EXPORT_ID_FIELD_NUMBER = 5;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object exportId_ = "";
+    /**
+     * <code>string export_id = 5;</code>
+     * @return The exportId.
+     */
+    @java.lang.Override
+    public java.lang.String getExportId() {
+      java.lang.Object ref = exportId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        exportId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string export_id = 5;</code>
+     * @return The bytes for exportId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getExportIdBytes() {
+      java.lang.Object ref = exportId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        exportId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int OFFSET_FIELD_NUMBER = 6;
+    private long offset_ = 0L;
+    /**
+     * <code>uint64 offset = 6;</code>
+     * @return The offset.
+     */
+    @java.lang.Override
+    public long getOffset() {
+      return offset_;
+    }
+
+    public static final int PAGE_OFFSET_FIELD_NUMBER = 7;
+    private int pageOffset_ = 0;
+    /**
+     * <code>uint32 page_offset = 7;</code>
+     * @return The pageOffset.
+     */
+    @java.lang.Override
+    public int getPageOffset() {
+      return pageOffset_;
+    }
+
+    public static final int REQUEST_ID_FIELD_NUMBER = 8;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object requestId_ = "";
+    /**
+     * <code>string request_id = 8;</code>
+     * @return The requestId.
+     */
+    @java.lang.Override
+    public java.lang.String getRequestId() {
+      java.lang.Object ref = requestId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        requestId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string request_id = 8;</code>
+     * @return The bytes for requestId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getRequestIdBytes() {
+      java.lang.Object ref = requestId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        requestId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (operation_ != sl_link.SlLink.LogArchiveOperation.LOG_ARCHIVE_LIST.getNumber()) {
+        output.writeEnum(1, operation_);
+      }
+      if (startMs_ != 0L) {
+        output.writeUInt64(2, startMs_);
+      }
+      if (endMs_ != 0L) {
+        output.writeUInt64(3, endMs_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(archiveId_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 4, archiveId_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(exportId_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 5, exportId_);
+      }
+      if (offset_ != 0L) {
+        output.writeUInt64(6, offset_);
+      }
+      if (pageOffset_ != 0) {
+        output.writeUInt32(7, pageOffset_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(requestId_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 8, requestId_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (operation_ != sl_link.SlLink.LogArchiveOperation.LOG_ARCHIVE_LIST.getNumber()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(1, operation_);
+      }
+      if (startMs_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(2, startMs_);
+      }
+      if (endMs_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(3, endMs_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(archiveId_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(4, archiveId_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(exportId_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(5, exportId_);
+      }
+      if (offset_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(6, offset_);
+      }
+      if (pageOffset_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(7, pageOffset_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(requestId_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(8, requestId_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof sl_link.SlLink.LogArchiveRequest)) {
+        return super.equals(obj);
+      }
+      sl_link.SlLink.LogArchiveRequest other = (sl_link.SlLink.LogArchiveRequest) obj;
+
+      if (operation_ != other.operation_) return false;
+      if (getStartMs()
+          != other.getStartMs()) return false;
+      if (getEndMs()
+          != other.getEndMs()) return false;
+      if (!getArchiveId()
+          .equals(other.getArchiveId())) return false;
+      if (!getExportId()
+          .equals(other.getExportId())) return false;
+      if (getOffset()
+          != other.getOffset()) return false;
+      if (getPageOffset()
+          != other.getPageOffset()) return false;
+      if (!getRequestId()
+          .equals(other.getRequestId())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + OPERATION_FIELD_NUMBER;
+      hash = (53 * hash) + operation_;
+      hash = (37 * hash) + START_MS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getStartMs());
+      hash = (37 * hash) + END_MS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getEndMs());
+      hash = (37 * hash) + ARCHIVE_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getArchiveId().hashCode();
+      hash = (37 * hash) + EXPORT_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getExportId().hashCode();
+      hash = (37 * hash) + OFFSET_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getOffset());
+      hash = (37 * hash) + PAGE_OFFSET_FIELD_NUMBER;
+      hash = (53 * hash) + getPageOffset();
+      hash = (37 * hash) + REQUEST_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getRequestId().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static sl_link.SlLink.LogArchiveRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static sl_link.SlLink.LogArchiveRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static sl_link.SlLink.LogArchiveRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static sl_link.SlLink.LogArchiveRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static sl_link.SlLink.LogArchiveRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static sl_link.SlLink.LogArchiveRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static sl_link.SlLink.LogArchiveRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static sl_link.SlLink.LogArchiveRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static sl_link.SlLink.LogArchiveRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static sl_link.SlLink.LogArchiveRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static sl_link.SlLink.LogArchiveRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static sl_link.SlLink.LogArchiveRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(sl_link.SlLink.LogArchiveRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code sl_link.LogArchiveRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:sl_link.LogArchiveRequest)
+        sl_link.SlLink.LogArchiveRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return sl_link.SlLink.internal_static_sl_link_LogArchiveRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return sl_link.SlLink.internal_static_sl_link_LogArchiveRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                sl_link.SlLink.LogArchiveRequest.class, sl_link.SlLink.LogArchiveRequest.Builder.class);
+      }
+
+      // Construct using sl_link.SlLink.LogArchiveRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        operation_ = 0;
+        startMs_ = 0L;
+        endMs_ = 0L;
+        archiveId_ = "";
+        exportId_ = "";
+        offset_ = 0L;
+        pageOffset_ = 0;
+        requestId_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return sl_link.SlLink.internal_static_sl_link_LogArchiveRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public sl_link.SlLink.LogArchiveRequest getDefaultInstanceForType() {
+        return sl_link.SlLink.LogArchiveRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public sl_link.SlLink.LogArchiveRequest build() {
+        sl_link.SlLink.LogArchiveRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public sl_link.SlLink.LogArchiveRequest buildPartial() {
+        sl_link.SlLink.LogArchiveRequest result = new sl_link.SlLink.LogArchiveRequest(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(sl_link.SlLink.LogArchiveRequest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.operation_ = operation_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.startMs_ = startMs_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.endMs_ = endMs_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.archiveId_ = archiveId_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.exportId_ = exportId_;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.offset_ = offset_;
+        }
+        if (((from_bitField0_ & 0x00000040) != 0)) {
+          result.pageOffset_ = pageOffset_;
+        }
+        if (((from_bitField0_ & 0x00000080) != 0)) {
+          result.requestId_ = requestId_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof sl_link.SlLink.LogArchiveRequest) {
+          return mergeFrom((sl_link.SlLink.LogArchiveRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(sl_link.SlLink.LogArchiveRequest other) {
+        if (other == sl_link.SlLink.LogArchiveRequest.getDefaultInstance()) return this;
+        if (other.operation_ != 0) {
+          setOperationValue(other.getOperationValue());
+        }
+        if (other.getStartMs() != 0L) {
+          setStartMs(other.getStartMs());
+        }
+        if (other.getEndMs() != 0L) {
+          setEndMs(other.getEndMs());
+        }
+        if (!other.getArchiveId().isEmpty()) {
+          archiveId_ = other.archiveId_;
+          bitField0_ |= 0x00000008;
+          onChanged();
+        }
+        if (!other.getExportId().isEmpty()) {
+          exportId_ = other.exportId_;
+          bitField0_ |= 0x00000010;
+          onChanged();
+        }
+        if (other.getOffset() != 0L) {
+          setOffset(other.getOffset());
+        }
+        if (other.getPageOffset() != 0) {
+          setPageOffset(other.getPageOffset());
+        }
+        if (!other.getRequestId().isEmpty()) {
+          requestId_ = other.requestId_;
+          bitField0_ |= 0x00000080;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                operation_ = input.readEnum();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              case 16: {
+                startMs_ = input.readUInt64();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              case 24: {
+                endMs_ = input.readUInt64();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
+              case 34: {
+                archiveId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 34
+              case 42: {
+                exportId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 42
+              case 48: {
+                offset_ = input.readUInt64();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 48
+              case 56: {
+                pageOffset_ = input.readUInt32();
+                bitField0_ |= 0x00000040;
+                break;
+              } // case 56
+              case 66: {
+                requestId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000080;
+                break;
+              } // case 66
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private int operation_ = 0;
+      /**
+       * <code>.sl_link.LogArchiveOperation operation = 1;</code>
+       * @return The enum numeric value on the wire for operation.
+       */
+      @java.lang.Override public int getOperationValue() {
+        return operation_;
+      }
+      /**
+       * <code>.sl_link.LogArchiveOperation operation = 1;</code>
+       * @param value The enum numeric value on the wire for operation to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOperationValue(int value) {
+        operation_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.sl_link.LogArchiveOperation operation = 1;</code>
+       * @return The operation.
+       */
+      @java.lang.Override
+      public sl_link.SlLink.LogArchiveOperation getOperation() {
+        sl_link.SlLink.LogArchiveOperation result = sl_link.SlLink.LogArchiveOperation.forNumber(operation_);
+        return result == null ? sl_link.SlLink.LogArchiveOperation.UNRECOGNIZED : result;
+      }
+      /**
+       * <code>.sl_link.LogArchiveOperation operation = 1;</code>
+       * @param value The operation to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOperation(sl_link.SlLink.LogArchiveOperation value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000001;
+        operation_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.sl_link.LogArchiveOperation operation = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearOperation() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        operation_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private long startMs_ ;
+      /**
+       * <code>uint64 start_ms = 2;</code>
+       * @return The startMs.
+       */
+      @java.lang.Override
+      public long getStartMs() {
+        return startMs_;
+      }
+      /**
+       * <code>uint64 start_ms = 2;</code>
+       * @param value The startMs to set.
+       * @return This builder for chaining.
+       */
+      public Builder setStartMs(long value) {
+
+        startMs_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint64 start_ms = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearStartMs() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        startMs_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long endMs_ ;
+      /**
+       * <code>uint64 end_ms = 3;</code>
+       * @return The endMs.
+       */
+      @java.lang.Override
+      public long getEndMs() {
+        return endMs_;
+      }
+      /**
+       * <code>uint64 end_ms = 3;</code>
+       * @param value The endMs to set.
+       * @return This builder for chaining.
+       */
+      public Builder setEndMs(long value) {
+
+        endMs_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint64 end_ms = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearEndMs() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        endMs_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object archiveId_ = "";
+      /**
+       * <code>string archive_id = 4;</code>
+       * @return The archiveId.
+       */
+      public java.lang.String getArchiveId() {
+        java.lang.Object ref = archiveId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          archiveId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string archive_id = 4;</code>
+       * @return The bytes for archiveId.
+       */
+      public com.google.protobuf.ByteString
+          getArchiveIdBytes() {
+        java.lang.Object ref = archiveId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          archiveId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string archive_id = 4;</code>
+       * @param value The archiveId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setArchiveId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        archiveId_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string archive_id = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearArchiveId() {
+        archiveId_ = getDefaultInstance().getArchiveId();
+        bitField0_ = (bitField0_ & ~0x00000008);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string archive_id = 4;</code>
+       * @param value The bytes for archiveId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setArchiveIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        archiveId_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object exportId_ = "";
+      /**
+       * <code>string export_id = 5;</code>
+       * @return The exportId.
+       */
+      public java.lang.String getExportId() {
+        java.lang.Object ref = exportId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          exportId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string export_id = 5;</code>
+       * @return The bytes for exportId.
+       */
+      public com.google.protobuf.ByteString
+          getExportIdBytes() {
+        java.lang.Object ref = exportId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          exportId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string export_id = 5;</code>
+       * @param value The exportId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setExportId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        exportId_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string export_id = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearExportId() {
+        exportId_ = getDefaultInstance().getExportId();
+        bitField0_ = (bitField0_ & ~0x00000010);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string export_id = 5;</code>
+       * @param value The bytes for exportId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setExportIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        exportId_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+
+      private long offset_ ;
+      /**
+       * <code>uint64 offset = 6;</code>
+       * @return The offset.
+       */
+      @java.lang.Override
+      public long getOffset() {
+        return offset_;
+      }
+      /**
+       * <code>uint64 offset = 6;</code>
+       * @param value The offset to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOffset(long value) {
+
+        offset_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint64 offset = 6;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearOffset() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        offset_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int pageOffset_ ;
+      /**
+       * <code>uint32 page_offset = 7;</code>
+       * @return The pageOffset.
+       */
+      @java.lang.Override
+      public int getPageOffset() {
+        return pageOffset_;
+      }
+      /**
+       * <code>uint32 page_offset = 7;</code>
+       * @param value The pageOffset to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPageOffset(int value) {
+
+        pageOffset_ = value;
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 page_offset = 7;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPageOffset() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        pageOffset_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object requestId_ = "";
+      /**
+       * <code>string request_id = 8;</code>
+       * @return The requestId.
+       */
+      public java.lang.String getRequestId() {
+        java.lang.Object ref = requestId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          requestId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string request_id = 8;</code>
+       * @return The bytes for requestId.
+       */
+      public com.google.protobuf.ByteString
+          getRequestIdBytes() {
+        java.lang.Object ref = requestId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          requestId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string request_id = 8;</code>
+       * @param value The requestId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRequestId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        requestId_ = value;
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string request_id = 8;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRequestId() {
+        requestId_ = getDefaultInstance().getRequestId();
+        bitField0_ = (bitField0_ & ~0x00000080);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string request_id = 8;</code>
+       * @param value The bytes for requestId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRequestIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        requestId_ = value;
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:sl_link.LogArchiveRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:sl_link.LogArchiveRequest)
+    private static final sl_link.SlLink.LogArchiveRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new sl_link.SlLink.LogArchiveRequest();
+    }
+
+    public static sl_link.SlLink.LogArchiveRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<LogArchiveRequest>
+        PARSER = new com.google.protobuf.AbstractParser<LogArchiveRequest>() {
+      @java.lang.Override
+      public LogArchiveRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<LogArchiveRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<LogArchiveRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public sl_link.SlLink.LogArchiveRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface LogArchiveEntryOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:sl_link.LogArchiveEntry)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string archive_id = 1;</code>
+     * @return The archiveId.
+     */
+    java.lang.String getArchiveId();
+    /**
+     * <code>string archive_id = 1;</code>
+     * @return The bytes for archiveId.
+     */
+    com.google.protobuf.ByteString
+        getArchiveIdBytes();
+
+    /**
+     * <code>string name = 2;</code>
+     * @return The name.
+     */
+    java.lang.String getName();
+    /**
+     * <code>string name = 2;</code>
+     * @return The bytes for name.
+     */
+    com.google.protobuf.ByteString
+        getNameBytes();
+
+    /**
+     * <code>uint64 started_at_ms = 3;</code>
+     * @return The startedAtMs.
+     */
+    long getStartedAtMs();
+
+    /**
+     * <code>bool active = 4;</code>
+     * @return The active.
+     */
+    boolean getActive();
+
+    /**
+     * <code>uint64 original_bytes = 5;</code>
+     * @return The originalBytes.
+     */
+    long getOriginalBytes();
+  }
+  /**
+   * Protobuf type {@code sl_link.LogArchiveEntry}
+   */
+  public static final class LogArchiveEntry extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:sl_link.LogArchiveEntry)
+      LogArchiveEntryOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use LogArchiveEntry.newBuilder() to construct.
+    private LogArchiveEntry(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private LogArchiveEntry() {
+      archiveId_ = "";
+      name_ = "";
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new LogArchiveEntry();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return sl_link.SlLink.internal_static_sl_link_LogArchiveEntry_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return sl_link.SlLink.internal_static_sl_link_LogArchiveEntry_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              sl_link.SlLink.LogArchiveEntry.class, sl_link.SlLink.LogArchiveEntry.Builder.class);
+    }
+
+    public static final int ARCHIVE_ID_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object archiveId_ = "";
+    /**
+     * <code>string archive_id = 1;</code>
+     * @return The archiveId.
+     */
+    @java.lang.Override
+    public java.lang.String getArchiveId() {
+      java.lang.Object ref = archiveId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        archiveId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string archive_id = 1;</code>
+     * @return The bytes for archiveId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getArchiveIdBytes() {
+      java.lang.Object ref = archiveId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        archiveId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int NAME_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object name_ = "";
+    /**
+     * <code>string name = 2;</code>
+     * @return The name.
+     */
+    @java.lang.Override
+    public java.lang.String getName() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        name_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string name = 2;</code>
+     * @return The bytes for name.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getNameBytes() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        name_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int STARTED_AT_MS_FIELD_NUMBER = 3;
+    private long startedAtMs_ = 0L;
+    /**
+     * <code>uint64 started_at_ms = 3;</code>
+     * @return The startedAtMs.
+     */
+    @java.lang.Override
+    public long getStartedAtMs() {
+      return startedAtMs_;
+    }
+
+    public static final int ACTIVE_FIELD_NUMBER = 4;
+    private boolean active_ = false;
+    /**
+     * <code>bool active = 4;</code>
+     * @return The active.
+     */
+    @java.lang.Override
+    public boolean getActive() {
+      return active_;
+    }
+
+    public static final int ORIGINAL_BYTES_FIELD_NUMBER = 5;
+    private long originalBytes_ = 0L;
+    /**
+     * <code>uint64 original_bytes = 5;</code>
+     * @return The originalBytes.
+     */
+    @java.lang.Override
+    public long getOriginalBytes() {
+      return originalBytes_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(archiveId_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, archiveId_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 2, name_);
+      }
+      if (startedAtMs_ != 0L) {
+        output.writeUInt64(3, startedAtMs_);
+      }
+      if (active_ != false) {
+        output.writeBool(4, active_);
+      }
+      if (originalBytes_ != 0L) {
+        output.writeUInt64(5, originalBytes_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(archiveId_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, archiveId_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(name_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, name_);
+      }
+      if (startedAtMs_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(3, startedAtMs_);
+      }
+      if (active_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(4, active_);
+      }
+      if (originalBytes_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(5, originalBytes_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof sl_link.SlLink.LogArchiveEntry)) {
+        return super.equals(obj);
+      }
+      sl_link.SlLink.LogArchiveEntry other = (sl_link.SlLink.LogArchiveEntry) obj;
+
+      if (!getArchiveId()
+          .equals(other.getArchiveId())) return false;
+      if (!getName()
+          .equals(other.getName())) return false;
+      if (getStartedAtMs()
+          != other.getStartedAtMs()) return false;
+      if (getActive()
+          != other.getActive()) return false;
+      if (getOriginalBytes()
+          != other.getOriginalBytes()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + ARCHIVE_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getArchiveId().hashCode();
+      hash = (37 * hash) + NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getName().hashCode();
+      hash = (37 * hash) + STARTED_AT_MS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getStartedAtMs());
+      hash = (37 * hash) + ACTIVE_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getActive());
+      hash = (37 * hash) + ORIGINAL_BYTES_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getOriginalBytes());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static sl_link.SlLink.LogArchiveEntry parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static sl_link.SlLink.LogArchiveEntry parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static sl_link.SlLink.LogArchiveEntry parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static sl_link.SlLink.LogArchiveEntry parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static sl_link.SlLink.LogArchiveEntry parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static sl_link.SlLink.LogArchiveEntry parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static sl_link.SlLink.LogArchiveEntry parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static sl_link.SlLink.LogArchiveEntry parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static sl_link.SlLink.LogArchiveEntry parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static sl_link.SlLink.LogArchiveEntry parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static sl_link.SlLink.LogArchiveEntry parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static sl_link.SlLink.LogArchiveEntry parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(sl_link.SlLink.LogArchiveEntry prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code sl_link.LogArchiveEntry}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:sl_link.LogArchiveEntry)
+        sl_link.SlLink.LogArchiveEntryOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return sl_link.SlLink.internal_static_sl_link_LogArchiveEntry_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return sl_link.SlLink.internal_static_sl_link_LogArchiveEntry_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                sl_link.SlLink.LogArchiveEntry.class, sl_link.SlLink.LogArchiveEntry.Builder.class);
+      }
+
+      // Construct using sl_link.SlLink.LogArchiveEntry.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        archiveId_ = "";
+        name_ = "";
+        startedAtMs_ = 0L;
+        active_ = false;
+        originalBytes_ = 0L;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return sl_link.SlLink.internal_static_sl_link_LogArchiveEntry_descriptor;
+      }
+
+      @java.lang.Override
+      public sl_link.SlLink.LogArchiveEntry getDefaultInstanceForType() {
+        return sl_link.SlLink.LogArchiveEntry.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public sl_link.SlLink.LogArchiveEntry build() {
+        sl_link.SlLink.LogArchiveEntry result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public sl_link.SlLink.LogArchiveEntry buildPartial() {
+        sl_link.SlLink.LogArchiveEntry result = new sl_link.SlLink.LogArchiveEntry(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(sl_link.SlLink.LogArchiveEntry result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.archiveId_ = archiveId_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.name_ = name_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.startedAtMs_ = startedAtMs_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.active_ = active_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.originalBytes_ = originalBytes_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof sl_link.SlLink.LogArchiveEntry) {
+          return mergeFrom((sl_link.SlLink.LogArchiveEntry)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(sl_link.SlLink.LogArchiveEntry other) {
+        if (other == sl_link.SlLink.LogArchiveEntry.getDefaultInstance()) return this;
+        if (!other.getArchiveId().isEmpty()) {
+          archiveId_ = other.archiveId_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getName().isEmpty()) {
+          name_ = other.name_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        if (other.getStartedAtMs() != 0L) {
+          setStartedAtMs(other.getStartedAtMs());
+        }
+        if (other.getActive() != false) {
+          setActive(other.getActive());
+        }
+        if (other.getOriginalBytes() != 0L) {
+          setOriginalBytes(other.getOriginalBytes());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                archiveId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                name_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 24: {
+                startedAtMs_ = input.readUInt64();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
+              case 32: {
+                active_ = input.readBool();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 32
+              case 40: {
+                originalBytes_ = input.readUInt64();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 40
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object archiveId_ = "";
+      /**
+       * <code>string archive_id = 1;</code>
+       * @return The archiveId.
+       */
+      public java.lang.String getArchiveId() {
+        java.lang.Object ref = archiveId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          archiveId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string archive_id = 1;</code>
+       * @return The bytes for archiveId.
+       */
+      public com.google.protobuf.ByteString
+          getArchiveIdBytes() {
+        java.lang.Object ref = archiveId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          archiveId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string archive_id = 1;</code>
+       * @param value The archiveId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setArchiveId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        archiveId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string archive_id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearArchiveId() {
+        archiveId_ = getDefaultInstance().getArchiveId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string archive_id = 1;</code>
+       * @param value The bytes for archiveId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setArchiveIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        archiveId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object name_ = "";
+      /**
+       * <code>string name = 2;</code>
+       * @return The name.
+       */
+      public java.lang.String getName() {
+        java.lang.Object ref = name_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          name_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string name = 2;</code>
+       * @return The bytes for name.
+       */
+      public com.google.protobuf.ByteString
+          getNameBytes() {
+        java.lang.Object ref = name_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          name_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string name = 2;</code>
+       * @param value The name to set.
+       * @return This builder for chaining.
+       */
+      public Builder setName(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        name_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string name = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearName() {
+        name_ = getDefaultInstance().getName();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string name = 2;</code>
+       * @param value The bytes for name to set.
+       * @return This builder for chaining.
+       */
+      public Builder setNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        name_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private long startedAtMs_ ;
+      /**
+       * <code>uint64 started_at_ms = 3;</code>
+       * @return The startedAtMs.
+       */
+      @java.lang.Override
+      public long getStartedAtMs() {
+        return startedAtMs_;
+      }
+      /**
+       * <code>uint64 started_at_ms = 3;</code>
+       * @param value The startedAtMs to set.
+       * @return This builder for chaining.
+       */
+      public Builder setStartedAtMs(long value) {
+
+        startedAtMs_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint64 started_at_ms = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearStartedAtMs() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        startedAtMs_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private boolean active_ ;
+      /**
+       * <code>bool active = 4;</code>
+       * @return The active.
+       */
+      @java.lang.Override
+      public boolean getActive() {
+        return active_;
+      }
+      /**
+       * <code>bool active = 4;</code>
+       * @param value The active to set.
+       * @return This builder for chaining.
+       */
+      public Builder setActive(boolean value) {
+
+        active_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bool active = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearActive() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        active_ = false;
+        onChanged();
+        return this;
+      }
+
+      private long originalBytes_ ;
+      /**
+       * <code>uint64 original_bytes = 5;</code>
+       * @return The originalBytes.
+       */
+      @java.lang.Override
+      public long getOriginalBytes() {
+        return originalBytes_;
+      }
+      /**
+       * <code>uint64 original_bytes = 5;</code>
+       * @param value The originalBytes to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOriginalBytes(long value) {
+
+        originalBytes_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint64 original_bytes = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearOriginalBytes() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        originalBytes_ = 0L;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:sl_link.LogArchiveEntry)
+    }
+
+    // @@protoc_insertion_point(class_scope:sl_link.LogArchiveEntry)
+    private static final sl_link.SlLink.LogArchiveEntry DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new sl_link.SlLink.LogArchiveEntry();
+    }
+
+    public static sl_link.SlLink.LogArchiveEntry getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<LogArchiveEntry>
+        PARSER = new com.google.protobuf.AbstractParser<LogArchiveEntry>() {
+      @java.lang.Override
+      public LogArchiveEntry parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<LogArchiveEntry> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<LogArchiveEntry> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public sl_link.SlLink.LogArchiveEntry getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface LogArchiveResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:sl_link.LogArchiveResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>.sl_link.ResultCode result = 1;</code>
+     * @return The enum numeric value on the wire for result.
+     */
+    int getResultValue();
+    /**
+     * <code>.sl_link.ResultCode result = 1;</code>
+     * @return The result.
+     */
+    sl_link.SlLink.ResultCode getResult();
+
+    /**
+     * <code>string message = 2;</code>
+     * @return The message.
+     */
+    java.lang.String getMessage();
+    /**
+     * <code>string message = 2;</code>
+     * @return The bytes for message.
+     */
+    com.google.protobuf.ByteString
+        getMessageBytes();
+
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+     */
+    java.util.List<sl_link.SlLink.LogArchiveEntry>
+        getEntriesList();
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+     */
+    sl_link.SlLink.LogArchiveEntry getEntries(int index);
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+     */
+    int getEntriesCount();
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+     */
+    java.util.List<? extends sl_link.SlLink.LogArchiveEntryOrBuilder>
+        getEntriesOrBuilderList();
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+     */
+    sl_link.SlLink.LogArchiveEntryOrBuilder getEntriesOrBuilder(
+        int index);
+
+    /**
+     * <code>uint32 next_page_offset = 4;</code>
+     * @return The nextPageOffset.
+     */
+    int getNextPageOffset();
+
+    /**
+     * <code>uint32 archive_count = 5;</code>
+     * @return The archiveCount.
+     */
+    int getArchiveCount();
+
+    /**
+     * <code>uint64 used_bytes = 6;</code>
+     * @return The usedBytes.
+     */
+    long getUsedBytes();
+
+    /**
+     * <code>uint32 retention_count = 7;</code>
+     * @return The retentionCount.
+     */
+    int getRetentionCount();
+
+    /**
+     * <code>uint64 retention_bytes = 8;</code>
+     * @return The retentionBytes.
+     */
+    long getRetentionBytes();
+
+    /**
+     * <code>string export_id = 9;</code>
+     * @return The exportId.
+     */
+    java.lang.String getExportId();
+    /**
+     * <code>string export_id = 9;</code>
+     * @return The bytes for exportId.
+     */
+    com.google.protobuf.ByteString
+        getExportIdBytes();
+
+    /**
+     * <code>string file_name = 10;</code>
+     * @return The fileName.
+     */
+    java.lang.String getFileName();
+    /**
+     * <code>string file_name = 10;</code>
+     * @return The bytes for fileName.
+     */
+    com.google.protobuf.ByteString
+        getFileNameBytes();
+
+    /**
+     * <code>uint64 size_bytes = 11;</code>
+     * @return The sizeBytes.
+     */
+    long getSizeBytes();
+
+    /**
+     * <code>string sha256 = 12;</code>
+     * @return The sha256.
+     */
+    java.lang.String getSha256();
+    /**
+     * <code>string sha256 = 12;</code>
+     * @return The bytes for sha256.
+     */
+    com.google.protobuf.ByteString
+        getSha256Bytes();
+
+    /**
+     * <code>uint64 offset = 13;</code>
+     * @return The offset.
+     */
+    long getOffset();
+
+    /**
+     * <code>bytes data = 14;</code>
+     * @return The data.
+     */
+    com.google.protobuf.ByteString getData();
+
+    /**
+     * <code>string request_id = 15;</code>
+     * @return The requestId.
+     */
+    java.lang.String getRequestId();
+    /**
+     * <code>string request_id = 15;</code>
+     * @return The bytes for requestId.
+     */
+    com.google.protobuf.ByteString
+        getRequestIdBytes();
+
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+     */
+    java.util.List<sl_link.SlLink.LogArchiveEntry>
+        getActiveEntriesList();
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+     */
+    sl_link.SlLink.LogArchiveEntry getActiveEntries(int index);
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+     */
+    int getActiveEntriesCount();
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+     */
+    java.util.List<? extends sl_link.SlLink.LogArchiveEntryOrBuilder>
+        getActiveEntriesOrBuilderList();
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+     */
+    sl_link.SlLink.LogArchiveEntryOrBuilder getActiveEntriesOrBuilder(
+        int index);
+  }
+  /**
+   * Protobuf type {@code sl_link.LogArchiveResponse}
+   */
+  public static final class LogArchiveResponse extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:sl_link.LogArchiveResponse)
+      LogArchiveResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use LogArchiveResponse.newBuilder() to construct.
+    private LogArchiveResponse(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private LogArchiveResponse() {
+      result_ = 0;
+      message_ = "";
+      entries_ = java.util.Collections.emptyList();
+      exportId_ = "";
+      fileName_ = "";
+      sha256_ = "";
+      data_ = com.google.protobuf.ByteString.EMPTY;
+      requestId_ = "";
+      activeEntries_ = java.util.Collections.emptyList();
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new LogArchiveResponse();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return sl_link.SlLink.internal_static_sl_link_LogArchiveResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return sl_link.SlLink.internal_static_sl_link_LogArchiveResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              sl_link.SlLink.LogArchiveResponse.class, sl_link.SlLink.LogArchiveResponse.Builder.class);
+    }
+
+    public static final int RESULT_FIELD_NUMBER = 1;
+    private int result_ = 0;
+    /**
+     * <code>.sl_link.ResultCode result = 1;</code>
+     * @return The enum numeric value on the wire for result.
+     */
+    @java.lang.Override public int getResultValue() {
+      return result_;
+    }
+    /**
+     * <code>.sl_link.ResultCode result = 1;</code>
+     * @return The result.
+     */
+    @java.lang.Override public sl_link.SlLink.ResultCode getResult() {
+      sl_link.SlLink.ResultCode result = sl_link.SlLink.ResultCode.forNumber(result_);
+      return result == null ? sl_link.SlLink.ResultCode.UNRECOGNIZED : result;
+    }
+
+    public static final int MESSAGE_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object message_ = "";
+    /**
+     * <code>string message = 2;</code>
+     * @return The message.
+     */
+    @java.lang.Override
+    public java.lang.String getMessage() {
+      java.lang.Object ref = message_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        message_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string message = 2;</code>
+     * @return The bytes for message.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getMessageBytes() {
+      java.lang.Object ref = message_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        message_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int ENTRIES_FIELD_NUMBER = 3;
+    @SuppressWarnings("serial")
+    private java.util.List<sl_link.SlLink.LogArchiveEntry> entries_;
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+     */
+    @java.lang.Override
+    public java.util.List<sl_link.SlLink.LogArchiveEntry> getEntriesList() {
+      return entries_;
+    }
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends sl_link.SlLink.LogArchiveEntryOrBuilder>
+        getEntriesOrBuilderList() {
+      return entries_;
+    }
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+     */
+    @java.lang.Override
+    public int getEntriesCount() {
+      return entries_.size();
+    }
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+     */
+    @java.lang.Override
+    public sl_link.SlLink.LogArchiveEntry getEntries(int index) {
+      return entries_.get(index);
+    }
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+     */
+    @java.lang.Override
+    public sl_link.SlLink.LogArchiveEntryOrBuilder getEntriesOrBuilder(
+        int index) {
+      return entries_.get(index);
+    }
+
+    public static final int NEXT_PAGE_OFFSET_FIELD_NUMBER = 4;
+    private int nextPageOffset_ = 0;
+    /**
+     * <code>uint32 next_page_offset = 4;</code>
+     * @return The nextPageOffset.
+     */
+    @java.lang.Override
+    public int getNextPageOffset() {
+      return nextPageOffset_;
+    }
+
+    public static final int ARCHIVE_COUNT_FIELD_NUMBER = 5;
+    private int archiveCount_ = 0;
+    /**
+     * <code>uint32 archive_count = 5;</code>
+     * @return The archiveCount.
+     */
+    @java.lang.Override
+    public int getArchiveCount() {
+      return archiveCount_;
+    }
+
+    public static final int USED_BYTES_FIELD_NUMBER = 6;
+    private long usedBytes_ = 0L;
+    /**
+     * <code>uint64 used_bytes = 6;</code>
+     * @return The usedBytes.
+     */
+    @java.lang.Override
+    public long getUsedBytes() {
+      return usedBytes_;
+    }
+
+    public static final int RETENTION_COUNT_FIELD_NUMBER = 7;
+    private int retentionCount_ = 0;
+    /**
+     * <code>uint32 retention_count = 7;</code>
+     * @return The retentionCount.
+     */
+    @java.lang.Override
+    public int getRetentionCount() {
+      return retentionCount_;
+    }
+
+    public static final int RETENTION_BYTES_FIELD_NUMBER = 8;
+    private long retentionBytes_ = 0L;
+    /**
+     * <code>uint64 retention_bytes = 8;</code>
+     * @return The retentionBytes.
+     */
+    @java.lang.Override
+    public long getRetentionBytes() {
+      return retentionBytes_;
+    }
+
+    public static final int EXPORT_ID_FIELD_NUMBER = 9;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object exportId_ = "";
+    /**
+     * <code>string export_id = 9;</code>
+     * @return The exportId.
+     */
+    @java.lang.Override
+    public java.lang.String getExportId() {
+      java.lang.Object ref = exportId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        exportId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string export_id = 9;</code>
+     * @return The bytes for exportId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getExportIdBytes() {
+      java.lang.Object ref = exportId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        exportId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int FILE_NAME_FIELD_NUMBER = 10;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object fileName_ = "";
+    /**
+     * <code>string file_name = 10;</code>
+     * @return The fileName.
+     */
+    @java.lang.Override
+    public java.lang.String getFileName() {
+      java.lang.Object ref = fileName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        fileName_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string file_name = 10;</code>
+     * @return The bytes for fileName.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getFileNameBytes() {
+      java.lang.Object ref = fileName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        fileName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int SIZE_BYTES_FIELD_NUMBER = 11;
+    private long sizeBytes_ = 0L;
+    /**
+     * <code>uint64 size_bytes = 11;</code>
+     * @return The sizeBytes.
+     */
+    @java.lang.Override
+    public long getSizeBytes() {
+      return sizeBytes_;
+    }
+
+    public static final int SHA256_FIELD_NUMBER = 12;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object sha256_ = "";
+    /**
+     * <code>string sha256 = 12;</code>
+     * @return The sha256.
+     */
+    @java.lang.Override
+    public java.lang.String getSha256() {
+      java.lang.Object ref = sha256_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        sha256_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string sha256 = 12;</code>
+     * @return The bytes for sha256.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getSha256Bytes() {
+      java.lang.Object ref = sha256_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        sha256_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int OFFSET_FIELD_NUMBER = 13;
+    private long offset_ = 0L;
+    /**
+     * <code>uint64 offset = 13;</code>
+     * @return The offset.
+     */
+    @java.lang.Override
+    public long getOffset() {
+      return offset_;
+    }
+
+    public static final int DATA_FIELD_NUMBER = 14;
+    private com.google.protobuf.ByteString data_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes data = 14;</code>
+     * @return The data.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getData() {
+      return data_;
+    }
+
+    public static final int REQUEST_ID_FIELD_NUMBER = 15;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object requestId_ = "";
+    /**
+     * <code>string request_id = 15;</code>
+     * @return The requestId.
+     */
+    @java.lang.Override
+    public java.lang.String getRequestId() {
+      java.lang.Object ref = requestId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        requestId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string request_id = 15;</code>
+     * @return The bytes for requestId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getRequestIdBytes() {
+      java.lang.Object ref = requestId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        requestId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int ACTIVE_ENTRIES_FIELD_NUMBER = 16;
+    @SuppressWarnings("serial")
+    private java.util.List<sl_link.SlLink.LogArchiveEntry> activeEntries_;
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+     */
+    @java.lang.Override
+    public java.util.List<sl_link.SlLink.LogArchiveEntry> getActiveEntriesList() {
+      return activeEntries_;
+    }
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends sl_link.SlLink.LogArchiveEntryOrBuilder>
+        getActiveEntriesOrBuilderList() {
+      return activeEntries_;
+    }
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+     */
+    @java.lang.Override
+    public int getActiveEntriesCount() {
+      return activeEntries_.size();
+    }
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+     */
+    @java.lang.Override
+    public sl_link.SlLink.LogArchiveEntry getActiveEntries(int index) {
+      return activeEntries_.get(index);
+    }
+    /**
+     * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+     */
+    @java.lang.Override
+    public sl_link.SlLink.LogArchiveEntryOrBuilder getActiveEntriesOrBuilder(
+        int index) {
+      return activeEntries_.get(index);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (result_ != sl_link.SlLink.ResultCode.RESULT_SUCCESS.getNumber()) {
+        output.writeEnum(1, result_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(message_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 2, message_);
+      }
+      for (int i = 0; i < entries_.size(); i++) {
+        output.writeMessage(3, entries_.get(i));
+      }
+      if (nextPageOffset_ != 0) {
+        output.writeUInt32(4, nextPageOffset_);
+      }
+      if (archiveCount_ != 0) {
+        output.writeUInt32(5, archiveCount_);
+      }
+      if (usedBytes_ != 0L) {
+        output.writeUInt64(6, usedBytes_);
+      }
+      if (retentionCount_ != 0) {
+        output.writeUInt32(7, retentionCount_);
+      }
+      if (retentionBytes_ != 0L) {
+        output.writeUInt64(8, retentionBytes_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(exportId_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 9, exportId_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(fileName_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 10, fileName_);
+      }
+      if (sizeBytes_ != 0L) {
+        output.writeUInt64(11, sizeBytes_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(sha256_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 12, sha256_);
+      }
+      if (offset_ != 0L) {
+        output.writeUInt64(13, offset_);
+      }
+      if (!data_.isEmpty()) {
+        output.writeBytes(14, data_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(requestId_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 15, requestId_);
+      }
+      for (int i = 0; i < activeEntries_.size(); i++) {
+        output.writeMessage(16, activeEntries_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (result_ != sl_link.SlLink.ResultCode.RESULT_SUCCESS.getNumber()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(1, result_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(message_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, message_);
+      }
+      for (int i = 0; i < entries_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, entries_.get(i));
+      }
+      if (nextPageOffset_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(4, nextPageOffset_);
+      }
+      if (archiveCount_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(5, archiveCount_);
+      }
+      if (usedBytes_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(6, usedBytes_);
+      }
+      if (retentionCount_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(7, retentionCount_);
+      }
+      if (retentionBytes_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(8, retentionBytes_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(exportId_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(9, exportId_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(fileName_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(10, fileName_);
+      }
+      if (sizeBytes_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(11, sizeBytes_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(sha256_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(12, sha256_);
+      }
+      if (offset_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(13, offset_);
+      }
+      if (!data_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(14, data_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(requestId_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(15, requestId_);
+      }
+      for (int i = 0; i < activeEntries_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(16, activeEntries_.get(i));
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof sl_link.SlLink.LogArchiveResponse)) {
+        return super.equals(obj);
+      }
+      sl_link.SlLink.LogArchiveResponse other = (sl_link.SlLink.LogArchiveResponse) obj;
+
+      if (result_ != other.result_) return false;
+      if (!getMessage()
+          .equals(other.getMessage())) return false;
+      if (!getEntriesList()
+          .equals(other.getEntriesList())) return false;
+      if (getNextPageOffset()
+          != other.getNextPageOffset()) return false;
+      if (getArchiveCount()
+          != other.getArchiveCount()) return false;
+      if (getUsedBytes()
+          != other.getUsedBytes()) return false;
+      if (getRetentionCount()
+          != other.getRetentionCount()) return false;
+      if (getRetentionBytes()
+          != other.getRetentionBytes()) return false;
+      if (!getExportId()
+          .equals(other.getExportId())) return false;
+      if (!getFileName()
+          .equals(other.getFileName())) return false;
+      if (getSizeBytes()
+          != other.getSizeBytes()) return false;
+      if (!getSha256()
+          .equals(other.getSha256())) return false;
+      if (getOffset()
+          != other.getOffset()) return false;
+      if (!getData()
+          .equals(other.getData())) return false;
+      if (!getRequestId()
+          .equals(other.getRequestId())) return false;
+      if (!getActiveEntriesList()
+          .equals(other.getActiveEntriesList())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + RESULT_FIELD_NUMBER;
+      hash = (53 * hash) + result_;
+      hash = (37 * hash) + MESSAGE_FIELD_NUMBER;
+      hash = (53 * hash) + getMessage().hashCode();
+      if (getEntriesCount() > 0) {
+        hash = (37 * hash) + ENTRIES_FIELD_NUMBER;
+        hash = (53 * hash) + getEntriesList().hashCode();
+      }
+      hash = (37 * hash) + NEXT_PAGE_OFFSET_FIELD_NUMBER;
+      hash = (53 * hash) + getNextPageOffset();
+      hash = (37 * hash) + ARCHIVE_COUNT_FIELD_NUMBER;
+      hash = (53 * hash) + getArchiveCount();
+      hash = (37 * hash) + USED_BYTES_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getUsedBytes());
+      hash = (37 * hash) + RETENTION_COUNT_FIELD_NUMBER;
+      hash = (53 * hash) + getRetentionCount();
+      hash = (37 * hash) + RETENTION_BYTES_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getRetentionBytes());
+      hash = (37 * hash) + EXPORT_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getExportId().hashCode();
+      hash = (37 * hash) + FILE_NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getFileName().hashCode();
+      hash = (37 * hash) + SIZE_BYTES_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getSizeBytes());
+      hash = (37 * hash) + SHA256_FIELD_NUMBER;
+      hash = (53 * hash) + getSha256().hashCode();
+      hash = (37 * hash) + OFFSET_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getOffset());
+      hash = (37 * hash) + DATA_FIELD_NUMBER;
+      hash = (53 * hash) + getData().hashCode();
+      hash = (37 * hash) + REQUEST_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getRequestId().hashCode();
+      if (getActiveEntriesCount() > 0) {
+        hash = (37 * hash) + ACTIVE_ENTRIES_FIELD_NUMBER;
+        hash = (53 * hash) + getActiveEntriesList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static sl_link.SlLink.LogArchiveResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static sl_link.SlLink.LogArchiveResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static sl_link.SlLink.LogArchiveResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static sl_link.SlLink.LogArchiveResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static sl_link.SlLink.LogArchiveResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static sl_link.SlLink.LogArchiveResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static sl_link.SlLink.LogArchiveResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static sl_link.SlLink.LogArchiveResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static sl_link.SlLink.LogArchiveResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static sl_link.SlLink.LogArchiveResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static sl_link.SlLink.LogArchiveResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static sl_link.SlLink.LogArchiveResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(sl_link.SlLink.LogArchiveResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code sl_link.LogArchiveResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:sl_link.LogArchiveResponse)
+        sl_link.SlLink.LogArchiveResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return sl_link.SlLink.internal_static_sl_link_LogArchiveResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return sl_link.SlLink.internal_static_sl_link_LogArchiveResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                sl_link.SlLink.LogArchiveResponse.class, sl_link.SlLink.LogArchiveResponse.Builder.class);
+      }
+
+      // Construct using sl_link.SlLink.LogArchiveResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        result_ = 0;
+        message_ = "";
+        if (entriesBuilder_ == null) {
+          entries_ = java.util.Collections.emptyList();
+        } else {
+          entries_ = null;
+          entriesBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
+        nextPageOffset_ = 0;
+        archiveCount_ = 0;
+        usedBytes_ = 0L;
+        retentionCount_ = 0;
+        retentionBytes_ = 0L;
+        exportId_ = "";
+        fileName_ = "";
+        sizeBytes_ = 0L;
+        sha256_ = "";
+        offset_ = 0L;
+        data_ = com.google.protobuf.ByteString.EMPTY;
+        requestId_ = "";
+        if (activeEntriesBuilder_ == null) {
+          activeEntries_ = java.util.Collections.emptyList();
+        } else {
+          activeEntries_ = null;
+          activeEntriesBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00008000);
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return sl_link.SlLink.internal_static_sl_link_LogArchiveResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public sl_link.SlLink.LogArchiveResponse getDefaultInstanceForType() {
+        return sl_link.SlLink.LogArchiveResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public sl_link.SlLink.LogArchiveResponse build() {
+        sl_link.SlLink.LogArchiveResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public sl_link.SlLink.LogArchiveResponse buildPartial() {
+        sl_link.SlLink.LogArchiveResponse result = new sl_link.SlLink.LogArchiveResponse(this);
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(sl_link.SlLink.LogArchiveResponse result) {
+        if (entriesBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) != 0)) {
+            entries_ = java.util.Collections.unmodifiableList(entries_);
+            bitField0_ = (bitField0_ & ~0x00000004);
+          }
+          result.entries_ = entries_;
+        } else {
+          result.entries_ = entriesBuilder_.build();
+        }
+        if (activeEntriesBuilder_ == null) {
+          if (((bitField0_ & 0x00008000) != 0)) {
+            activeEntries_ = java.util.Collections.unmodifiableList(activeEntries_);
+            bitField0_ = (bitField0_ & ~0x00008000);
+          }
+          result.activeEntries_ = activeEntries_;
+        } else {
+          result.activeEntries_ = activeEntriesBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(sl_link.SlLink.LogArchiveResponse result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.result_ = result_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.message_ = message_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.nextPageOffset_ = nextPageOffset_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.archiveCount_ = archiveCount_;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.usedBytes_ = usedBytes_;
+        }
+        if (((from_bitField0_ & 0x00000040) != 0)) {
+          result.retentionCount_ = retentionCount_;
+        }
+        if (((from_bitField0_ & 0x00000080) != 0)) {
+          result.retentionBytes_ = retentionBytes_;
+        }
+        if (((from_bitField0_ & 0x00000100) != 0)) {
+          result.exportId_ = exportId_;
+        }
+        if (((from_bitField0_ & 0x00000200) != 0)) {
+          result.fileName_ = fileName_;
+        }
+        if (((from_bitField0_ & 0x00000400) != 0)) {
+          result.sizeBytes_ = sizeBytes_;
+        }
+        if (((from_bitField0_ & 0x00000800) != 0)) {
+          result.sha256_ = sha256_;
+        }
+        if (((from_bitField0_ & 0x00001000) != 0)) {
+          result.offset_ = offset_;
+        }
+        if (((from_bitField0_ & 0x00002000) != 0)) {
+          result.data_ = data_;
+        }
+        if (((from_bitField0_ & 0x00004000) != 0)) {
+          result.requestId_ = requestId_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof sl_link.SlLink.LogArchiveResponse) {
+          return mergeFrom((sl_link.SlLink.LogArchiveResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(sl_link.SlLink.LogArchiveResponse other) {
+        if (other == sl_link.SlLink.LogArchiveResponse.getDefaultInstance()) return this;
+        if (other.result_ != 0) {
+          setResultValue(other.getResultValue());
+        }
+        if (!other.getMessage().isEmpty()) {
+          message_ = other.message_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        if (entriesBuilder_ == null) {
+          if (!other.entries_.isEmpty()) {
+            if (entries_.isEmpty()) {
+              entries_ = other.entries_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+            } else {
+              ensureEntriesIsMutable();
+              entries_.addAll(other.entries_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.entries_.isEmpty()) {
+            if (entriesBuilder_.isEmpty()) {
+              entriesBuilder_.dispose();
+              entriesBuilder_ = null;
+              entries_ = other.entries_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+              entriesBuilder_ =
+                com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
+                   getEntriesFieldBuilder() : null;
+            } else {
+              entriesBuilder_.addAllMessages(other.entries_);
+            }
+          }
+        }
+        if (other.getNextPageOffset() != 0) {
+          setNextPageOffset(other.getNextPageOffset());
+        }
+        if (other.getArchiveCount() != 0) {
+          setArchiveCount(other.getArchiveCount());
+        }
+        if (other.getUsedBytes() != 0L) {
+          setUsedBytes(other.getUsedBytes());
+        }
+        if (other.getRetentionCount() != 0) {
+          setRetentionCount(other.getRetentionCount());
+        }
+        if (other.getRetentionBytes() != 0L) {
+          setRetentionBytes(other.getRetentionBytes());
+        }
+        if (!other.getExportId().isEmpty()) {
+          exportId_ = other.exportId_;
+          bitField0_ |= 0x00000100;
+          onChanged();
+        }
+        if (!other.getFileName().isEmpty()) {
+          fileName_ = other.fileName_;
+          bitField0_ |= 0x00000200;
+          onChanged();
+        }
+        if (other.getSizeBytes() != 0L) {
+          setSizeBytes(other.getSizeBytes());
+        }
+        if (!other.getSha256().isEmpty()) {
+          sha256_ = other.sha256_;
+          bitField0_ |= 0x00000800;
+          onChanged();
+        }
+        if (other.getOffset() != 0L) {
+          setOffset(other.getOffset());
+        }
+        if (other.getData() != com.google.protobuf.ByteString.EMPTY) {
+          setData(other.getData());
+        }
+        if (!other.getRequestId().isEmpty()) {
+          requestId_ = other.requestId_;
+          bitField0_ |= 0x00004000;
+          onChanged();
+        }
+        if (activeEntriesBuilder_ == null) {
+          if (!other.activeEntries_.isEmpty()) {
+            if (activeEntries_.isEmpty()) {
+              activeEntries_ = other.activeEntries_;
+              bitField0_ = (bitField0_ & ~0x00008000);
+            } else {
+              ensureActiveEntriesIsMutable();
+              activeEntries_.addAll(other.activeEntries_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.activeEntries_.isEmpty()) {
+            if (activeEntriesBuilder_.isEmpty()) {
+              activeEntriesBuilder_.dispose();
+              activeEntriesBuilder_ = null;
+              activeEntries_ = other.activeEntries_;
+              bitField0_ = (bitField0_ & ~0x00008000);
+              activeEntriesBuilder_ =
+                com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
+                   getActiveEntriesFieldBuilder() : null;
+            } else {
+              activeEntriesBuilder_.addAllMessages(other.activeEntries_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                result_ = input.readEnum();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              case 18: {
+                message_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 26: {
+                sl_link.SlLink.LogArchiveEntry m =
+                    input.readMessage(
+                        sl_link.SlLink.LogArchiveEntry.parser(),
+                        extensionRegistry);
+                if (entriesBuilder_ == null) {
+                  ensureEntriesIsMutable();
+                  entries_.add(m);
+                } else {
+                  entriesBuilder_.addMessage(m);
+                }
+                break;
+              } // case 26
+              case 32: {
+                nextPageOffset_ = input.readUInt32();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 32
+              case 40: {
+                archiveCount_ = input.readUInt32();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 40
+              case 48: {
+                usedBytes_ = input.readUInt64();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 48
+              case 56: {
+                retentionCount_ = input.readUInt32();
+                bitField0_ |= 0x00000040;
+                break;
+              } // case 56
+              case 64: {
+                retentionBytes_ = input.readUInt64();
+                bitField0_ |= 0x00000080;
+                break;
+              } // case 64
+              case 74: {
+                exportId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000100;
+                break;
+              } // case 74
+              case 82: {
+                fileName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000200;
+                break;
+              } // case 82
+              case 88: {
+                sizeBytes_ = input.readUInt64();
+                bitField0_ |= 0x00000400;
+                break;
+              } // case 88
+              case 98: {
+                sha256_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000800;
+                break;
+              } // case 98
+              case 104: {
+                offset_ = input.readUInt64();
+                bitField0_ |= 0x00001000;
+                break;
+              } // case 104
+              case 114: {
+                data_ = input.readBytes();
+                bitField0_ |= 0x00002000;
+                break;
+              } // case 114
+              case 122: {
+                requestId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00004000;
+                break;
+              } // case 122
+              case 130: {
+                sl_link.SlLink.LogArchiveEntry m =
+                    input.readMessage(
+                        sl_link.SlLink.LogArchiveEntry.parser(),
+                        extensionRegistry);
+                if (activeEntriesBuilder_ == null) {
+                  ensureActiveEntriesIsMutable();
+                  activeEntries_.add(m);
+                } else {
+                  activeEntriesBuilder_.addMessage(m);
+                }
+                break;
+              } // case 130
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private int result_ = 0;
+      /**
+       * <code>.sl_link.ResultCode result = 1;</code>
+       * @return The enum numeric value on the wire for result.
+       */
+      @java.lang.Override public int getResultValue() {
+        return result_;
+      }
+      /**
+       * <code>.sl_link.ResultCode result = 1;</code>
+       * @param value The enum numeric value on the wire for result to set.
+       * @return This builder for chaining.
+       */
+      public Builder setResultValue(int value) {
+        result_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.sl_link.ResultCode result = 1;</code>
+       * @return The result.
+       */
+      @java.lang.Override
+      public sl_link.SlLink.ResultCode getResult() {
+        sl_link.SlLink.ResultCode result = sl_link.SlLink.ResultCode.forNumber(result_);
+        return result == null ? sl_link.SlLink.ResultCode.UNRECOGNIZED : result;
+      }
+      /**
+       * <code>.sl_link.ResultCode result = 1;</code>
+       * @param value The result to set.
+       * @return This builder for chaining.
+       */
+      public Builder setResult(sl_link.SlLink.ResultCode value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000001;
+        result_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>.sl_link.ResultCode result = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearResult() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        result_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object message_ = "";
+      /**
+       * <code>string message = 2;</code>
+       * @return The message.
+       */
+      public java.lang.String getMessage() {
+        java.lang.Object ref = message_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          message_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string message = 2;</code>
+       * @return The bytes for message.
+       */
+      public com.google.protobuf.ByteString
+          getMessageBytes() {
+        java.lang.Object ref = message_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          message_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string message = 2;</code>
+       * @param value The message to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMessage(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        message_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string message = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMessage() {
+        message_ = getDefaultInstance().getMessage();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string message = 2;</code>
+       * @param value The bytes for message to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMessageBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        message_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<sl_link.SlLink.LogArchiveEntry> entries_ =
+        java.util.Collections.emptyList();
+      private void ensureEntriesIsMutable() {
+        if (!((bitField0_ & 0x00000004) != 0)) {
+          entries_ = new java.util.ArrayList<sl_link.SlLink.LogArchiveEntry>(entries_);
+          bitField0_ |= 0x00000004;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          sl_link.SlLink.LogArchiveEntry, sl_link.SlLink.LogArchiveEntry.Builder, sl_link.SlLink.LogArchiveEntryOrBuilder> entriesBuilder_;
+
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public java.util.List<sl_link.SlLink.LogArchiveEntry> getEntriesList() {
+        if (entriesBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(entries_);
+        } else {
+          return entriesBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public int getEntriesCount() {
+        if (entriesBuilder_ == null) {
+          return entries_.size();
+        } else {
+          return entriesBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public sl_link.SlLink.LogArchiveEntry getEntries(int index) {
+        if (entriesBuilder_ == null) {
+          return entries_.get(index);
+        } else {
+          return entriesBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public Builder setEntries(
+          int index, sl_link.SlLink.LogArchiveEntry value) {
+        if (entriesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEntriesIsMutable();
+          entries_.set(index, value);
+          onChanged();
+        } else {
+          entriesBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public Builder setEntries(
+          int index, sl_link.SlLink.LogArchiveEntry.Builder builderForValue) {
+        if (entriesBuilder_ == null) {
+          ensureEntriesIsMutable();
+          entries_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          entriesBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public Builder addEntries(sl_link.SlLink.LogArchiveEntry value) {
+        if (entriesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEntriesIsMutable();
+          entries_.add(value);
+          onChanged();
+        } else {
+          entriesBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public Builder addEntries(
+          int index, sl_link.SlLink.LogArchiveEntry value) {
+        if (entriesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEntriesIsMutable();
+          entries_.add(index, value);
+          onChanged();
+        } else {
+          entriesBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public Builder addEntries(
+          sl_link.SlLink.LogArchiveEntry.Builder builderForValue) {
+        if (entriesBuilder_ == null) {
+          ensureEntriesIsMutable();
+          entries_.add(builderForValue.build());
+          onChanged();
+        } else {
+          entriesBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public Builder addEntries(
+          int index, sl_link.SlLink.LogArchiveEntry.Builder builderForValue) {
+        if (entriesBuilder_ == null) {
+          ensureEntriesIsMutable();
+          entries_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          entriesBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public Builder addAllEntries(
+          java.lang.Iterable<? extends sl_link.SlLink.LogArchiveEntry> values) {
+        if (entriesBuilder_ == null) {
+          ensureEntriesIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, entries_);
+          onChanged();
+        } else {
+          entriesBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public Builder clearEntries() {
+        if (entriesBuilder_ == null) {
+          entries_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          onChanged();
+        } else {
+          entriesBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public Builder removeEntries(int index) {
+        if (entriesBuilder_ == null) {
+          ensureEntriesIsMutable();
+          entries_.remove(index);
+          onChanged();
+        } else {
+          entriesBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public sl_link.SlLink.LogArchiveEntry.Builder getEntriesBuilder(
+          int index) {
+        return getEntriesFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public sl_link.SlLink.LogArchiveEntryOrBuilder getEntriesOrBuilder(
+          int index) {
+        if (entriesBuilder_ == null) {
+          return entries_.get(index);  } else {
+          return entriesBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public java.util.List<? extends sl_link.SlLink.LogArchiveEntryOrBuilder>
+           getEntriesOrBuilderList() {
+        if (entriesBuilder_ != null) {
+          return entriesBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(entries_);
+        }
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public sl_link.SlLink.LogArchiveEntry.Builder addEntriesBuilder() {
+        return getEntriesFieldBuilder().addBuilder(
+            sl_link.SlLink.LogArchiveEntry.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public sl_link.SlLink.LogArchiveEntry.Builder addEntriesBuilder(
+          int index) {
+        return getEntriesFieldBuilder().addBuilder(
+            index, sl_link.SlLink.LogArchiveEntry.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry entries = 3;</code>
+       */
+      public java.util.List<sl_link.SlLink.LogArchiveEntry.Builder>
+           getEntriesBuilderList() {
+        return getEntriesFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          sl_link.SlLink.LogArchiveEntry, sl_link.SlLink.LogArchiveEntry.Builder, sl_link.SlLink.LogArchiveEntryOrBuilder>
+          getEntriesFieldBuilder() {
+        if (entriesBuilder_ == null) {
+          entriesBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
+              sl_link.SlLink.LogArchiveEntry, sl_link.SlLink.LogArchiveEntry.Builder, sl_link.SlLink.LogArchiveEntryOrBuilder>(
+                  entries_,
+                  ((bitField0_ & 0x00000004) != 0),
+                  getParentForChildren(),
+                  isClean());
+          entries_ = null;
+        }
+        return entriesBuilder_;
+      }
+
+      private int nextPageOffset_ ;
+      /**
+       * <code>uint32 next_page_offset = 4;</code>
+       * @return The nextPageOffset.
+       */
+      @java.lang.Override
+      public int getNextPageOffset() {
+        return nextPageOffset_;
+      }
+      /**
+       * <code>uint32 next_page_offset = 4;</code>
+       * @param value The nextPageOffset to set.
+       * @return This builder for chaining.
+       */
+      public Builder setNextPageOffset(int value) {
+
+        nextPageOffset_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 next_page_offset = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearNextPageOffset() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        nextPageOffset_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int archiveCount_ ;
+      /**
+       * <code>uint32 archive_count = 5;</code>
+       * @return The archiveCount.
+       */
+      @java.lang.Override
+      public int getArchiveCount() {
+        return archiveCount_;
+      }
+      /**
+       * <code>uint32 archive_count = 5;</code>
+       * @param value The archiveCount to set.
+       * @return This builder for chaining.
+       */
+      public Builder setArchiveCount(int value) {
+
+        archiveCount_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 archive_count = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearArchiveCount() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        archiveCount_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private long usedBytes_ ;
+      /**
+       * <code>uint64 used_bytes = 6;</code>
+       * @return The usedBytes.
+       */
+      @java.lang.Override
+      public long getUsedBytes() {
+        return usedBytes_;
+      }
+      /**
+       * <code>uint64 used_bytes = 6;</code>
+       * @param value The usedBytes to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUsedBytes(long value) {
+
+        usedBytes_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint64 used_bytes = 6;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUsedBytes() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        usedBytes_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private int retentionCount_ ;
+      /**
+       * <code>uint32 retention_count = 7;</code>
+       * @return The retentionCount.
+       */
+      @java.lang.Override
+      public int getRetentionCount() {
+        return retentionCount_;
+      }
+      /**
+       * <code>uint32 retention_count = 7;</code>
+       * @param value The retentionCount to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRetentionCount(int value) {
+
+        retentionCount_ = value;
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 retention_count = 7;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRetentionCount() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        retentionCount_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private long retentionBytes_ ;
+      /**
+       * <code>uint64 retention_bytes = 8;</code>
+       * @return The retentionBytes.
+       */
+      @java.lang.Override
+      public long getRetentionBytes() {
+        return retentionBytes_;
+      }
+      /**
+       * <code>uint64 retention_bytes = 8;</code>
+       * @param value The retentionBytes to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRetentionBytes(long value) {
+
+        retentionBytes_ = value;
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint64 retention_bytes = 8;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRetentionBytes() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        retentionBytes_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object exportId_ = "";
+      /**
+       * <code>string export_id = 9;</code>
+       * @return The exportId.
+       */
+      public java.lang.String getExportId() {
+        java.lang.Object ref = exportId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          exportId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string export_id = 9;</code>
+       * @return The bytes for exportId.
+       */
+      public com.google.protobuf.ByteString
+          getExportIdBytes() {
+        java.lang.Object ref = exportId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          exportId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string export_id = 9;</code>
+       * @param value The exportId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setExportId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        exportId_ = value;
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string export_id = 9;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearExportId() {
+        exportId_ = getDefaultInstance().getExportId();
+        bitField0_ = (bitField0_ & ~0x00000100);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string export_id = 9;</code>
+       * @param value The bytes for exportId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setExportIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        exportId_ = value;
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object fileName_ = "";
+      /**
+       * <code>string file_name = 10;</code>
+       * @return The fileName.
+       */
+      public java.lang.String getFileName() {
+        java.lang.Object ref = fileName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          fileName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string file_name = 10;</code>
+       * @return The bytes for fileName.
+       */
+      public com.google.protobuf.ByteString
+          getFileNameBytes() {
+        java.lang.Object ref = fileName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          fileName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string file_name = 10;</code>
+       * @param value The fileName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFileName(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        fileName_ = value;
+        bitField0_ |= 0x00000200;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string file_name = 10;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearFileName() {
+        fileName_ = getDefaultInstance().getFileName();
+        bitField0_ = (bitField0_ & ~0x00000200);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string file_name = 10;</code>
+       * @param value The bytes for fileName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFileNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        fileName_ = value;
+        bitField0_ |= 0x00000200;
+        onChanged();
+        return this;
+      }
+
+      private long sizeBytes_ ;
+      /**
+       * <code>uint64 size_bytes = 11;</code>
+       * @return The sizeBytes.
+       */
+      @java.lang.Override
+      public long getSizeBytes() {
+        return sizeBytes_;
+      }
+      /**
+       * <code>uint64 size_bytes = 11;</code>
+       * @param value The sizeBytes to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSizeBytes(long value) {
+
+        sizeBytes_ = value;
+        bitField0_ |= 0x00000400;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint64 size_bytes = 11;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSizeBytes() {
+        bitField0_ = (bitField0_ & ~0x00000400);
+        sizeBytes_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object sha256_ = "";
+      /**
+       * <code>string sha256 = 12;</code>
+       * @return The sha256.
+       */
+      public java.lang.String getSha256() {
+        java.lang.Object ref = sha256_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          sha256_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string sha256 = 12;</code>
+       * @return The bytes for sha256.
+       */
+      public com.google.protobuf.ByteString
+          getSha256Bytes() {
+        java.lang.Object ref = sha256_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          sha256_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string sha256 = 12;</code>
+       * @param value The sha256 to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSha256(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        sha256_ = value;
+        bitField0_ |= 0x00000800;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string sha256 = 12;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSha256() {
+        sha256_ = getDefaultInstance().getSha256();
+        bitField0_ = (bitField0_ & ~0x00000800);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string sha256 = 12;</code>
+       * @param value The bytes for sha256 to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSha256Bytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        sha256_ = value;
+        bitField0_ |= 0x00000800;
+        onChanged();
+        return this;
+      }
+
+      private long offset_ ;
+      /**
+       * <code>uint64 offset = 13;</code>
+       * @return The offset.
+       */
+      @java.lang.Override
+      public long getOffset() {
+        return offset_;
+      }
+      /**
+       * <code>uint64 offset = 13;</code>
+       * @param value The offset to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOffset(long value) {
+
+        offset_ = value;
+        bitField0_ |= 0x00001000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint64 offset = 13;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearOffset() {
+        bitField0_ = (bitField0_ & ~0x00001000);
+        offset_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString data_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes data = 14;</code>
+       * @return The data.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getData() {
+        return data_;
+      }
+      /**
+       * <code>bytes data = 14;</code>
+       * @param value The data to set.
+       * @return This builder for chaining.
+       */
+      public Builder setData(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        data_ = value;
+        bitField0_ |= 0x00002000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes data = 14;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearData() {
+        bitField0_ = (bitField0_ & ~0x00002000);
+        data_ = getDefaultInstance().getData();
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object requestId_ = "";
+      /**
+       * <code>string request_id = 15;</code>
+       * @return The requestId.
+       */
+      public java.lang.String getRequestId() {
+        java.lang.Object ref = requestId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          requestId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string request_id = 15;</code>
+       * @return The bytes for requestId.
+       */
+      public com.google.protobuf.ByteString
+          getRequestIdBytes() {
+        java.lang.Object ref = requestId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          requestId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string request_id = 15;</code>
+       * @param value The requestId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRequestId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        requestId_ = value;
+        bitField0_ |= 0x00004000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string request_id = 15;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRequestId() {
+        requestId_ = getDefaultInstance().getRequestId();
+        bitField0_ = (bitField0_ & ~0x00004000);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string request_id = 15;</code>
+       * @param value The bytes for requestId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRequestIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        requestId_ = value;
+        bitField0_ |= 0x00004000;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<sl_link.SlLink.LogArchiveEntry> activeEntries_ =
+        java.util.Collections.emptyList();
+      private void ensureActiveEntriesIsMutable() {
+        if (!((bitField0_ & 0x00008000) != 0)) {
+          activeEntries_ = new java.util.ArrayList<sl_link.SlLink.LogArchiveEntry>(activeEntries_);
+          bitField0_ |= 0x00008000;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          sl_link.SlLink.LogArchiveEntry, sl_link.SlLink.LogArchiveEntry.Builder, sl_link.SlLink.LogArchiveEntryOrBuilder> activeEntriesBuilder_;
+
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public java.util.List<sl_link.SlLink.LogArchiveEntry> getActiveEntriesList() {
+        if (activeEntriesBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(activeEntries_);
+        } else {
+          return activeEntriesBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public int getActiveEntriesCount() {
+        if (activeEntriesBuilder_ == null) {
+          return activeEntries_.size();
+        } else {
+          return activeEntriesBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public sl_link.SlLink.LogArchiveEntry getActiveEntries(int index) {
+        if (activeEntriesBuilder_ == null) {
+          return activeEntries_.get(index);
+        } else {
+          return activeEntriesBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public Builder setActiveEntries(
+          int index, sl_link.SlLink.LogArchiveEntry value) {
+        if (activeEntriesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureActiveEntriesIsMutable();
+          activeEntries_.set(index, value);
+          onChanged();
+        } else {
+          activeEntriesBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public Builder setActiveEntries(
+          int index, sl_link.SlLink.LogArchiveEntry.Builder builderForValue) {
+        if (activeEntriesBuilder_ == null) {
+          ensureActiveEntriesIsMutable();
+          activeEntries_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          activeEntriesBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public Builder addActiveEntries(sl_link.SlLink.LogArchiveEntry value) {
+        if (activeEntriesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureActiveEntriesIsMutable();
+          activeEntries_.add(value);
+          onChanged();
+        } else {
+          activeEntriesBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public Builder addActiveEntries(
+          int index, sl_link.SlLink.LogArchiveEntry value) {
+        if (activeEntriesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureActiveEntriesIsMutable();
+          activeEntries_.add(index, value);
+          onChanged();
+        } else {
+          activeEntriesBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public Builder addActiveEntries(
+          sl_link.SlLink.LogArchiveEntry.Builder builderForValue) {
+        if (activeEntriesBuilder_ == null) {
+          ensureActiveEntriesIsMutable();
+          activeEntries_.add(builderForValue.build());
+          onChanged();
+        } else {
+          activeEntriesBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public Builder addActiveEntries(
+          int index, sl_link.SlLink.LogArchiveEntry.Builder builderForValue) {
+        if (activeEntriesBuilder_ == null) {
+          ensureActiveEntriesIsMutable();
+          activeEntries_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          activeEntriesBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public Builder addAllActiveEntries(
+          java.lang.Iterable<? extends sl_link.SlLink.LogArchiveEntry> values) {
+        if (activeEntriesBuilder_ == null) {
+          ensureActiveEntriesIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, activeEntries_);
+          onChanged();
+        } else {
+          activeEntriesBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public Builder clearActiveEntries() {
+        if (activeEntriesBuilder_ == null) {
+          activeEntries_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00008000);
+          onChanged();
+        } else {
+          activeEntriesBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public Builder removeActiveEntries(int index) {
+        if (activeEntriesBuilder_ == null) {
+          ensureActiveEntriesIsMutable();
+          activeEntries_.remove(index);
+          onChanged();
+        } else {
+          activeEntriesBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public sl_link.SlLink.LogArchiveEntry.Builder getActiveEntriesBuilder(
+          int index) {
+        return getActiveEntriesFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public sl_link.SlLink.LogArchiveEntryOrBuilder getActiveEntriesOrBuilder(
+          int index) {
+        if (activeEntriesBuilder_ == null) {
+          return activeEntries_.get(index);  } else {
+          return activeEntriesBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public java.util.List<? extends sl_link.SlLink.LogArchiveEntryOrBuilder>
+           getActiveEntriesOrBuilderList() {
+        if (activeEntriesBuilder_ != null) {
+          return activeEntriesBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(activeEntries_);
+        }
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public sl_link.SlLink.LogArchiveEntry.Builder addActiveEntriesBuilder() {
+        return getActiveEntriesFieldBuilder().addBuilder(
+            sl_link.SlLink.LogArchiveEntry.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public sl_link.SlLink.LogArchiveEntry.Builder addActiveEntriesBuilder(
+          int index) {
+        return getActiveEntriesFieldBuilder().addBuilder(
+            index, sl_link.SlLink.LogArchiveEntry.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .sl_link.LogArchiveEntry active_entries = 16;</code>
+       */
+      public java.util.List<sl_link.SlLink.LogArchiveEntry.Builder>
+           getActiveEntriesBuilderList() {
+        return getActiveEntriesFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          sl_link.SlLink.LogArchiveEntry, sl_link.SlLink.LogArchiveEntry.Builder, sl_link.SlLink.LogArchiveEntryOrBuilder>
+          getActiveEntriesFieldBuilder() {
+        if (activeEntriesBuilder_ == null) {
+          activeEntriesBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
+              sl_link.SlLink.LogArchiveEntry, sl_link.SlLink.LogArchiveEntry.Builder, sl_link.SlLink.LogArchiveEntryOrBuilder>(
+                  activeEntries_,
+                  ((bitField0_ & 0x00008000) != 0),
+                  getParentForChildren(),
+                  isClean());
+          activeEntries_ = null;
+        }
+        return activeEntriesBuilder_;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:sl_link.LogArchiveResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:sl_link.LogArchiveResponse)
+    private static final sl_link.SlLink.LogArchiveResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new sl_link.SlLink.LogArchiveResponse();
+    }
+
+    public static sl_link.SlLink.LogArchiveResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<LogArchiveResponse>
+        PARSER = new com.google.protobuf.AbstractParser<LogArchiveResponse>() {
+      @java.lang.Override
+      public LogArchiveResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<LogArchiveResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<LogArchiveResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public sl_link.SlLink.LogArchiveResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public static final int UNIT_FIELD_NUMBER = 50001;
   /**
    * <code>extend .google.protobuf.FieldOptions { ... }</code>
@@ -142739,6 +147633,21 @@ public final class SlLink {
   private static final
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_sl_link_MapDraftResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_sl_link_LogArchiveRequest_descriptor;
+  private static final
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_sl_link_LogArchiveRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_sl_link_LogArchiveEntry_descriptor;
+  private static final
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_sl_link_LogArchiveEntry_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_sl_link_LogArchiveResponse_descriptor;
+  private static final
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_sl_link_LogArchiveResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -143421,155 +148330,178 @@ public final class SlLink {
       "tCode\022\017\n\007message\030\003 \001(\t\022)\n\007binding\030\004 \001(\0132" +
       "\030.sl_link.MapDraftBinding\022\016\n\006exists\030\005 \001(" +
       "\010\022\027\n\017mapping_stopped\030\006 \001(\010\022\027\n\017feature_ve" +
-      "rsion\030\007 \001(\r*\212\026\n\tMessageId\022\022\n\016MSG_ID_UNKN" +
-      "OWN\020\000\022\027\n\022MSG_ID_WIFI_CONFIG\020\201\004\022\036\n\031MSG_ID" +
-      "_WIFI_STATUS_REPORT\020\202\004\022!\n\034MSG_ID_SETTING" +
-      "S_READ_REQUEST\020\203\004\022\"\n\035MSG_ID_SETTINGS_REA" +
-      "D_RESPONSE\020\204\004\022\"\n\035MSG_ID_SETTINGS_WRITE_R" +
-      "EQUEST\020\205\004\022#\n\036MSG_ID_SETTINGS_WRITE_RESPO" +
-      "NSE\020\206\004\022 \n\033MSG_ID_DEVICE_STATUS_REPORT\020\201\006" +
-      "\022 \n\033MSG_ID_CAMERA_FRAME_REQUEST\020\202\006\022\036\n\031MS" +
-      "G_ID_CAMERA_FRAME_CHUNK\020\203\006\022\027\n\022MSG_ID_MAP" +
-      "_REQUEST\020\204\006\022\025\n\020MSG_ID_MAP_CHUNK\020\205\006\022\036\n\031MS" +
-      "G_ID_MAP_REQUEST_RESULT\020\206\006\022\033\n\026MSG_ID_CON" +
-      "TROL_COMMAND\020\201\010\022$\n\037MSG_ID_CONTROL_COMMAN" +
-      "D_RESPONSE\020\202\010\022#\n\036MSG_ID_CHANNEL_SESSION_" +
-      "REQUEST\020\203\010\022$\n\037MSG_ID_CHANNEL_SESSION_RES" +
-      "PONSE\020\204\010\022\027\n\022MSG_ID_TASK_CONFIG\020\200\n\022 \n\033MSG" +
-      "_ID_TASK_CONFIG_RESPONSE\020\201\n\022\030\n\023MSG_ID_TA" +
-      "SK_COMMAND\020\202\n\022!\n\034MSG_ID_TASK_COMMAND_RES" +
-      "PONSE\020\203\n\022\036\n\031MSG_ID_TASK_STATUS_REPORT\020\204\n" +
-      "\022#\n\036MSG_ID_PATH_POINT_PLAN_REQUEST\020\205\n\022$\n" +
-      "\037MSG_ID_PATH_POINT_PLAN_RESPONSE\020\206\n\022\037\n\032M" +
-      "SG_ID_MAP_PREVIEW_REQUEST\020\207\n\022 \n\033MSG_ID_M" +
-      "AP_PREVIEW_RESPONSE\020\210\n\022\034\n\027MSG_ID_MAP_EDI" +
-      "T_COMMAND\020\211\n\022\035\n\030MSG_ID_MAP_EDIT_RESPONSE" +
-      "\020\212\n\022\"\n\035MSG_ID_MAP_EDIT_STATUS_REPORT\020\213\n\022" +
-      "%\n MSG_ID_VIDEO_STREAM_INFO_REQUEST\020\214\n\022&" +
-      "\n!MSG_ID_VIDEO_STREAM_INFO_RESPONSE\020\215\n\022\035" +
-      "\n\030MSG_ID_PATH_PLAN_REQUEST\020\216\n\022\036\n\031MSG_ID_" +
-      "PATH_PLAN_RESPONSE\020\217\n\022\034\n\027MSG_ID_MAP_SYNC" +
-      "_REQUEST\020\220\n\022\035\n\030MSG_ID_MAP_SYNC_RESPONSE\020" +
-      "\221\n\022\034\n\027MSG_ID_MAP_MODE_REQUEST\020\222\n\022\035\n\030MSG_" +
-      "ID_MAP_MODE_RESPONSE\020\223\n\022\037\n\032MSG_ID_MAP_CA" +
-      "TALOG_REQUEST\020\224\n\022 \n\033MSG_ID_MAP_CATALOG_R" +
-      "ESPONSE\020\225\n\022\036\n\031MSG_ID_MAP_DELETE_REQUEST\020" +
-      "\226\n\022\037\n\032MSG_ID_MAP_DELETE_RESPONSE\020\227\n\022\034\n\027M" +
-      "SG_ID_MAP_SAVE_REQUEST\020\230\n\022\035\n\030MSG_ID_MAP_" +
-      "SAVE_RESPONSE\020\231\n\022\037\n\032MSG_ID_MAP_METRICS_R" +
-      "EQUEST\020\232\n\022 \n\033MSG_ID_MAP_METRICS_RESPONSE" +
-      "\020\233\n\022\037\n\032MSG_ID_TASK_RESULT_REQUEST\020\234\n\022 \n\033" +
-      "MSG_ID_TASK_RESULT_RESPONSE\020\235\n\022(\n#MSG_ID" +
-      "_LIVE_MAP_CACHE_CLEAR_REQUEST\020\236\n\022)\n$MSG_" +
-      "ID_LIVE_MAP_CACHE_CLEAR_RESPONSE\020\237\n\022)\n$M" +
-      "SG_ID_RADAR_MAP_CACHE_CLEAR_REQUEST\020\240\n\022*" +
-      "\n%MSG_ID_RADAR_MAP_CACHE_CLEAR_RESPONSE\020" +
-      "\241\n\022\'\n\"MSG_ID_MAP_IMPORT_TO_RADAR_REQUEST" +
-      "\020\242\n\022(\n#MSG_ID_MAP_IMPORT_TO_RADAR_RESPON" +
-      "SE\020\243\n\022!\n\034MSG_ID_MAP_ALIGNMENT_REQUEST\020\244\n" +
-      "\022\"\n\035MSG_ID_MAP_ALIGNMENT_RESPONSE\020\245\n\022\'\n\"" +
-      "MSG_ID_RADAR_SYSTEM_STATUS_REQUEST\020\246\n\022(\n" +
-      "#MSG_ID_RADAR_SYSTEM_STATUS_RESPONSE\020\247\n\022" +
-      "\"\n\035MSG_ID_RADAR_MAP_SYNC_REQUEST\020\250\n\022#\n\036M" +
-      "SG_ID_RADAR_MAP_SYNC_RESPONSE\020\251\n\022(\n#MSG_" +
-      "ID_RADAR_RELOCALIZATION_REQUEST\020\252\n\022)\n$MS" +
-      "G_ID_RADAR_RELOCALIZATION_RESPONSE\020\253\n\022/\n" +
-      "*MSG_ID_RADAR_RELOCALIZATION_STATUS_REQU" +
-      "EST\020\254\n\0220\n+MSG_ID_RADAR_RELOCALIZATION_ST" +
-      "ATUS_RESPONSE\020\255\n\022$\n\037MSG_ID_MAP_REGION_PO" +
-      "INT_REQUEST\020\256\n\022%\n MSG_ID_MAP_REGION_POIN" +
-      "T_RESPONSE\020\257\n\022*\n%MSG_ID_TASK_EXECUTION_H" +
-      "ISTORY_REQUEST\020\260\n\022(\n#MSG_ID_TASK_EXECUTI" +
-      "ON_HISTORY_CHUNK\020\261\n\022#\n\036MSG_ID_TASK_TRAJE" +
-      "CTORY_REQUEST\020\262\n\022!\n\034MSG_ID_TASK_TRAJECTO" +
-      "RY_CHUNK\020\263\n\022)\n$MSG_ID_TASK_EXECUTION_DEL" +
-      "ETE_REQUEST\020\264\n\022*\n%MSG_ID_TASK_EXECUTION_" +
-      "DELETE_RESPONSE\020\265\n\022&\n!MSG_ID_SYSTEM_CACH" +
-      "E_CLEAR_REQUEST\020\266\n\022\'\n\"MSG_ID_SYSTEM_CACH" +
-      "E_CLEAR_RESPONSE\020\267\n\022)\n$MSG_ID_TASK_RUNTI" +
-      "ME_SETTINGS_REQUEST\020\270\n\022*\n%MSG_ID_TASK_RU" +
-      "NTIME_SETTINGS_RESPONSE\020\271\n\022!\n\034MSG_ID_DRA" +
-      "WING_DRAFT_REQUEST\020\272\n\022\"\n\035MSG_ID_DRAWING_" +
-      "DRAFT_RESPONSE\020\273\n\022\035\n\030MSG_ID_MAP_DRAFT_RE" +
-      "QUEST\020\274\n\022\036\n\031MSG_ID_MAP_DRAFT_RESPONSE\020\275\n" +
-      "*X\n\010DeviceId\022\023\n\017DEVICE_RESERVED\020\000\022\016\n\nDEV" +
-      "ICE_APP\020\001\022\020\n\014DEVICE_LOWER\020\020\022\025\n\020DEVICE_BR" +
-      "OADCAST\020\377\001*v\n\013ComponentId\022\017\n\013COMP_SYSTEM" +
-      "\020\000\022\r\n\tCOMP_WIFI\020\004\022\021\n\rCOMP_SETTINGS\020\005\022\016\n\n" +
-      "COMP_MEDIA\020\006\022\020\n\014COMP_CONTROL\020\007\022\022\n\016COMP_S" +
-      "CHEDULER\020\010*v\n\nResultCode\022\022\n\016RESULT_SUCCE" +
-      "SS\020\000\022\030\n\024RESULT_INVALID_PARAM\020\001\022\026\n\022RESULT" +
-      "_UNSUPPORTED\020\002\022\017\n\013RESULT_BUSY\020\003\022\021\n\rRESUL" +
-      "T_FAILED\020\004*;\n\014SystemStatus\022\025\n\021SYS_STATUS" +
-      "_NORMAL\020\000\022\024\n\020SYS_STATUS_ERROR\020\001*Q\n\nWifiR" +
-      "esult\022\020\n\014WIFI_PENDING\020\000\022\020\n\014WIFI_SUCCESS\020" +
-      "\001\022\r\n\tWIFI_FAIL\020\002\022\020\n\014WIFI_TIMEOUT\020\003*s\n\010Wo" +
-      "rkMode\022\025\n\021WORK_MODE_UNKNOWN\020\000\022\024\n\020WORK_MO" +
-      "DE_MANUAL\020\001\022\022\n\016WORK_MODE_AUTO\020\002\022\022\n\016WORK_" +
-      "MODE_EDGE\020\003\022\022\n\016WORK_MODE_DOCK\020\004*z\n\rDiscL" +
-      "iftState\022\033\n\027DISC_LIFT_STATE_UNKNOWN\020\000\022\026\n" +
-      "\022DISC_LIFT_STATE_UP\020\001\022\030\n\024DISC_LIFT_STATE" +
-      "_DOWN\020\002\022\032\n\026DISC_LIFT_STATE_MOVING\020\003*W\n\017D" +
-      "iscLiftCommand\022\026\n\022DISC_LIFT_CMD_STOP\020\000\022\024" +
-      "\n\020DISC_LIFT_CMD_UP\020\001\022\026\n\022DISC_LIFT_CMD_DO" +
-      "WN\020\002*\350\001\n\023ManualMotionCommand\022\026\n\022MANUAL_M" +
-      "OTION_STOP\020\000\022\031\n\025MANUAL_MOTION_FORWARD\020\001\022" +
-      "\032\n\026MANUAL_MOTION_BACKWARD\020\002\022\036\n\032MANUAL_MO" +
-      "TION_FORWARD_LEFT\020\003\022\037\n\033MANUAL_MOTION_FOR" +
-      "WARD_RIGHT\020\004\022\037\n\033MANUAL_MOTION_BACKWARD_L" +
-      "EFT\020\005\022 \n\034MANUAL_MOTION_BACKWARD_RIGHT\020\006*" +
-      ";\n\013CameraCodec\022\025\n\021CAMERA_CODEC_JPEG\020\000\022\025\n" +
-      "\021CAMERA_CODEC_H264\020\001*[\n\013MapEncoding\022\037\n\033M" +
-      "AP_ENCODING_OCCUPANCY_GRID\020\000\022\024\n\020MAP_ENCO" +
-      "DING_PNG\020\001\022\025\n\021MAP_ENCODING_JSON\020\002*\202\001\n\nRe" +
-      "gionType\022\027\n\023REGION_TYPE_UNKNOWN\020\000\022\024\n\020REG" +
-      "ION_TYPE_WORK\020\001\022\030\n\024REGION_TYPE_OBSTACLE\020" +
-      "\002\022\025\n\021REGION_TYPE_ERASE\020\003\022\024\n\020REGION_TYPE_" +
-      "CROP\020\004*\306\001\n\tTaskState\022\023\n\017TASK_STATE_IDLE\020" +
-      "\000\022\024\n\020TASK_STATE_READY\020\001\022\027\n\023TASK_STATE_PL" +
-      "ANNING\020\002\022\026\n\022TASK_STATE_RUNNING\020\003\022\025\n\021TASK" +
-      "_STATE_PAUSED\020\004\022\030\n\024TASK_STATE_COMPLETED\020" +
-      "\005\022\026\n\022TASK_STATE_STOPPED\020\006\022\024\n\020TASK_STATE_" +
-      "ERROR\020\007*a\n\017TaskCommandType\022\022\n\016TASK_CMD_S" +
-      "TART\020\000\022\022\n\016TASK_CMD_PAUSE\020\001\022\023\n\017TASK_CMD_R" +
-      "ESUME\020\002\022\021\n\rTASK_CMD_STOP\020\003*\337\002\n\020MapEditOp" +
-      "eration\022\027\n\023MAP_EDIT_OP_UNKNOWN\020\000\022\"\n\036MAP_" +
-      "EDIT_OP_UPSERT_WORK_REGION\020\001\022&\n\"MAP_EDIT" +
-      "_OP_UPSERT_OBSTACLE_REGION\020\002\022\035\n\031MAP_EDIT" +
-      "_OP_DELETE_REGION\020\003\022\032\n\026MAP_EDIT_OP_PAINT" +
-      "_FREE\020\004\022\036\n\032MAP_EDIT_OP_PAINT_OCCUPIED\020\005\022" +
-      "\035\n\031MAP_EDIT_OP_PAINT_UNKNOWN\020\006\022#\n\037MAP_ED" +
-      "IT_OP_CLEAR_OVERLAY_PATCH\020\007\022#\n\037MAP_EDIT_" +
-      "OP_UPSERT_ERASE_REGION\020\010\022\"\n\036MAP_EDIT_OP_" +
-      "UPSERT_CROP_REGION\020\t*s\n\020MapSyncOperation" +
-      "\022\027\n\023MAP_SYNC_OP_UNKNOWN\020\000\022$\n MAP_SYNC_OP" +
-      "_DOWNLOAD_FROM_AURORA\020\001\022 \n\034MAP_SYNC_OP_U" +
-      "PLOAD_TO_AURORA\020\002*T\n\013MapModeType\022\024\n\020MAP_" +
-      "MODE_UNKNOWN\020\000\022\024\n\020MAP_MODE_MAPPING\020\001\022\031\n\025" +
-      "MAP_MODE_LOCALIZATION\020\002*\262\001\n\020MapRequestSt" +
-      "atus\022\036\n\032MAP_REQUEST_STATUS_UNKNOWN\020\000\022\034\n\030",
-      "MAP_REQUEST_STATUS_READY\020\001\022 \n\034MAP_REQUES" +
-      "T_STATUS_NOT_READY\020\002\022 \n\034MAP_REQUEST_STAT" +
-      "US_NOT_FOUND\020\003\022\034\n\030MAP_REQUEST_STATUS_ERR" +
-      "OR\020\004*>\n\013ChannelRole\022\025\n\021CHANNEL_ROLE_DATA" +
-      "\020\000\022\030\n\024CHANNEL_ROLE_CONTROL\020\001*\243\001\n\024Channel" +
-      "SessionAction\022\030\n\024CHANNEL_SESSION_OPEN\020\000\022" +
-      "\030\n\024CHANNEL_SESSION_BIND\020\001\022\035\n\031CHANNEL_SES" +
-      "SION_HEARTBEAT\020\002\022\033\n\027CHANNEL_SESSION_RELE" +
-      "ASE\020\003\022\033\n\027CHANNEL_SESSION_RECOVER\020\004*>\n\025Dr" +
-      "awingObstacleAction\022\021\n\rDRAWING_AVOID\020\000\022\022" +
-      "\n\016DRAWING_IGNORE\020\001*P\n\022DrawingLayerStatus" +
-      "\022\020\n\014DRAWING_NONE\020\000\022\025\n\021DRAWING_PUBLISHED\020" +
-      "\001\022\021\n\rDRAWING_STALE\020\002*p\n\025DrawingDraftOper" +
-      "ation\022\030\n\024DRAWING_CAPABILITIES\020\000\022\022\n\016DRAWI" +
-      "NG_UPLOAD\020\001\022\024\n\020DRAWING_VALIDATE\020\002\022\023\n\017DRA" +
-      "WING_DISCARD\020\003*\202\001\n\021MapDraftOperation\022\023\n\017" +
-      "MAP_DRAFT_QUERY\020\000\022\024\n\020MAP_DRAFT_FREEZE\020\001\022" +
-      "\024\n\020MAP_DRAFT_RESUME\020\002\022\025\n\021MAP_DRAFT_RESTA" +
-      "RT\020\003\022\025\n\021MAP_DRAFT_DISCARD\020\004:-\n\004unit\022\035.go" +
-      "ogle.protobuf.FieldOptions\030\321\206\003 \001(\t:.\n\005sc" +
-      "ale\022\035.google.protobuf.FieldOptions\030\322\206\003 \001" +
-      "(\001b\006proto3"
+      "rsion\030\007 \001(\r\"\306\001\n\021LogArchiveRequest\022/\n\tope" +
+      "ration\030\001 \001(\0162\034.sl_link.LogArchiveOperati" +
+      "on\022\020\n\010start_ms\030\002 \001(\004\022\016\n\006end_ms\030\003 \001(\004\022\022\n\n" +
+      "archive_id\030\004 \001(\t\022\021\n\texport_id\030\005 \001(\t\022\016\n\006o" +
+      "ffset\030\006 \001(\004\022\023\n\013page_offset\030\007 \001(\r\022\022\n\nrequ" +
+      "est_id\030\010 \001(\t\"r\n\017LogArchiveEntry\022\022\n\narchi" +
+      "ve_id\030\001 \001(\t\022\014\n\004name\030\002 \001(\t\022\025\n\rstarted_at_" +
+      "ms\030\003 \001(\004\022\016\n\006active\030\004 \001(\010\022\026\n\016original_byt" +
+      "es\030\005 \001(\004\"\232\003\n\022LogArchiveResponse\022#\n\006resul" +
+      "t\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007message\030" +
+      "\002 \001(\t\022)\n\007entries\030\003 \003(\0132\030.sl_link.LogArch" +
+      "iveEntry\022\030\n\020next_page_offset\030\004 \001(\r\022\025\n\rar" +
+      "chive_count\030\005 \001(\r\022\022\n\nused_bytes\030\006 \001(\004\022\027\n" +
+      "\017retention_count\030\007 \001(\r\022\027\n\017retention_byte" +
+      "s\030\010 \001(\004\022\021\n\texport_id\030\t \001(\t\022\021\n\tfile_name\030" +
+      "\n \001(\t\022\022\n\nsize_bytes\030\013 \001(\004\022\016\n\006sha256\030\014 \001(" +
+      "\t\022\016\n\006offset\030\r \001(\004\022\014\n\004data\030\016 \001(\014\022\022\n\nreque" +
+      "st_id\030\017 \001(\t\0220\n\016active_entries\030\020 \003(\0132\030.sl" +
+      "_link.LogArchiveEntry*\315\026\n\tMessageId\022\022\n\016M" +
+      "SG_ID_UNKNOWN\020\000\022\027\n\022MSG_ID_WIFI_CONFIG\020\201\004" +
+      "\022\036\n\031MSG_ID_WIFI_STATUS_REPORT\020\202\004\022!\n\034MSG_" +
+      "ID_SETTINGS_READ_REQUEST\020\203\004\022\"\n\035MSG_ID_SE" +
+      "TTINGS_READ_RESPONSE\020\204\004\022\"\n\035MSG_ID_SETTIN" +
+      "GS_WRITE_REQUEST\020\205\004\022#\n\036MSG_ID_SETTINGS_W" +
+      "RITE_RESPONSE\020\206\004\022 \n\033MSG_ID_DEVICE_STATUS" +
+      "_REPORT\020\201\006\022 \n\033MSG_ID_CAMERA_FRAME_REQUES" +
+      "T\020\202\006\022\036\n\031MSG_ID_CAMERA_FRAME_CHUNK\020\203\006\022\027\n\022" +
+      "MSG_ID_MAP_REQUEST\020\204\006\022\025\n\020MSG_ID_MAP_CHUN" +
+      "K\020\205\006\022\036\n\031MSG_ID_MAP_REQUEST_RESULT\020\206\006\022\033\n\026" +
+      "MSG_ID_CONTROL_COMMAND\020\201\010\022$\n\037MSG_ID_CONT" +
+      "ROL_COMMAND_RESPONSE\020\202\010\022#\n\036MSG_ID_CHANNE" +
+      "L_SESSION_REQUEST\020\203\010\022$\n\037MSG_ID_CHANNEL_S" +
+      "ESSION_RESPONSE\020\204\010\022\027\n\022MSG_ID_TASK_CONFIG" +
+      "\020\200\n\022 \n\033MSG_ID_TASK_CONFIG_RESPONSE\020\201\n\022\030\n" +
+      "\023MSG_ID_TASK_COMMAND\020\202\n\022!\n\034MSG_ID_TASK_C" +
+      "OMMAND_RESPONSE\020\203\n\022\036\n\031MSG_ID_TASK_STATUS" +
+      "_REPORT\020\204\n\022#\n\036MSG_ID_PATH_POINT_PLAN_REQ" +
+      "UEST\020\205\n\022$\n\037MSG_ID_PATH_POINT_PLAN_RESPON" +
+      "SE\020\206\n\022\037\n\032MSG_ID_MAP_PREVIEW_REQUEST\020\207\n\022 " +
+      "\n\033MSG_ID_MAP_PREVIEW_RESPONSE\020\210\n\022\034\n\027MSG_" +
+      "ID_MAP_EDIT_COMMAND\020\211\n\022\035\n\030MSG_ID_MAP_EDI" +
+      "T_RESPONSE\020\212\n\022\"\n\035MSG_ID_MAP_EDIT_STATUS_" +
+      "REPORT\020\213\n\022%\n MSG_ID_VIDEO_STREAM_INFO_RE" +
+      "QUEST\020\214\n\022&\n!MSG_ID_VIDEO_STREAM_INFO_RES" +
+      "PONSE\020\215\n\022\035\n\030MSG_ID_PATH_PLAN_REQUEST\020\216\n\022" +
+      "\036\n\031MSG_ID_PATH_PLAN_RESPONSE\020\217\n\022\034\n\027MSG_I" +
+      "D_MAP_SYNC_REQUEST\020\220\n\022\035\n\030MSG_ID_MAP_SYNC" +
+      "_RESPONSE\020\221\n\022\034\n\027MSG_ID_MAP_MODE_REQUEST\020" +
+      "\222\n\022\035\n\030MSG_ID_MAP_MODE_RESPONSE\020\223\n\022\037\n\032MSG" +
+      "_ID_MAP_CATALOG_REQUEST\020\224\n\022 \n\033MSG_ID_MAP" +
+      "_CATALOG_RESPONSE\020\225\n\022\036\n\031MSG_ID_MAP_DELET" +
+      "E_REQUEST\020\226\n\022\037\n\032MSG_ID_MAP_DELETE_RESPON" +
+      "SE\020\227\n\022\034\n\027MSG_ID_MAP_SAVE_REQUEST\020\230\n\022\035\n\030M" +
+      "SG_ID_MAP_SAVE_RESPONSE\020\231\n\022\037\n\032MSG_ID_MAP" +
+      "_METRICS_REQUEST\020\232\n\022 \n\033MSG_ID_MAP_METRIC" +
+      "S_RESPONSE\020\233\n\022\037\n\032MSG_ID_TASK_RESULT_REQU" +
+      "EST\020\234\n\022 \n\033MSG_ID_TASK_RESULT_RESPONSE\020\235\n" +
+      "\022(\n#MSG_ID_LIVE_MAP_CACHE_CLEAR_REQUEST\020" +
+      "\236\n\022)\n$MSG_ID_LIVE_MAP_CACHE_CLEAR_RESPON" +
+      "SE\020\237\n\022)\n$MSG_ID_RADAR_MAP_CACHE_CLEAR_RE" +
+      "QUEST\020\240\n\022*\n%MSG_ID_RADAR_MAP_CACHE_CLEAR" +
+      "_RESPONSE\020\241\n\022\'\n\"MSG_ID_MAP_IMPORT_TO_RAD" +
+      "AR_REQUEST\020\242\n\022(\n#MSG_ID_MAP_IMPORT_TO_RA" +
+      "DAR_RESPONSE\020\243\n\022!\n\034MSG_ID_MAP_ALIGNMENT_" +
+      "REQUEST\020\244\n\022\"\n\035MSG_ID_MAP_ALIGNMENT_RESPO" +
+      "NSE\020\245\n\022\'\n\"MSG_ID_RADAR_SYSTEM_STATUS_REQ" +
+      "UEST\020\246\n\022(\n#MSG_ID_RADAR_SYSTEM_STATUS_RE" +
+      "SPONSE\020\247\n\022\"\n\035MSG_ID_RADAR_MAP_SYNC_REQUE" +
+      "ST\020\250\n\022#\n\036MSG_ID_RADAR_MAP_SYNC_RESPONSE\020" +
+      "\251\n\022(\n#MSG_ID_RADAR_RELOCALIZATION_REQUES" +
+      "T\020\252\n\022)\n$MSG_ID_RADAR_RELOCALIZATION_RESP" +
+      "ONSE\020\253\n\022/\n*MSG_ID_RADAR_RELOCALIZATION_S" +
+      "TATUS_REQUEST\020\254\n\0220\n+MSG_ID_RADAR_RELOCAL" +
+      "IZATION_STATUS_RESPONSE\020\255\n\022$\n\037MSG_ID_MAP" +
+      "_REGION_POINT_REQUEST\020\256\n\022%\n MSG_ID_MAP_R" +
+      "EGION_POINT_RESPONSE\020\257\n\022*\n%MSG_ID_TASK_E" +
+      "XECUTION_HISTORY_REQUEST\020\260\n\022(\n#MSG_ID_TA" +
+      "SK_EXECUTION_HISTORY_CHUNK\020\261\n\022#\n\036MSG_ID_" +
+      "TASK_TRAJECTORY_REQUEST\020\262\n\022!\n\034MSG_ID_TAS" +
+      "K_TRAJECTORY_CHUNK\020\263\n\022)\n$MSG_ID_TASK_EXE" +
+      "CUTION_DELETE_REQUEST\020\264\n\022*\n%MSG_ID_TASK_" +
+      "EXECUTION_DELETE_RESPONSE\020\265\n\022&\n!MSG_ID_S" +
+      "YSTEM_CACHE_CLEAR_REQUEST\020\266\n\022\'\n\"MSG_ID_S" +
+      "YSTEM_CACHE_CLEAR_RESPONSE\020\267\n\022)\n$MSG_ID_" +
+      "TASK_RUNTIME_SETTINGS_REQUEST\020\270\n\022*\n%MSG_" +
+      "ID_TASK_RUNTIME_SETTINGS_RESPONSE\020\271\n\022!\n\034" +
+      "MSG_ID_DRAWING_DRAFT_REQUEST\020\272\n\022\"\n\035MSG_I" +
+      "D_DRAWING_DRAFT_RESPONSE\020\273\n\022\035\n\030MSG_ID_MA" +
+      "P_DRAFT_REQUEST\020\274\n\022\036\n\031MSG_ID_MAP_DRAFT_R" +
+      "ESPONSE\020\275\n\022\037\n\032MSG_ID_LOG_ARCHIVE_REQUEST" +
+      "\020\276\n\022 \n\033MSG_ID_LOG_ARCHIVE_RESPONSE\020\277\n*X\n" +
+      "\010DeviceId\022\023\n\017DEVICE_RESERVED\020\000\022\016\n\nDEVICE" +
+      "_APP\020\001\022\020\n\014DEVICE_LOWER\020\020\022\025\n\020DEVICE_BROAD" +
+      "CAST\020\377\001*v\n\013ComponentId\022\017\n\013COMP_SYSTEM\020\000\022" +
+      "\r\n\tCOMP_WIFI\020\004\022\021\n\rCOMP_SETTINGS\020\005\022\016\n\nCOM" +
+      "P_MEDIA\020\006\022\020\n\014COMP_CONTROL\020\007\022\022\n\016COMP_SCHE" +
+      "DULER\020\010*v\n\nResultCode\022\022\n\016RESULT_SUCCESS\020" +
+      "\000\022\030\n\024RESULT_INVALID_PARAM\020\001\022\026\n\022RESULT_UN" +
+      "SUPPORTED\020\002\022\017\n\013RESULT_BUSY\020\003\022\021\n\rRESULT_F" +
+      "AILED\020\004*;\n\014SystemStatus\022\025\n\021SYS_STATUS_NO" +
+      "RMAL\020\000\022\024\n\020SYS_STATUS_ERROR\020\001*Q\n\nWifiResu" +
+      "lt\022\020\n\014WIFI_PENDING\020\000\022\020\n\014WIFI_SUCCESS\020\001\022\r" +
+      "\n\tWIFI_FAIL\020\002\022\020\n\014WIFI_TIMEOUT\020\003*s\n\010WorkM" +
+      "ode\022\025\n\021WORK_MODE_UNKNOWN\020\000\022\024\n\020WORK_MODE_" +
+      "MANUAL\020\001\022\022\n\016WORK_MODE_AUTO\020\002\022\022\n\016WORK_MOD" +
+      "E_EDGE\020\003\022\022\n\016WORK_MODE_DOCK\020\004*z\n\rDiscLift" +
+      "State\022\033\n\027DISC_LIFT_STATE_UNKNOWN\020\000\022\026\n\022DI" +
+      "SC_LIFT_STATE_UP\020\001\022\030\n\024DISC_LIFT_STATE_DO" +
+      "WN\020\002\022\032\n\026DISC_LIFT_STATE_MOVING\020\003*W\n\017Disc" +
+      "LiftCommand\022\026\n\022DISC_LIFT_CMD_STOP\020\000\022\024\n\020D" +
+      "ISC_LIFT_CMD_UP\020\001\022\026\n\022DISC_LIFT_CMD_DOWN\020" +
+      "\002*\350\001\n\023ManualMotionCommand\022\026\n\022MANUAL_MOTI" +
+      "ON_STOP\020\000\022\031\n\025MANUAL_MOTION_FORWARD\020\001\022\032\n\026" +
+      "MANUAL_MOTION_BACKWARD\020\002\022\036\n\032MANUAL_MOTIO" +
+      "N_FORWARD_LEFT\020\003\022\037\n\033MANUAL_MOTION_FORWAR" +
+      "D_RIGHT\020\004\022\037\n\033MANUAL_MOTION_BACKWARD_LEFT" +
+      "\020\005\022 \n\034MANUAL_MOTION_BACKWARD_RIGHT\020\006*;\n\013" +
+      "CameraCodec\022\025\n\021CAMERA_CODEC_JPEG\020\000\022\025\n\021CA" +
+      "MERA_CODEC_H264\020\001*[\n\013MapEncoding\022\037\n\033MAP_" +
+      "ENCODING_OCCUPANCY_GRID\020\000\022\024\n\020MAP_ENCODIN" +
+      "G_PNG\020\001\022\025\n\021MAP_ENCODING_JSON\020\002*\202\001\n\nRegio" +
+      "nType\022\027\n\023REGION_TYPE_UNKNOWN\020\000\022\024\n\020REGION" +
+      "_TYPE_WORK\020\001\022\030\n\024REGION_TYPE_OBSTACLE\020\002\022\025" +
+      "\n\021REGION_TYPE_ERASE\020\003\022\024\n\020REGION_TYPE_CRO" +
+      "P\020\004*\306\001\n\tTaskState\022\023\n\017TASK_STATE_IDLE\020\000\022\024" +
+      "\n\020TASK_STATE_READY\020\001\022\027\n\023TASK_STATE_PLANN" +
+      "ING\020\002\022\026\n\022TASK_STATE_RUNNING\020\003\022\025\n\021TASK_ST",
+      "ATE_PAUSED\020\004\022\030\n\024TASK_STATE_COMPLETED\020\005\022\026" +
+      "\n\022TASK_STATE_STOPPED\020\006\022\024\n\020TASK_STATE_ERR" +
+      "OR\020\007*a\n\017TaskCommandType\022\022\n\016TASK_CMD_STAR" +
+      "T\020\000\022\022\n\016TASK_CMD_PAUSE\020\001\022\023\n\017TASK_CMD_RESU" +
+      "ME\020\002\022\021\n\rTASK_CMD_STOP\020\003*\337\002\n\020MapEditOpera" +
+      "tion\022\027\n\023MAP_EDIT_OP_UNKNOWN\020\000\022\"\n\036MAP_EDI" +
+      "T_OP_UPSERT_WORK_REGION\020\001\022&\n\"MAP_EDIT_OP" +
+      "_UPSERT_OBSTACLE_REGION\020\002\022\035\n\031MAP_EDIT_OP" +
+      "_DELETE_REGION\020\003\022\032\n\026MAP_EDIT_OP_PAINT_FR" +
+      "EE\020\004\022\036\n\032MAP_EDIT_OP_PAINT_OCCUPIED\020\005\022\035\n\031" +
+      "MAP_EDIT_OP_PAINT_UNKNOWN\020\006\022#\n\037MAP_EDIT_" +
+      "OP_CLEAR_OVERLAY_PATCH\020\007\022#\n\037MAP_EDIT_OP_" +
+      "UPSERT_ERASE_REGION\020\010\022\"\n\036MAP_EDIT_OP_UPS" +
+      "ERT_CROP_REGION\020\t*s\n\020MapSyncOperation\022\027\n" +
+      "\023MAP_SYNC_OP_UNKNOWN\020\000\022$\n MAP_SYNC_OP_DO" +
+      "WNLOAD_FROM_AURORA\020\001\022 \n\034MAP_SYNC_OP_UPLO" +
+      "AD_TO_AURORA\020\002*T\n\013MapModeType\022\024\n\020MAP_MOD" +
+      "E_UNKNOWN\020\000\022\024\n\020MAP_MODE_MAPPING\020\001\022\031\n\025MAP" +
+      "_MODE_LOCALIZATION\020\002*\262\001\n\020MapRequestStatu" +
+      "s\022\036\n\032MAP_REQUEST_STATUS_UNKNOWN\020\000\022\034\n\030MAP" +
+      "_REQUEST_STATUS_READY\020\001\022 \n\034MAP_REQUEST_S" +
+      "TATUS_NOT_READY\020\002\022 \n\034MAP_REQUEST_STATUS_" +
+      "NOT_FOUND\020\003\022\034\n\030MAP_REQUEST_STATUS_ERROR\020" +
+      "\004*>\n\013ChannelRole\022\025\n\021CHANNEL_ROLE_DATA\020\000\022" +
+      "\030\n\024CHANNEL_ROLE_CONTROL\020\001*\243\001\n\024ChannelSes" +
+      "sionAction\022\030\n\024CHANNEL_SESSION_OPEN\020\000\022\030\n\024" +
+      "CHANNEL_SESSION_BIND\020\001\022\035\n\031CHANNEL_SESSIO" +
+      "N_HEARTBEAT\020\002\022\033\n\027CHANNEL_SESSION_RELEASE" +
+      "\020\003\022\033\n\027CHANNEL_SESSION_RECOVER\020\004*>\n\025Drawi" +
+      "ngObstacleAction\022\021\n\rDRAWING_AVOID\020\000\022\022\n\016D" +
+      "RAWING_IGNORE\020\001*P\n\022DrawingLayerStatus\022\020\n" +
+      "\014DRAWING_NONE\020\000\022\025\n\021DRAWING_PUBLISHED\020\001\022\021" +
+      "\n\rDRAWING_STALE\020\002*p\n\025DrawingDraftOperati" +
+      "on\022\030\n\024DRAWING_CAPABILITIES\020\000\022\022\n\016DRAWING_" +
+      "UPLOAD\020\001\022\024\n\020DRAWING_VALIDATE\020\002\022\023\n\017DRAWIN" +
+      "G_DISCARD\020\003*\202\001\n\021MapDraftOperation\022\023\n\017MAP" +
+      "_DRAFT_QUERY\020\000\022\024\n\020MAP_DRAFT_FREEZE\020\001\022\024\n\020" +
+      "MAP_DRAFT_RESUME\020\002\022\025\n\021MAP_DRAFT_RESTART\020" +
+      "\003\022\025\n\021MAP_DRAFT_DISCARD\020\004*s\n\023LogArchiveOp" +
+      "eration\022\024\n\020LOG_ARCHIVE_LIST\020\000\022\027\n\023LOG_ARC" +
+      "HIVE_PREPARE\020\001\022\024\n\020LOG_ARCHIVE_READ\020\002\022\027\n\023" +
+      "LOG_ARCHIVE_RELEASE\020\003:-\n\004unit\022\035.google.p" +
+      "rotobuf.FieldOptions\030\321\206\003 \001(\t:.\n\005scale\022\035." +
+      "google.protobuf.FieldOptions\030\322\206\003 \001(\001b\006pr" +
+      "oto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -144224,6 +149156,24 @@ public final class SlLink {
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_sl_link_MapDraftResponse_descriptor,
         new java.lang.String[] { "RequestId", "Result", "Message", "Binding", "Exists", "MappingStopped", "FeatureVersion", });
+    internal_static_sl_link_LogArchiveRequest_descriptor =
+      getDescriptor().getMessageTypes().get(108);
+    internal_static_sl_link_LogArchiveRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_sl_link_LogArchiveRequest_descriptor,
+        new java.lang.String[] { "Operation", "StartMs", "EndMs", "ArchiveId", "ExportId", "Offset", "PageOffset", "RequestId", });
+    internal_static_sl_link_LogArchiveEntry_descriptor =
+      getDescriptor().getMessageTypes().get(109);
+    internal_static_sl_link_LogArchiveEntry_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_sl_link_LogArchiveEntry_descriptor,
+        new java.lang.String[] { "ArchiveId", "Name", "StartedAtMs", "Active", "OriginalBytes", });
+    internal_static_sl_link_LogArchiveResponse_descriptor =
+      getDescriptor().getMessageTypes().get(110);
+    internal_static_sl_link_LogArchiveResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_sl_link_LogArchiveResponse_descriptor,
+        new java.lang.String[] { "Result", "Message", "Entries", "NextPageOffset", "ArchiveCount", "UsedBytes", "RetentionCount", "RetentionBytes", "ExportId", "FileName", "SizeBytes", "Sha256", "Offset", "Data", "RequestId", "ActiveEntries", });
     unit.internalInit(descriptor.getExtensions().get(0));
     scale.internalInit(descriptor.getExtensions().get(1));
     com.google.protobuf.ExtensionRegistry registry =
