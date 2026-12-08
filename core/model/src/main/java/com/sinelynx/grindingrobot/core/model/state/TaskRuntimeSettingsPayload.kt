@@ -7,5 +7,8 @@ data class TaskRuntimeSettingsPayload(
     val discSpeedRpm: Int?,
     val maxRunSpeed: Float,
     val maxDiscSpeedRpm: Int,
-    val temporary: Boolean
+    val temporary: Boolean,
+    val discUturnSpeedRatio: Float? = null,
+    val pillarLowSpeedRpm: Int? = null,
+    val minPillarLowSpeedRpm: Int? = null
 )

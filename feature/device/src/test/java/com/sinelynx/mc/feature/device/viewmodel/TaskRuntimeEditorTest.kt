@@ -52,4 +52,19 @@ class TaskRuntimeEditorTest {
         assertEquals("0", stepRuntimeInput(TaskRuntimeField.DISC_RPM, "0", -1, settings))
         assertEquals("1500", stepRuntimeInput(TaskRuntimeField.DISC_RPM, Long.MAX_VALUE.toString(), 1, settings))
     }
+
+    @Test fun discAdjustmentsFollowBoardCapabilitiesAndUsePercentAndRpm() {
+        val corner = TaskRuntimeField.UTURN_RATIO
+        val pillar = TaskRuntimeField.PILLAR_LOW_RPM
+        assertFalse(settings.supportsField(corner))
+        assertFalse(settings.supportsField(pillar))
+        val updated = settings.copy(discUturnSpeedRatio = .805f, pillarLowSpeedRpm = 100, minPillarLowSpeedRpm = 41)
+        assertTrue(updated.supportsField(corner))
+        assertTrue(updated.supportsField(pillar))
+        assertEquals("80.5", runtimeInput(corner, updated))
+        assertNull(runtimeInputError(corner, "100", updated))
+        assertNotNull(runtimeInputError(corner, "100.01", updated))
+        assertNull(runtimeInputError(pillar, "41", updated))
+        assertNotNull(runtimeInputError(pillar, "40", updated))
+    }
 }

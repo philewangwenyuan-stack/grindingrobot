@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,6 +21,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -38,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sinelynx.grindingrobot.feature.device.viewmodel.DeviceStatusUiState
 import com.sinelynx.grindingrobot.feature.device.viewmodel.TaskRuntimeField
+import com.sinelynx.grindingrobot.feature.device.viewmodel.supportsField
 import com.sinelynx.grindingrobot.feature.common.component.CommonTipsDialog
 import com.sinelynx.grindingrobot.feature.common.component.DriveParameterSlider
 import com.sinelynx.grindingrobot.feature.common.R as CommonR
@@ -47,13 +51,14 @@ import kotlin.math.roundToInt
 internal fun TaskRuntimeSettingsDialog(
     state: DeviceStatusUiState,
     field: TaskRuntimeField,
+    onSelectDiscField: (TaskRuntimeField) -> Unit,
     onInputChange: (String) -> Unit,
     onStep: (Int) -> Unit,
     onApply: () -> Unit,
     onRetry: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val ready = state.runtimeSettings != null && !state.runtimeLoading && !state.runtimeApplying
+    val ready = state.runtimeSettings?.supportsField(field) == true && !state.runtimeLoading && !state.runtimeApplying
     val blue = Color(0xFF00A0E9)
     val navy = Color(0xFF202937)
     val muted = Color(0xFF9DA3AF)
@@ -92,7 +97,38 @@ internal fun TaskRuntimeSettingsDialog(
                             Text("读取设备设定值…")
                         }
                         state.runtimeSettings != null -> {
-                            val limit = if (field == TaskRuntimeField.RUN_SPEED) "大于 0～${state.runtimeSettings.maxRunSpeed} m/s" else "0～${state.runtimeSettings.maxDiscSpeedRpm} rpm"
+                            if (field != TaskRuntimeField.RUN_SPEED && state.runtimeSettings.supportsField(TaskRuntimeField.UTURN_RATIO)) {
+                                Row(
+                                    modifier = Modifier.selectableGroup(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    val discModes = listOf(
+                                        TaskRuntimeField.DISC_RPM to "研磨",
+                                        TaskRuntimeField.UTURN_RATIO to "掉头",
+                                        TaskRuntimeField.PILLAR_LOW_RPM to "绕柱重复通行"
+                                    )
+                                    for ((mode, label) in discModes) {
+                                        if (!state.runtimeSettings.supportsField(mode)) continue
+                                        FilterChip(
+                                            selected = field == mode,
+                                            enabled = ready,
+                                            onClick = { if (field != mode) onSelectDiscField(mode) },
+                                            label = { Text(label) },
+                                            colors = FilterChipDefaults.filterChipColors(
+                                                selectedContainerColor = Color(0xFFE2F5FF),
+                                                selectedLabelColor = Color(0xFF005E92)
+                                            )
+                                        )
+                                    }
+                                }
+                            }
+                            val limit = when (field) {
+                                TaskRuntimeField.RUN_SPEED -> "大于 0～${state.runtimeSettings.maxRunSpeed} m/s"
+                                TaskRuntimeField.DISC_RPM -> "0～${state.runtimeSettings.maxDiscSpeedRpm} rpm"
+                                TaskRuntimeField.UTURN_RATIO -> "大于 0，最大 100%"
+                                TaskRuntimeField.PILLAR_LOW_RPM ->
+                                    "${state.runtimeSettings.minPillarLowSpeedRpm}～${state.runtimeSettings.maxDiscSpeedRpm} rpm"
+                            }
                             Text("允许范围：$limit", fontSize = 12.sp, color = muted)
                             if (field == TaskRuntimeField.DISC_RPM) {
                                 val maximum = state.runtimeSettings.maxDiscSpeedRpm.coerceAtLeast(1)
@@ -110,7 +146,10 @@ internal fun TaskRuntimeSettingsDialog(
                                     modifier = Modifier.weight(1f), enabled = ready, singleLine = true,
                                     shape = RoundedCornerShape(10.dp),
                                     label = { Text("设定值 (${field.unit})") },
-                                    keyboardOptions = KeyboardOptions(keyboardType = if (field == TaskRuntimeField.RUN_SPEED) KeyboardType.Decimal else KeyboardType.Number)
+                                    keyboardOptions = KeyboardOptions(keyboardType = when (field) {
+                                        TaskRuntimeField.RUN_SPEED, TaskRuntimeField.UTURN_RATIO -> KeyboardType.Decimal
+                                        else -> KeyboardType.Number
+                                    })
                                 )
                                 TextButton(onClick = { onStep(1) }, enabled = ready) { Text("＋") }
                             }

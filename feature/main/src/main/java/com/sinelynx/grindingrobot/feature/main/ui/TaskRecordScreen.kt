@@ -20,9 +20,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -40,11 +42,12 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.sinelynx.grindingrobot.feature.common.component.DeviceStatusBar
 import com.sinelynx.grindingrobot.feature.main.R
 import com.sinelynx.grindingrobot.feature.main.ui.component.ConfirmOverlayDialog
 import com.sinelynx.grindingrobot.feature.main.viewmodel.TaskRecordItem
@@ -68,7 +71,7 @@ fun TaskRecordRoute(
     }
     TaskRecordScreen(
         uiState = uiState,
-        onDeleteRecord = viewModel::deleteRecord,
+        onDeleteRecords = viewModel::deleteRecords,
         onReplayClick = viewModel::openReplay,
         modifier = modifier
     )
@@ -77,23 +80,75 @@ fun TaskRecordRoute(
 @Composable
 fun TaskRecordScreen(
     uiState: TaskRecordUiState,
-    onDeleteRecord: (TaskRecordItem) -> Unit,
+    onDeleteRecords: (Set<String>) -> Unit,
     onReplayClick: (TaskRecordItem) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var pendingDeleteRecord by remember { mutableStateOf<TaskRecordItem?>(null) }
-    Box(
-        modifier = modifier.fillMaxSize()
-    ) {
+    var selecting by remember { mutableStateOf(false) }
+    var selectedIds by remember { mutableStateOf(emptySet<String>()) }
+    var pendingDeleteIds by remember { mutableStateOf(emptySet<String>()) }
+    val deletableIds = remember(uiState.records) {
+        uiState.records.map { it.executionId }.filter { it.isNotBlank() }.toSet()
+    }
+    val selected = selectedIds.intersect(deletableIds)
+    val deletion = uiState.deletion
+    val actionsEnabled = deletion == null && !uiState.isLoading
+
+    LaunchedEffect(deletableIds, deletion) {
+        if (deletion == null) {
+            val remainingSelection = selectedIds.intersect(deletableIds)
+            if (deletableIds.isEmpty() || (selectedIds.isNotEmpty() && remainingSelection.isEmpty())) {
+                selecting = false
+            }
+            selectedIds = remainingSelection
+        }
+    }
+
+    Box(modifier = modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
-            // 顶栏标题
-            Text(
-                text = "任务记录",
-                fontSize = 20.sp,
-                color = Color(0xFF202937),
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(bottom = 20.dp)
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "任务记录",
+                    fontSize = 20.sp,
+                    color = Color(0xFF202937),
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
+                )
+                if (deletion != null) {
+                    Text("删除中 ${deletion.deleted}/${deletion.total}")
+                } else if (selecting) {
+                    val allSelected = selected.isNotEmpty() && selected == deletableIds
+                    TextButton(
+                        onClick = { selectedIds = if (allSelected) emptySet() else deletableIds },
+                        enabled = actionsEnabled && deletableIds.isNotEmpty()
+                    ) {
+                        Text(if (allSelected) "取消全选" else "全选")
+                    }
+                    TextButton(onClick = {
+                        selecting = false
+                        selectedIds = emptySet()
+                    }) {
+                        Text("取消")
+                    }
+                    TextButton(
+                        onClick = { pendingDeleteIds = selected },
+                        enabled = actionsEnabled && selected.isNotEmpty()
+                    ) {
+                        Text("删除所选（${selected.size}）", color = if (actionsEnabled && selected.isNotEmpty()) {
+                            Color(0xFFB3261E)
+                        } else {
+                            Color(0xFF9DA3AF)
+                        })
+                    }
+                } else if (deletableIds.isNotEmpty()) {
+                    TextButton(onClick = { selecting = true }, enabled = actionsEnabled) {
+                        Text("批量删除")
+                    }
+                }
+            }
 
             if (uiState.isLoading && uiState.records.isEmpty()) {
                 Box(
@@ -141,9 +196,14 @@ fun TaskRecordScreen(
                     ) { record ->
                         TaskRecordCard(
                             record = record,
-                            deleteEnabled = uiState.deletingExecutionId == null &&
-                                record.executionId.isNotBlank(),
-                            onDeleteClick = { pendingDeleteRecord = record },
+                            actionsEnabled = actionsEnabled,
+                            selecting = selecting,
+                            selected = record.executionId in selected,
+                            onSelectionChanged = { checked ->
+                                selectedIds = if (checked) selectedIds + record.executionId
+                                else selectedIds - record.executionId
+                            },
+                            onDeleteClick = { pendingDeleteIds = setOf(record.executionId) },
                             onReplayClick = onReplayClick
                         )
                     }
@@ -152,26 +212,33 @@ fun TaskRecordScreen(
         }
     }
 
-    pendingDeleteRecord?.let { record ->
+    if (pendingDeleteIds.isNotEmpty()) {
+        val count = pendingDeleteIds.size
         ConfirmOverlayDialog(
-            title = "删除任务记录？",
-            message = "该次任务记录、轨迹及地图快照将被删除，且无法恢复",
-            confirmText = "确定",
+            title = if (count == 1) "删除任务记录？" else "删除 ${count} 条任务记录？",
+            message = if (count == 1) {
+                "该次任务记录、轨迹及地图快照将被删除，且无法恢复"
+            } else {
+                "选中的任务记录及其轨迹、地图快照将被删除，且无法恢复"
+            },
+            confirmText = "删除",
             cancelText = "取消",
             onConfirm = {
-                onDeleteRecord(record)
-                pendingDeleteRecord = null
+                if (actionsEnabled) onDeleteRecords(pendingDeleteIds)
+                pendingDeleteIds = emptySet()
             },
-            onCancel = {
-                pendingDeleteRecord = null
-            })
+            onCancel = { pendingDeleteIds = emptySet() }
+        )
     }
 }
 
 @Composable
 private fun TaskRecordCard(
     record: TaskRecordItem,
-    deleteEnabled: Boolean,
+    actionsEnabled: Boolean,
+    selecting: Boolean,
+    selected: Boolean,
+    onSelectionChanged: (Boolean) -> Unit,
     onDeleteClick: () -> Unit,
     onReplayClick: (TaskRecordItem) -> Unit
 ) {
@@ -284,42 +351,52 @@ private fun TaskRecordCard(
             }
         }
 
-        // 右侧：操作按钮 Row
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            // 删除按钮（灰色垃圾箱）
-            Box(
-                modifier = Modifier
-                    .size(36.dp)
-                    .clip(CircleShape)
-                    .alpha(if (deleteEnabled) 1f else 0.4f)
-                    .clickable(enabled = deleteEnabled, onClick = onDeleteClick),
-                contentAlignment = Alignment.Center
+        val canDelete = actionsEnabled && record.executionId.isNotBlank()
+        if (selecting) {
+            Checkbox(
+                checked = selected,
+                onCheckedChange = onSelectionChanged,
+                enabled = canDelete,
+                modifier = Modifier.semantics { contentDescription = record.taskName }
+            )
+        } else {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Icon(
-                    painter = painterResource(id = MapR.drawable.ic_workspace_del),
-                    contentDescription = "删除任务记录",
-                    tint = Color(0xFF9DA3AF),
-                    modifier = Modifier.size(36.dp)
-                )
-            }
+                // 删除按钮（灰色垃圾箱）
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(CircleShape)
+                        .alpha(if (canDelete) 1f else 0.4f)
+                        .clickable(enabled = canDelete, onClick = onDeleteClick),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        painter = painterResource(id = MapR.drawable.ic_workspace_del),
+                        contentDescription = "删除任务记录",
+                        tint = Color(0xFF9DA3AF),
+                        modifier = Modifier.size(36.dp)
+                    )
+                }
 
-            // 任务回放按钮
-            Box(
-                modifier = Modifier
-                    .size(36.dp)
-                    .clip(CircleShape)
-                    .background(Color(0xFF00A0E9))
-                    .clickable { onReplayClick(record) }, contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_task_record),
-                    contentDescription = "任务回放",
-                    tint = Color.White,
-                    modifier = Modifier.size(20.dp)
-                )
+                // 任务回放按钮
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFF00A0E9))
+                        .clickable(enabled = actionsEnabled) { onReplayClick(record) },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_task_record),
+                        contentDescription = "任务回放",
+                        tint = Color.White,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
             }
         }
     }

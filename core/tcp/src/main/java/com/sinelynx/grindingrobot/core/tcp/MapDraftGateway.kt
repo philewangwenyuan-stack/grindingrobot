@@ -35,7 +35,12 @@ class MapDraftGateway @Inject constructor(private val tcp: TcpManager) {
         val request = SlLink.MapDraftRequest.newBuilder().setRequestId(id).setOperation(operation).setMapId(mapId)
         MapEditSession.forMap(mapId)?.let { request.setEditBinding(it.toProto()) }
         val reply = async(start = CoroutineStart.UNDISPATCHED) {
-            withTimeout(if (operation == SlLink.MapDraftOperation.MAP_DRAFT_FREEZE) 120_000L else 30_000L) {
+            val timeoutMs = when (operation) {
+                SlLink.MapDraftOperation.MAP_DRAFT_FREEZE,
+                SlLink.MapDraftOperation.MAP_DRAFT_RESTART -> 120_000L
+                else -> 30_000L
+            }
+            withTimeout(timeoutMs) {
                 MapDraftReplies.responses.first { it.requestId == id }
             }
         }

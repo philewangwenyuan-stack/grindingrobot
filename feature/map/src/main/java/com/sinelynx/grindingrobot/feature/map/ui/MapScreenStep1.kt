@@ -56,11 +56,15 @@ fun MapScreenStep1(
     var confirmRestart by remember { mutableStateOf(false) }
     if (confirmRestart) DrawingConfirmDialog(
         title = "重新扫描？",
-        message = "将开始新的扫描，旧草稿保留。新地图需要重新擦除、对齐图纸和划区。",
+        message = if (uiState.isFrozen) {
+            "将开始新的扫描，旧草稿保留。新地图需要重新擦除、对齐图纸和划区。"
+        } else {
+            "当前扫描内容将被清空，确认后从头扫描。"
+        },
         confirmText = "重新扫描",
         onConfirm = { confirmRestart = false; viewModel.restartScanning() },
         onCancel = { confirmRestart = false },
-        cancelText = "返回编辑"
+        cancelText = if (uiState.isFrozen) "返回编辑" else "取消"
     )
     ManualDriveLifecycle(viewModel::onControlScreenEnter, viewModel::onControlScreenExit)
     DisposableEffect(viewModel, mapId) {
@@ -147,9 +151,9 @@ internal fun MapScreenContent(
             Row(Modifier.fillMaxWidth().height(80.dp), verticalAlignment = Alignment.Bottom,
                 horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                 MapWorkflowAction(if (uiState.isFrozen) "退出编辑" else "退出扫描", false, onCancelBuild)
-                if (uiState.isFrozen || uiState.mapLoadFailed) MapWorkflowAction("重新扫描", false, onRestart, enabled = !uiState.workflowBusy)
+                MapWorkflowAction("重新扫描", false, onRestart, enabled = !uiState.workflowBusy)
                 ManualDriveFooter(uiState.drive, onStop, Modifier.weight(1f))
-                MapWorkflowAction(if (uiState.workflowBusy) "保存草稿中…" else "下一步", true, onNextStep, enabled = !uiState.workflowBusy)
+                MapWorkflowAction(if (uiState.workflowBusy) "处理中…" else "下一步", true, onNextStep, enabled = !uiState.workflowBusy)
             }
         }
     }

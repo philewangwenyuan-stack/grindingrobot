@@ -9,6 +9,7 @@ import com.sinelynx.grindingrobot.core.model.state.DevicePosePayload
 import com.sinelynx.grindingrobot.core.model.state.DeviceStatusStream
 import com.sinelynx.grindingrobot.core.model.state.MapSaveStream
 import com.sinelynx.grindingrobot.core.model.state.MapBuildSessionStream
+import com.sinelynx.grindingrobot.core.model.state.MapEditSession
 import com.sinelynx.grindingrobot.core.model.state.WorkRegionPointPayload
 import com.sinelynx.grindingrobot.core.model.state.PathPlanPayload
 import com.sinelynx.grindingrobot.core.model.state.PathPlanStream
@@ -89,6 +90,9 @@ internal fun step4PathError(sent: Boolean, path: TaskPathPayload?, expectedDrawi
         "图纸草稿与规划版本不一致，请重新预览"
     else -> null
 }
+
+internal fun fixedMapIdOrNull(mapId: String?): String? =
+    mapId?.trim()?.takeIf { it.isNotEmpty() && it != "LIVE_MAP" }
 
 /** 兼容数据库的非空字段：仅在保存边界把缺失统计转为 0，不提前覆盖页面的空白状态。 */
 internal fun MapScreenStep4UiState.toSaveDraft(mapId: String) = Step4SaveMapDraft(
@@ -330,7 +334,8 @@ class MapScreenStep4ViewModel @Inject constructor(
     fun onSaveClick(mapId: String? = null, onSave: (Step4SaveMapDraft) -> Unit) {
         val state = _uiState.value
         if (state.isSaving) return
-        if (!state.canSave || MapBuildSessionStream.snapshotFor(mapId) == null) {
+        val snapshot = MapBuildSessionStream.snapshotFor(mapId)
+        if (!state.canSave || snapshot == null) {
             ToastUtils.showError(state.regionError ?: state.planningError ?: "地图区域或路径数据尚未完整")
             return
         }
@@ -338,11 +343,22 @@ class MapScreenStep4ViewModel @Inject constructor(
             ToastUtils.show("地图名称不得为空")
             return
         }
-        if (_uiState.value.isSaving) return
-        val drawingDraft=DrawingWorkflowDrafts.get(mapId)
-        val initialDraft = createSaveMapDraft(mapId)
-        val publishRequestId = drawingDraft?.saveRequestId ?: "publish_${mapId}_${com.sinelynx.grindingrobot.core.model.state.MapEditSession.forMap(mapId)?.baseRevision.orEmpty()}"
-        val draft = if(drawingDraft!=null)initialDraft.copy(mapId=drawingDraft.targetMapId)else initialDraft
+        val frozenMapId = fixedMapIdOrNull(snapshot.requestedMapId)
+        if (frozenMapId == null) {
+            ToastUtils.showError("未取得固定地图草稿，请返回扫描页重新打开草稿")
+            return
+        }
+        val drawingDraft = DrawingWorkflowDrafts.get(frozenMapId)
+        if (drawingDraft != null &&
+            (drawingDraft.sourceMapId != frozenMapId || drawingDraft.targetMapId != frozenMapId)
+        ) {
+            ToastUtils.showError("图纸与当前地图草稿不匹配，请返回图纸步骤重新确认")
+            return
+        }
+        val editBinding = MapEditSession.forMap(frozenMapId)
+        val publishRequestId = drawingDraft?.saveRequestId
+            ?: "publish_${frozenMapId}_${editBinding?.baseRevision.orEmpty()}_${editBinding?.editVersion ?: 0}"
+        val draft = state.toSaveDraft(frozenMapId)
         viewModelScope.launch {
             _uiState.update { it.copy(isSaving = true) }
             MapSaveStream.reset()
@@ -389,11 +405,6 @@ class MapScreenStep4ViewModel @Inject constructor(
                 onSave(actualDraft)
             }
         }
-    }
-
-    private fun createSaveMapDraft(mapId: String? = null): Step4SaveMapDraft {
-        val now = System.currentTimeMillis()
-        return _uiState.value.toSaveDraft(mapId?.takeIf { it.isNotBlank() } ?: "map_${now}")
     }
 
     /**

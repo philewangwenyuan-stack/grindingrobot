@@ -10,6 +10,14 @@ class Step4DrawingPreviewErrorTest {
     private fun path() = TaskPathPayload(taskId = "", pathVersion = 1, frameId = "map",
         alignmentYawDeg = 0f, points = listOf(TaskPathPointPayload(1f, 2f)), drawingDraftVersion = 7)
 
+    @Test fun liveRequestsCannotBeMistakenForFrozenMapIds() {
+        for (mapId in listOf(null, "", "LIVE_MAP", " LIVE_MAP ")) {
+            assertNull(fixedMapIdOrNull(mapId))
+        }
+        assertEquals("draft_a", fixedMapIdOrNull("draft_a"))
+        assertEquals("map_a", fixedMapIdOrNull("map_a"))
+    }
+
     @Test fun planningFailureTakesPrecedenceOverDefaultVersionZero() {
         val reason = "全局路径或车体包络与图纸地基相交，无法生成安全路径"
         val failed = path().copy(points = emptyList(), planned = false, result = "RESULT_FAILED",

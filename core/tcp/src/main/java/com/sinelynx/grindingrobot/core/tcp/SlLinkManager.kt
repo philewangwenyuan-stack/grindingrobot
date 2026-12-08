@@ -1681,7 +1681,10 @@ class SlLinkManager @Inject constructor(
                 discSpeedRpm = response.discSpeedRpm.takeIf { response.hasDiscSpeedRpm() },
                 maxRunSpeed = response.maxRunSpeed,
                 maxDiscSpeedRpm = response.maxDiscSpeedRpm,
-                temporary = response.temporary
+                temporary = response.temporary,
+                discUturnSpeedRatio = response.discUturnSpeedRatio.takeIf { response.hasDiscUturnSpeedRatio() },
+                pillarLowSpeedRpm = response.pillarLowSpeedRpm.takeIf { response.hasPillarLowSpeedRpm() },
+                minPillarLowSpeedRpm = response.minPillarLowSpeedRpm.takeIf { response.hasMinPillarLowSpeedRpm() }
             )
             val ticket = taskRuntimeReplies.complete(
                 ackSeq = frame.ackSeq.toInt(), sourceId = frame.srcId.toInt(), taskId = response.taskId,

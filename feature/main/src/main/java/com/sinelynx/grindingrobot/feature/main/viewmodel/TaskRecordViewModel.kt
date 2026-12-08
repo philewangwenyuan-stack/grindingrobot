@@ -14,15 +14,16 @@ import com.sinelynx.grindingrobot.navigation.AppNavigator
 import com.sinelynx.grindingrobot.navigation.routes.MapRoutes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
+import sl_link.SlLink
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -89,8 +90,48 @@ internal fun taskRecordDisplayName(
 data class TaskRecordUiState(
     val records: List<TaskRecordItem> = emptyList(),
     val isLoading: Boolean = false,
-    val deletingExecutionId: String? = null
+    val deletion: TaskRecordDeletionProgress? = null
 )
+
+data class TaskRecordDeletionProgress(val total: Int, val deleted: Int = 0)
+
+internal data class TaskRecordDeletionResult(
+    val deleted: Int,
+    val failureMessage: String?,
+    val confirmationTimedOut: Boolean = false
+)
+
+internal suspend fun deleteTaskRecords(
+    executionIds: List<String>,
+    replies: StateFlow<TaskExecutionDeletePayload?>,
+    requestDelete: (String) -> Boolean,
+    timeoutMs: Long,
+    onDeleted: (String) -> Unit
+): TaskRecordDeletionResult {
+    var deleted = 0
+    var failureMessage: String? = null
+    for (id in executionIds) {
+        if (!requestDelete(id)) {
+            return TaskRecordDeletionResult(deleted, "任务记录删除请求发送失败")
+        }
+        val reply = withTimeoutOrNull(timeoutMs) {
+            replies.filterNotNull().first { it.executionId == id }
+        } ?: return TaskRecordDeletionResult(
+            deleted, "任务记录删除请求超时", confirmationTimedOut = true
+        )
+        if (reply.isSuccess) {
+            deleted++
+            onDeleted(id)
+        } else if (failureMessage == null) {
+            failureMessage = if (reply.resultValue == SlLink.ResultCode.RESULT_BUSY_VALUE) {
+                "当前任务正在执行，无法删除"
+            } else {
+                reply.message.ifBlank { "任务记录删除失败" }
+            }
+        }
+    }
+    return TaskRecordDeletionResult(deleted, failureMessage)
+}
 
 @HiltViewModel
 class TaskRecordViewModel @Inject constructor(
@@ -104,14 +145,9 @@ class TaskRecordViewModel @Inject constructor(
     val uiState: StateFlow<TaskRecordUiState> = _uiState.asStateFlow()
     private var loadJob: Job? = null
     private var loadGeneration = 0L
-    private var deleteTimeoutJob: Job? = null
-
-    init {
-        observeTaskExecutionDelete()
-    }
 
     fun loadRecords() {
-        if (_uiState.value.isLoading) return
+        if (_uiState.value.isLoading || _uiState.value.deletion != null) return
         val generation = ++loadGeneration
         _uiState.update { it.copy(isLoading = true) }
         loadJob = viewModelScope.launch {
@@ -138,65 +174,47 @@ class TaskRecordViewModel @Inject constructor(
         )
     }
 
-    fun deleteRecord(record: TaskRecordItem) {
-        val executionId = record.executionId
-        if (executionId.isBlank()) {
-            ToastUtils.showError("任务执行标识为空，无法删除")
-            return
-        }
-        if (_uiState.value.deletingExecutionId != null) return
+    fun deleteRecords(selectedIds: Set<String>) {
+        val state = _uiState.value
+        if (state.deletion != null || state.isLoading) return
+        val ids = state.records.map { it.executionId }
+            .filter { it.isNotBlank() && it in selectedIds }
+            .distinct()
+        if (ids.isEmpty()) return
 
-        _uiState.update { it.copy(deletingExecutionId = executionId) }
-        TaskSchedulerStream.resetTaskExecutionDelete()
-        if (!tcpManager.requestTaskExecutionDelete(executionId)) {
-            finishDeleteWithError("任务记录删除请求发送失败")
-            return
-        }
-        deleteTimeoutJob?.cancel()
-        deleteTimeoutJob = viewModelScope.launch {
-            delay(TASK_DELETE_TIMEOUT_MS)
-            if (_uiState.value.deletingExecutionId == executionId) {
-                finishDeleteWithError("任务记录删除请求超时")
-            }
-        }
-    }
-
-    private fun observeTaskExecutionDelete() {
+        _uiState.update { it.copy(deletion = TaskRecordDeletionProgress(ids.size)) }
         viewModelScope.launch {
-            TaskSchedulerStream.taskExecutionDelete
-                .filterNotNull()
-                .collectLatest(::applyTaskExecutionDelete)
-        }
-    }
-
-    private fun applyTaskExecutionDelete(payload: TaskExecutionDeletePayload) {
-        val pendingExecutionId = _uiState.value.deletingExecutionId ?: return
-        if (payload.executionId.isNotBlank() && payload.executionId != pendingExecutionId) return
-
-        deleteTimeoutJob?.cancel()
-        if (payload.isSuccess) {
-            _uiState.update { current ->
-                current.copy(
-                    records = current.records.filterNot { it.executionId == pendingExecutionId },
-                    deletingExecutionId = null
+            val result = try {
+                deleteTaskRecords(
+                    executionIds = ids,
+                    replies = TaskSchedulerStream.taskExecutionDelete,
+                    requestDelete = { id ->
+                        TaskSchedulerStream.resetTaskExecutionDelete()
+                        tcpManager.requestTaskExecutionDelete(id)
+                    },
+                    timeoutMs = TASK_DELETE_TIMEOUT_MS,
+                    onDeleted = { id ->
+                        _uiState.update { current ->
+                            current.copy(
+                                records = current.records.filterNot { it.executionId == id },
+                                deletion = current.deletion?.let { it.copy(deleted = it.deleted + 1) }
+                            )
+                        }
+                    }
+                )
+            } finally {
+                _uiState.update { it.copy(deletion = null) }
+            }
+            val remaining = ids.size - result.deleted
+            when {
+                remaining == 0 -> ToastUtils.showSuccess("已删除 ${result.deleted} 条任务记录")
+                ids.size == 1 -> ToastUtils.showError(result.failureMessage ?: "任务记录删除失败")
+                else -> ToastUtils.showError(
+                    "已删除 ${result.deleted} 条，${remaining} 条未完成。${result.failureMessage.orEmpty()}"
                 )
             }
-            ToastUtils.showSuccess(payload.message.ifBlank { "任务记录已删除" })
-            return
+            if (result.confirmationTimedOut) loadRecords()
         }
-
-        val message = if (payload.resultValue == RESULT_BUSY_VALUE) {
-            "当前任务正在执行，无法删除"
-        } else {
-            payload.message.ifBlank { "任务记录删除失败" }
-        }
-        finishDeleteWithError(message)
-    }
-
-    private fun finishDeleteWithError(message: String) {
-        deleteTimeoutJob?.cancel()
-        _uiState.update { it.copy(deletingExecutionId = null) }
-        ToastUtils.showError(message)
     }
 
     private suspend fun applyTaskExecutionHistory(payload: TaskExecutionHistoryPayload) {
@@ -231,6 +249,5 @@ class TaskRecordViewModel @Inject constructor(
 
     private companion object {
         const val TASK_DELETE_TIMEOUT_MS = 180_000L
-        const val RESULT_BUSY_VALUE = 3
     }
 }

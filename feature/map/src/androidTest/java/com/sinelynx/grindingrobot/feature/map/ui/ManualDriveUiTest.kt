@@ -132,6 +132,7 @@ class ManualDriveUiTest {
     }
 
     @Test fun mapKeepsMapAndUsesSameProportionalControlsThenCapture() {
+        var restartRequests = 0
         val state = MapUiState(
             drive = ManualDriveState(direction = TravelDirection.FORWARD, steering = 0.5f, enabled = true),
             mapImageBytes = sampleMap(), mapImageSize = 1400 to 450,
@@ -140,13 +141,16 @@ class ManualDriveUiTest {
         )
         compose.setContent {
             MaterialTheme {
-                MapScreenContent(state, {}, {}, {}, { _, _ -> }, {}, {}, {}, {}, {}, {})
+                MapScreenContent(state, {}, {}, {}, { _, _ -> }, {}, {}, {}, {}, {},
+                    onNextStep = {}, onRestart = { restartRequests++ })
             }
         }
         compose.onNodeWithContentDescription("雷达图").assertExists()
         compose.onNodeWithTag("slider_行走速度").assertExists()
         compose.onNodeWithTag("slider_转向力度").assertExists()
         compose.onNodeWithTag("manual_stop").assertExists()
+        compose.onNodeWithTag("workflow_重新扫描").assertIsDisplayed().assertIsEnabled().performClick()
+        compose.runOnIdle { assertEquals(1, restartRequests) }
         capture("mapping-control.png")
     }
 
@@ -187,7 +191,7 @@ class ManualDriveUiTest {
         compose.setContent {
             MaterialTheme {
                 MapScreenContent(state, {}, {}, { motionEvents++ }, { _, _ -> motionEvents++ },
-                    { motionEvents++ }, { motionEvents++ }, {}, {}, {}, {})
+                    { motionEvents++ }, { motionEvents++ }, {}, {}, {}, {}, onRestart = {})
             }
         }
         fun zoom() = compose.onNodeWithTag("mapping_viewport").fetchSemanticsNode()
@@ -262,7 +266,7 @@ class ManualDriveUiTest {
                 if (step == 1) {
                     MapScreenContent(MapUiState(mapImageBytes = bytes, mapImageSize = state.mapImageSize,
                         mapGeo = geo, drive = ManualDriveState(enabled = true)), {}, {}, {}, { _, _ -> },
-                        {}, {}, {}, {}, {}, { step = 2 })
+                        {}, {}, {}, {}, {}, onNextStep = { step = 2 }, onRestart = {})
                 } else {
                     BoxWithConstraints(Modifier.fillMaxSize().background(Color(0xFFEBEEF2)).padding(12.dp)) {
                         val sideWidth = workflowSideWidth(maxWidth)
@@ -285,7 +289,7 @@ class ManualDriveUiTest {
                                             0f, geo, state.mapImageSize, state.bitmapDecodeSize,
                                             state.robotPose, 0.7, 1.0, emptyList(), emptyList(),
                                             emptyList(), emptyList(), emptyList(), null, false,
-                                            {}, {}, {}, {})
+                                            {}, {}, onConfirmArea = {}, onRemoveArea = {})
                                         else WorkflowMapPreview(state, bitmap, null)
                                     }
                                     if (step == 4) WorkflowSavePanel(state, {}, Modifier.width(sideWidth).fillMaxHeight())

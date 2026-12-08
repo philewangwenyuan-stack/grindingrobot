@@ -200,7 +200,7 @@ data class WorkspaceDraft(
     val forbiddenCirclesM: List<Pair<Pair<Float, Float>, Float>> = emptyList(),
     val robotWidth: Double = 1.0,
     val robotLength: Double = 1.5,
-    val robotPathSpacing: Double = 1.0,
+    val robotPathSpacing: Double = 0.7,
     val robotCoverage: Int = 0,
     val processType: ProcessType = ProcessType.ROUGH,
     val grindingParameter: GrindingParameter = GrindingParameter.GRIT_30,
@@ -214,13 +214,6 @@ data class WorkspaceDraft(
     val endPointM: Pair<Float, Float>? = null,
     val pathSpacing: Int = 1,
     val scanDirection: String = "X"
-)
-
-internal fun WorkspaceDraft.resetBoundaryForReconfiguration(): WorkspaceDraft = copy(
-    boundaryConfigured = false,
-    boundaryDrawMode = BoundaryDrawMode.RECTANGLE,
-    boundaryRectCornersM = emptyList(),
-    boundaryPolygonPointsM = emptyList()
 )
 
 internal fun WorkspaceDraft.resetForbiddenForReconfiguration(): WorkspaceDraft = copy(
@@ -625,27 +618,11 @@ class MapScreenStep3ViewModel @Inject constructor(
     }
 
     fun openBoundaryEditor() {
-        _uiState.update { state ->
-            state.copy(
-                panelMode = WorkspacePanelMode.BOUNDARY_EDITOR,
-                workspaceDraft = state.workspaceDraft.resetBoundaryForReconfiguration()
-            )
-        }
+        _uiState.update { it.copy(panelMode = WorkspacePanelMode.BOUNDARY_EDITOR) }
     }
 
     fun closeBoundaryEditor() {
         _uiState.update { it.copy(panelMode = WorkspacePanelMode.ADD) }
-    }
-
-    fun setBoundaryDrawMode(mode: BoundaryDrawMode) {
-        _uiState.update { state ->
-            state.copy(
-                panelMode = WorkspacePanelMode.BOUNDARY_EDITOR,
-                workspaceDraft = state.workspaceDraft.copy(
-                    boundaryDrawMode = mode
-                )
-            )
-        }
     }
 
     fun confirmBoundaryCorners(
@@ -676,6 +653,7 @@ class MapScreenStep3ViewModel @Inject constructor(
             state.copy(
                 workspaceDraft = state.workspaceDraft.copy(
                     boundaryConfigured = true,
+                    boundaryDrawMode = BoundaryDrawMode.RECTANGLE,
                     boundaryRectCornersM = listOfNotNull(worldLt, worldRt, worldRb, worldLb),
                     boundaryPolygonPointsM = emptyList()
                 )
@@ -697,6 +675,7 @@ class MapScreenStep3ViewModel @Inject constructor(
             state.copy(
                 workspaceDraft = state.workspaceDraft.copy(
                     boundaryConfigured = true,
+                    boundaryDrawMode = BoundaryDrawMode.POLYGON,
                     boundaryRectCornersM = emptyList(),
                     boundaryPolygonPointsM = worldPoints.filterNotNull()
                 )
@@ -1347,7 +1326,10 @@ class MapScreenStep3ViewModel @Inject constructor(
                 workspaceDraft = state.workspaceDraft.copy(
                     robotWidth = formatOneDecimal(settings.vehicleWidth.toDouble()),
                     robotLength = formatOneDecimal(settings.vehicleLength.toDouble()),
-                    robotPathSpacing = formatOneDecimal(settings.defaultPathSpacing.toDouble()),
+                    robotPathSpacing = settings.defaultPathSpacing
+                        .takeIf { it.isFinite() && it > 0f }
+                        ?.let { formatOneDecimal(it.toDouble()) }
+                        ?: state.workspaceDraft.robotPathSpacing,
                     robotCoverage = coverage
                 )
             )

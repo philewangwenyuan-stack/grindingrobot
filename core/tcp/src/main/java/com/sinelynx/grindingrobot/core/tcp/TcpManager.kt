@@ -1108,11 +1108,15 @@ class TcpManager @Inject constructor(
         taskId: String,
         runSpeed: Float? = null,
         discSpeedRpm: Int? = null,
-        dstId: UByte = 0x10u
+        dstId: UByte = 0x10u,
+        discUturnSpeedRatio: Float? = null,
+        pillarLowSpeedRpm: Int? = null
     ): DeviceCommandResult {
         val request = SlLink.TaskRuntimeSettingsRequest.newBuilder().setTaskId(taskId)
         runSpeed?.let { request.setRunSpeed(it) }
         discSpeedRpm?.let { request.setDiscSpeedRpm(it) }
+        discUturnSpeedRatio?.let { request.setDiscUturnSpeedRatio(it) }
+        pillarLowSpeedRpm?.let { request.setPillarLowSpeedRpm(it) }
         return executeConfirmedCommand(
             sl_link.SlMessageBuilder.buildTaskRuntimeSettingsRequestRaw(request.build().toByteArray(), dstId),
             slLinkManager.taskRuntimeReplies, taskId, "TASK_RUNTIME_SETTINGS", 5_000L

@@ -178,18 +178,23 @@ class MapViewModel @Inject constructor(
     fun startMapSnapshotLoop(mapId: String? = null) {
         // Returning to Step1 resumes the device draft; page navigation never restarts scanning.
         stopMapSnapshotLoop()
-        currentMapId = mapId
+        val fixedMapId = fixedMapIdOrNull(mapId)
+        currentMapId = fixedMapId
         lastFrame = null
-        if (mapId.isNullOrBlank() && MapBuildSessionStream.snapshot.value == null) MapBuildSessionStream.begin(mapId)
+        validatedFrame = null
+        validatedSize = null
+        capturePending = false
+        if (fixedMapId == null && MapBuildSessionStream.snapshot.value == null) MapBuildSessionStream.begin()
         MapImageStream.reset()
         _uiState.update { it.copy(mapImageBytes = null, mapImageSize = null, mapGeo = null,
-            mapLoadMessage = "地图加载中...", mapLoadFailed = false) }
+            isFrozen = false, mapLoadMessage = "地图加载中...", mapLoadFailed = false) }
         mapActive = true
         requestJob = viewModelScope.launch {
             try {
-                val unfinished = if (mapId.isNullOrBlank()) mapDrafts.query() else null
+                val unfinished = if (fixedMapId == null) mapDrafts.query() else null
                 capturePending = unfinished?.exists == true && !unfinished.mappingStopped
-                val stableId = mapId?.takeIf { it.isNotBlank() } ?: unfinished?.binding?.mapId?.takeIf { unfinished.mappingStopped }
+                val stableId = fixedMapId ?: unfinished?.takeIf { it.mappingStopped }
+                    ?.binding?.mapId?.let(::fixedMapIdOrNull)
                 if (stableId != null) {
                     if (stableId.startsWith("draft_")) mapDrafts.resume(stableId)
                     currentMapId = stableId
@@ -213,7 +218,7 @@ class MapViewModel @Inject constructor(
                 val requestId = ((UUID.randomUUID().mostSignificantBits and Long.MAX_VALUE)
                     .takeIf { it != 0L } ?: 1L)
                 activeRequestId = requestId
-                if (!tcpManager.requestMapSnapshot(mapId, requestId = requestId)) {
+                if (!tcpManager.requestMapSnapshot(fixedMapId, requestId = requestId)) {
                     activeRequestId = null
                     _uiState.update { it.copy(mapLoadMessage = "地图请求发送失败，正在重试...") }
                     delay(500L)
@@ -351,7 +356,13 @@ class MapViewModel @Inject constructor(
     fun onNextStep(onReady: () -> Unit) {
         controller.stop()
         if (_uiState.value.workflowBusy) return
-        if (_uiState.value.isFrozen) { onReady(); return }
+        val fixedMapId = fixedMapIdOrNull(currentMapId)
+        if (_uiState.value.isFrozen && fixedMapId != null &&
+            MapBuildSessionStream.snapshotFor(fixedMapId) != null
+        ) {
+            onReady()
+            return
+        }
         val frame = lastFrame
         if (!capturePending && (frame == null || validatedFrame !== frame)) {
             ToastUtils.showError("请等待完整有效的地图帧")

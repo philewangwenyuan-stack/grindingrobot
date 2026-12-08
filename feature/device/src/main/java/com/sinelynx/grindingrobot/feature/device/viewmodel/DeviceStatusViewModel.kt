@@ -455,6 +455,15 @@ class DeviceStatusViewModel @Inject constructor(
         _uiState.update { it.copy(runtimeEditor = null, runtimeLoading = false) }
     }
 
+    fun selectDiscRuntimeField(field: TaskRuntimeField) {
+        val state = _uiState.value
+        val settings = state.runtimeSettings ?: return
+        if (state.runtimeEditor == null || state.runtimeEditor == TaskRuntimeField.RUN_SPEED ||
+            field == TaskRuntimeField.RUN_SPEED || !canEditRuntime(state) ||
+            state.runtimeLoading || state.runtimeApplying || !settings.supportsField(field)) return
+        _uiState.update { it.copy(runtimeEditor = field, runtimeInput = runtimeInput(field, settings), runtimeError = null) }
+    }
+
     fun updateRuntimeInput(value: String) {
         if (_uiState.value.runtimeLoading || _uiState.value.runtimeApplying) return
         _uiState.update { it.copy(runtimeInput = value, runtimeError = null) }
@@ -472,6 +481,7 @@ class DeviceStatusViewModel @Inject constructor(
         val field = state.runtimeEditor ?: return
         val settings = state.runtimeSettings ?: return
         if (!canEditRuntime(state) || state.runtimeLoading || state.runtimeApplying || pendingTaskCommands.isNotEmpty()) return
+        if (!settings.supportsField(field)) return
         runtimeInputError(field, state.runtimeInput, settings)?.let { message ->
             _uiState.update { it.copy(runtimeError = message) }
             return
@@ -482,11 +492,13 @@ class DeviceStatusViewModel @Inject constructor(
             val result = tcpManager.executeTaskRuntimeSettings(
                 taskId,
                 runSpeed = state.runtimeInput.toFloatOrNull().takeIf { field == TaskRuntimeField.RUN_SPEED },
-                discSpeedRpm = state.runtimeInput.toIntOrNull().takeIf { field == TaskRuntimeField.DISC_RPM }
+                discSpeedRpm = state.runtimeInput.toIntOrNull().takeIf { field == TaskRuntimeField.DISC_RPM },
+                discUturnSpeedRatio = state.runtimeInput.toFloatOrNull()?.div(100f).takeIf { field == TaskRuntimeField.UTURN_RATIO },
+                pillarLowSpeedRpm = state.runtimeInput.toIntOrNull().takeIf { field == TaskRuntimeField.PILLAR_LOW_RPM }
             )
             if (!canEditRuntime(_uiState.value) || _uiState.value.currentTaskId != taskId) return@launch
             val confirmed = (result as? DeviceCommandResult.Confirmed)?.runtimeSettings
-            if (confirmed?.isUsableFor(taskId) == true) {
+            if (confirmed?.isUsableFor(taskId) == true && confirmed.supportsField(field)) {
                 _uiState.update { it.copy(runtimeSettings = confirmed, runtimeInput = runtimeInput(field, confirmed), runtimeApplying = false) }
                 ToastUtils.showSuccess("${field.label}已确认，仅本次任务生效")
             } else {

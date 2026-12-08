@@ -42823,6 +42823,28 @@ public final class SlLink {
      * @return The discSpeedRpm.
      */
     int getDiscSpeedRpm();
+
+    /**
+     * <code>optional float disc_uturn_speed_ratio = 4;</code>
+     * @return Whether the discUturnSpeedRatio field is set.
+     */
+    boolean hasDiscUturnSpeedRatio();
+    /**
+     * <code>optional float disc_uturn_speed_ratio = 4;</code>
+     * @return The discUturnSpeedRatio.
+     */
+    float getDiscUturnSpeedRatio();
+
+    /**
+     * <code>optional uint32 pillar_low_speed_rpm = 5;</code>
+     * @return Whether the pillarLowSpeedRpm field is set.
+     */
+    boolean hasPillarLowSpeedRpm();
+    /**
+     * <code>optional uint32 pillar_low_speed_rpm = 5;</code>
+     * @return The pillarLowSpeedRpm.
+     */
+    int getPillarLowSpeedRpm();
   }
   /**
    * <pre>
@@ -42943,6 +42965,44 @@ public final class SlLink {
       return discSpeedRpm_;
     }
 
+    public static final int DISC_UTURN_SPEED_RATIO_FIELD_NUMBER = 4;
+    private float discUturnSpeedRatio_ = 0F;
+    /**
+     * <code>optional float disc_uturn_speed_ratio = 4;</code>
+     * @return Whether the discUturnSpeedRatio field is set.
+     */
+    @java.lang.Override
+    public boolean hasDiscUturnSpeedRatio() {
+      return ((bitField0_ & 0x00000004) != 0);
+    }
+    /**
+     * <code>optional float disc_uturn_speed_ratio = 4;</code>
+     * @return The discUturnSpeedRatio.
+     */
+    @java.lang.Override
+    public float getDiscUturnSpeedRatio() {
+      return discUturnSpeedRatio_;
+    }
+
+    public static final int PILLAR_LOW_SPEED_RPM_FIELD_NUMBER = 5;
+    private int pillarLowSpeedRpm_ = 0;
+    /**
+     * <code>optional uint32 pillar_low_speed_rpm = 5;</code>
+     * @return Whether the pillarLowSpeedRpm field is set.
+     */
+    @java.lang.Override
+    public boolean hasPillarLowSpeedRpm() {
+      return ((bitField0_ & 0x00000008) != 0);
+    }
+    /**
+     * <code>optional uint32 pillar_low_speed_rpm = 5;</code>
+     * @return The pillarLowSpeedRpm.
+     */
+    @java.lang.Override
+    public int getPillarLowSpeedRpm() {
+      return pillarLowSpeedRpm_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -42966,6 +43026,12 @@ public final class SlLink {
       if (((bitField0_ & 0x00000002) != 0)) {
         output.writeUInt32(3, discSpeedRpm_);
       }
+      if (((bitField0_ & 0x00000004) != 0)) {
+        output.writeFloat(4, discUturnSpeedRatio_);
+      }
+      if (((bitField0_ & 0x00000008) != 0)) {
+        output.writeUInt32(5, pillarLowSpeedRpm_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -42985,6 +43051,14 @@ public final class SlLink {
       if (((bitField0_ & 0x00000002) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt32Size(3, discSpeedRpm_);
+      }
+      if (((bitField0_ & 0x00000004) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeFloatSize(4, discUturnSpeedRatio_);
+      }
+      if (((bitField0_ & 0x00000008) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(5, pillarLowSpeedRpm_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -43014,6 +43088,17 @@ public final class SlLink {
         if (getDiscSpeedRpm()
             != other.getDiscSpeedRpm()) return false;
       }
+      if (hasDiscUturnSpeedRatio() != other.hasDiscUturnSpeedRatio()) return false;
+      if (hasDiscUturnSpeedRatio()) {
+        if (java.lang.Float.floatToIntBits(getDiscUturnSpeedRatio())
+            != java.lang.Float.floatToIntBits(
+                other.getDiscUturnSpeedRatio())) return false;
+      }
+      if (hasPillarLowSpeedRpm() != other.hasPillarLowSpeedRpm()) return false;
+      if (hasPillarLowSpeedRpm()) {
+        if (getPillarLowSpeedRpm()
+            != other.getPillarLowSpeedRpm()) return false;
+      }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -43035,6 +43120,15 @@ public final class SlLink {
       if (hasDiscSpeedRpm()) {
         hash = (37 * hash) + DISC_SPEED_RPM_FIELD_NUMBER;
         hash = (53 * hash) + getDiscSpeedRpm();
+      }
+      if (hasDiscUturnSpeedRatio()) {
+        hash = (37 * hash) + DISC_UTURN_SPEED_RATIO_FIELD_NUMBER;
+        hash = (53 * hash) + java.lang.Float.floatToIntBits(
+            getDiscUturnSpeedRatio());
+      }
+      if (hasPillarLowSpeedRpm()) {
+        hash = (37 * hash) + PILLAR_LOW_SPEED_RPM_FIELD_NUMBER;
+        hash = (53 * hash) + getPillarLowSpeedRpm();
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -43175,6 +43269,8 @@ public final class SlLink {
         taskId_ = "";
         runSpeed_ = 0F;
         discSpeedRpm_ = 0;
+        discUturnSpeedRatio_ = 0F;
+        pillarLowSpeedRpm_ = 0;
         return this;
       }
 
@@ -43219,6 +43315,14 @@ public final class SlLink {
         if (((from_bitField0_ & 0x00000004) != 0)) {
           result.discSpeedRpm_ = discSpeedRpm_;
           to_bitField0_ |= 0x00000002;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.discUturnSpeedRatio_ = discUturnSpeedRatio_;
+          to_bitField0_ |= 0x00000004;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.pillarLowSpeedRpm_ = pillarLowSpeedRpm_;
+          to_bitField0_ |= 0x00000008;
         }
         result.bitField0_ |= to_bitField0_;
       }
@@ -43278,6 +43382,12 @@ public final class SlLink {
         if (other.hasDiscSpeedRpm()) {
           setDiscSpeedRpm(other.getDiscSpeedRpm());
         }
+        if (other.hasDiscUturnSpeedRatio()) {
+          setDiscUturnSpeedRatio(other.getDiscUturnSpeedRatio());
+        }
+        if (other.hasPillarLowSpeedRpm()) {
+          setPillarLowSpeedRpm(other.getPillarLowSpeedRpm());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -43319,6 +43429,16 @@ public final class SlLink {
                 bitField0_ |= 0x00000004;
                 break;
               } // case 24
+              case 37: {
+                discUturnSpeedRatio_ = input.readFloat();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 37
+              case 40: {
+                pillarLowSpeedRpm_ = input.readUInt32();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 40
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -43487,6 +43607,86 @@ public final class SlLink {
         onChanged();
         return this;
       }
+
+      private float discUturnSpeedRatio_ ;
+      /**
+       * <code>optional float disc_uturn_speed_ratio = 4;</code>
+       * @return Whether the discUturnSpeedRatio field is set.
+       */
+      @java.lang.Override
+      public boolean hasDiscUturnSpeedRatio() {
+        return ((bitField0_ & 0x00000008) != 0);
+      }
+      /**
+       * <code>optional float disc_uturn_speed_ratio = 4;</code>
+       * @return The discUturnSpeedRatio.
+       */
+      @java.lang.Override
+      public float getDiscUturnSpeedRatio() {
+        return discUturnSpeedRatio_;
+      }
+      /**
+       * <code>optional float disc_uturn_speed_ratio = 4;</code>
+       * @param value The discUturnSpeedRatio to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDiscUturnSpeedRatio(float value) {
+
+        discUturnSpeedRatio_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional float disc_uturn_speed_ratio = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDiscUturnSpeedRatio() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        discUturnSpeedRatio_ = 0F;
+        onChanged();
+        return this;
+      }
+
+      private int pillarLowSpeedRpm_ ;
+      /**
+       * <code>optional uint32 pillar_low_speed_rpm = 5;</code>
+       * @return Whether the pillarLowSpeedRpm field is set.
+       */
+      @java.lang.Override
+      public boolean hasPillarLowSpeedRpm() {
+        return ((bitField0_ & 0x00000010) != 0);
+      }
+      /**
+       * <code>optional uint32 pillar_low_speed_rpm = 5;</code>
+       * @return The pillarLowSpeedRpm.
+       */
+      @java.lang.Override
+      public int getPillarLowSpeedRpm() {
+        return pillarLowSpeedRpm_;
+      }
+      /**
+       * <code>optional uint32 pillar_low_speed_rpm = 5;</code>
+       * @param value The pillarLowSpeedRpm to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPillarLowSpeedRpm(int value) {
+
+        pillarLowSpeedRpm_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 pillar_low_speed_rpm = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPillarLowSpeedRpm() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        pillarLowSpeedRpm_ = 0;
+        onChanged();
+        return this;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -43629,6 +43829,39 @@ public final class SlLink {
      * @return The temporary.
      */
     boolean getTemporary();
+
+    /**
+     * <code>optional float disc_uturn_speed_ratio = 9;</code>
+     * @return Whether the discUturnSpeedRatio field is set.
+     */
+    boolean hasDiscUturnSpeedRatio();
+    /**
+     * <code>optional float disc_uturn_speed_ratio = 9;</code>
+     * @return The discUturnSpeedRatio.
+     */
+    float getDiscUturnSpeedRatio();
+
+    /**
+     * <code>optional uint32 pillar_low_speed_rpm = 10;</code>
+     * @return Whether the pillarLowSpeedRpm field is set.
+     */
+    boolean hasPillarLowSpeedRpm();
+    /**
+     * <code>optional uint32 pillar_low_speed_rpm = 10;</code>
+     * @return The pillarLowSpeedRpm.
+     */
+    int getPillarLowSpeedRpm();
+
+    /**
+     * <code>optional uint32 min_pillar_low_speed_rpm = 11;</code>
+     * @return Whether the minPillarLowSpeedRpm field is set.
+     */
+    boolean hasMinPillarLowSpeedRpm();
+    /**
+     * <code>optional uint32 min_pillar_low_speed_rpm = 11;</code>
+     * @return The minPillarLowSpeedRpm.
+     */
+    int getMinPillarLowSpeedRpm();
   }
   /**
    * Protobuf type {@code sl_link.TaskRuntimeSettingsResponse}
@@ -43836,6 +44069,63 @@ public final class SlLink {
       return temporary_;
     }
 
+    public static final int DISC_UTURN_SPEED_RATIO_FIELD_NUMBER = 9;
+    private float discUturnSpeedRatio_ = 0F;
+    /**
+     * <code>optional float disc_uturn_speed_ratio = 9;</code>
+     * @return Whether the discUturnSpeedRatio field is set.
+     */
+    @java.lang.Override
+    public boolean hasDiscUturnSpeedRatio() {
+      return ((bitField0_ & 0x00000004) != 0);
+    }
+    /**
+     * <code>optional float disc_uturn_speed_ratio = 9;</code>
+     * @return The discUturnSpeedRatio.
+     */
+    @java.lang.Override
+    public float getDiscUturnSpeedRatio() {
+      return discUturnSpeedRatio_;
+    }
+
+    public static final int PILLAR_LOW_SPEED_RPM_FIELD_NUMBER = 10;
+    private int pillarLowSpeedRpm_ = 0;
+    /**
+     * <code>optional uint32 pillar_low_speed_rpm = 10;</code>
+     * @return Whether the pillarLowSpeedRpm field is set.
+     */
+    @java.lang.Override
+    public boolean hasPillarLowSpeedRpm() {
+      return ((bitField0_ & 0x00000008) != 0);
+    }
+    /**
+     * <code>optional uint32 pillar_low_speed_rpm = 10;</code>
+     * @return The pillarLowSpeedRpm.
+     */
+    @java.lang.Override
+    public int getPillarLowSpeedRpm() {
+      return pillarLowSpeedRpm_;
+    }
+
+    public static final int MIN_PILLAR_LOW_SPEED_RPM_FIELD_NUMBER = 11;
+    private int minPillarLowSpeedRpm_ = 0;
+    /**
+     * <code>optional uint32 min_pillar_low_speed_rpm = 11;</code>
+     * @return Whether the minPillarLowSpeedRpm field is set.
+     */
+    @java.lang.Override
+    public boolean hasMinPillarLowSpeedRpm() {
+      return ((bitField0_ & 0x00000010) != 0);
+    }
+    /**
+     * <code>optional uint32 min_pillar_low_speed_rpm = 11;</code>
+     * @return The minPillarLowSpeedRpm.
+     */
+    @java.lang.Override
+    public int getMinPillarLowSpeedRpm() {
+      return minPillarLowSpeedRpm_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -43873,6 +44163,15 @@ public final class SlLink {
       }
       if (temporary_ != false) {
         output.writeBool(8, temporary_);
+      }
+      if (((bitField0_ & 0x00000004) != 0)) {
+        output.writeFloat(9, discUturnSpeedRatio_);
+      }
+      if (((bitField0_ & 0x00000008) != 0)) {
+        output.writeUInt32(10, pillarLowSpeedRpm_);
+      }
+      if (((bitField0_ & 0x00000010) != 0)) {
+        output.writeUInt32(11, minPillarLowSpeedRpm_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -43913,6 +44212,18 @@ public final class SlLink {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(8, temporary_);
       }
+      if (((bitField0_ & 0x00000004) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeFloatSize(9, discUturnSpeedRatio_);
+      }
+      if (((bitField0_ & 0x00000008) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(10, pillarLowSpeedRpm_);
+      }
+      if (((bitField0_ & 0x00000010) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(11, minPillarLowSpeedRpm_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -43951,6 +44262,22 @@ public final class SlLink {
           != other.getMaxDiscSpeedRpm()) return false;
       if (getTemporary()
           != other.getTemporary()) return false;
+      if (hasDiscUturnSpeedRatio() != other.hasDiscUturnSpeedRatio()) return false;
+      if (hasDiscUturnSpeedRatio()) {
+        if (java.lang.Float.floatToIntBits(getDiscUturnSpeedRatio())
+            != java.lang.Float.floatToIntBits(
+                other.getDiscUturnSpeedRatio())) return false;
+      }
+      if (hasPillarLowSpeedRpm() != other.hasPillarLowSpeedRpm()) return false;
+      if (hasPillarLowSpeedRpm()) {
+        if (getPillarLowSpeedRpm()
+            != other.getPillarLowSpeedRpm()) return false;
+      }
+      if (hasMinPillarLowSpeedRpm() != other.hasMinPillarLowSpeedRpm()) return false;
+      if (hasMinPillarLowSpeedRpm()) {
+        if (getMinPillarLowSpeedRpm()
+            != other.getMinPillarLowSpeedRpm()) return false;
+      }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -43985,6 +44312,19 @@ public final class SlLink {
       hash = (37 * hash) + TEMPORARY_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getTemporary());
+      if (hasDiscUturnSpeedRatio()) {
+        hash = (37 * hash) + DISC_UTURN_SPEED_RATIO_FIELD_NUMBER;
+        hash = (53 * hash) + java.lang.Float.floatToIntBits(
+            getDiscUturnSpeedRatio());
+      }
+      if (hasPillarLowSpeedRpm()) {
+        hash = (37 * hash) + PILLAR_LOW_SPEED_RPM_FIELD_NUMBER;
+        hash = (53 * hash) + getPillarLowSpeedRpm();
+      }
+      if (hasMinPillarLowSpeedRpm()) {
+        hash = (37 * hash) + MIN_PILLAR_LOW_SPEED_RPM_FIELD_NUMBER;
+        hash = (53 * hash) + getMinPillarLowSpeedRpm();
+      }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -44124,6 +44464,9 @@ public final class SlLink {
         maxRunSpeed_ = 0F;
         maxDiscSpeedRpm_ = 0;
         temporary_ = false;
+        discUturnSpeedRatio_ = 0F;
+        pillarLowSpeedRpm_ = 0;
+        minPillarLowSpeedRpm_ = 0;
         return this;
       }
 
@@ -44183,6 +44526,18 @@ public final class SlLink {
         }
         if (((from_bitField0_ & 0x00000080) != 0)) {
           result.temporary_ = temporary_;
+        }
+        if (((from_bitField0_ & 0x00000100) != 0)) {
+          result.discUturnSpeedRatio_ = discUturnSpeedRatio_;
+          to_bitField0_ |= 0x00000004;
+        }
+        if (((from_bitField0_ & 0x00000200) != 0)) {
+          result.pillarLowSpeedRpm_ = pillarLowSpeedRpm_;
+          to_bitField0_ |= 0x00000008;
+        }
+        if (((from_bitField0_ & 0x00000400) != 0)) {
+          result.minPillarLowSpeedRpm_ = minPillarLowSpeedRpm_;
+          to_bitField0_ |= 0x00000010;
         }
         result.bitField0_ |= to_bitField0_;
       }
@@ -44259,6 +44614,15 @@ public final class SlLink {
         if (other.getTemporary() != false) {
           setTemporary(other.getTemporary());
         }
+        if (other.hasDiscUturnSpeedRatio()) {
+          setDiscUturnSpeedRatio(other.getDiscUturnSpeedRatio());
+        }
+        if (other.hasPillarLowSpeedRpm()) {
+          setPillarLowSpeedRpm(other.getPillarLowSpeedRpm());
+        }
+        if (other.hasMinPillarLowSpeedRpm()) {
+          setMinPillarLowSpeedRpm(other.getMinPillarLowSpeedRpm());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -44325,6 +44689,21 @@ public final class SlLink {
                 bitField0_ |= 0x00000080;
                 break;
               } // case 64
+              case 77: {
+                discUturnSpeedRatio_ = input.readFloat();
+                bitField0_ |= 0x00000100;
+                break;
+              } // case 77
+              case 80: {
+                pillarLowSpeedRpm_ = input.readUInt32();
+                bitField0_ |= 0x00000200;
+                break;
+              } // case 80
+              case 88: {
+                minPillarLowSpeedRpm_ = input.readUInt32();
+                bitField0_ |= 0x00000400;
+                break;
+              } // case 88
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -44711,6 +45090,126 @@ public final class SlLink {
       public Builder clearTemporary() {
         bitField0_ = (bitField0_ & ~0x00000080);
         temporary_ = false;
+        onChanged();
+        return this;
+      }
+
+      private float discUturnSpeedRatio_ ;
+      /**
+       * <code>optional float disc_uturn_speed_ratio = 9;</code>
+       * @return Whether the discUturnSpeedRatio field is set.
+       */
+      @java.lang.Override
+      public boolean hasDiscUturnSpeedRatio() {
+        return ((bitField0_ & 0x00000100) != 0);
+      }
+      /**
+       * <code>optional float disc_uturn_speed_ratio = 9;</code>
+       * @return The discUturnSpeedRatio.
+       */
+      @java.lang.Override
+      public float getDiscUturnSpeedRatio() {
+        return discUturnSpeedRatio_;
+      }
+      /**
+       * <code>optional float disc_uturn_speed_ratio = 9;</code>
+       * @param value The discUturnSpeedRatio to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDiscUturnSpeedRatio(float value) {
+
+        discUturnSpeedRatio_ = value;
+        bitField0_ |= 0x00000100;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional float disc_uturn_speed_ratio = 9;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDiscUturnSpeedRatio() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        discUturnSpeedRatio_ = 0F;
+        onChanged();
+        return this;
+      }
+
+      private int pillarLowSpeedRpm_ ;
+      /**
+       * <code>optional uint32 pillar_low_speed_rpm = 10;</code>
+       * @return Whether the pillarLowSpeedRpm field is set.
+       */
+      @java.lang.Override
+      public boolean hasPillarLowSpeedRpm() {
+        return ((bitField0_ & 0x00000200) != 0);
+      }
+      /**
+       * <code>optional uint32 pillar_low_speed_rpm = 10;</code>
+       * @return The pillarLowSpeedRpm.
+       */
+      @java.lang.Override
+      public int getPillarLowSpeedRpm() {
+        return pillarLowSpeedRpm_;
+      }
+      /**
+       * <code>optional uint32 pillar_low_speed_rpm = 10;</code>
+       * @param value The pillarLowSpeedRpm to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPillarLowSpeedRpm(int value) {
+
+        pillarLowSpeedRpm_ = value;
+        bitField0_ |= 0x00000200;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 pillar_low_speed_rpm = 10;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPillarLowSpeedRpm() {
+        bitField0_ = (bitField0_ & ~0x00000200);
+        pillarLowSpeedRpm_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int minPillarLowSpeedRpm_ ;
+      /**
+       * <code>optional uint32 min_pillar_low_speed_rpm = 11;</code>
+       * @return Whether the minPillarLowSpeedRpm field is set.
+       */
+      @java.lang.Override
+      public boolean hasMinPillarLowSpeedRpm() {
+        return ((bitField0_ & 0x00000400) != 0);
+      }
+      /**
+       * <code>optional uint32 min_pillar_low_speed_rpm = 11;</code>
+       * @return The minPillarLowSpeedRpm.
+       */
+      @java.lang.Override
+      public int getMinPillarLowSpeedRpm() {
+        return minPillarLowSpeedRpm_;
+      }
+      /**
+       * <code>optional uint32 min_pillar_low_speed_rpm = 11;</code>
+       * @param value The minPillarLowSpeedRpm to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMinPillarLowSpeedRpm(int value) {
+
+        minPillarLowSpeedRpm_ = value;
+        bitField0_ |= 0x00000400;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 min_pillar_low_speed_rpm = 11;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMinPillarLowSpeedRpm() {
+        bitField0_ = (bitField0_ & ~0x00000400);
+        minPillarLowSpeedRpm_ = 0;
         onChanged();
         return this;
       }
@@ -142492,577 +142991,585 @@ public final class SlLink {
       "\022)\n\007command\030\002 \001(\0162\030.sl_link.TaskCommandT" +
       "ype\"\\\n\023TaskCommandResponse\022#\n\006result\030\001 \001" +
       "(\0162\023.sl_link.ResultCode\022\017\n\007message\030\002 \001(\t" +
-      "\022\017\n\007task_id\030\003 \001(\t\"\227\001\n\032TaskRuntimeSetting" +
+      "\022\017\n\007task_id\030\003 \001(\t\"\223\002\n\032TaskRuntimeSetting" +
       "sRequest\022\017\n\007task_id\030\001 \001(\t\022*\n\trun_speed\030\002" +
       " \001(\002B\022\212\265\030\003m/s\221\265\030\000\000\000\000\000\000\360?H\000\210\001\001\022\033\n\016disc_sp" +
-      "eed_rpm\030\003 \001(\rH\001\210\001\001B\014\n\n_run_speedB\021\n\017_dis" +
-      "c_speed_rpm\"\250\002\n\033TaskRuntimeSettingsRespo" +
-      "nse\022#\n\006result\030\001 \001(\0162\023.sl_link.ResultCode" +
-      "\022\017\n\007message\030\002 \001(\t\022\017\n\007task_id\030\003 \001(\t\022*\n\tru" +
-      "n_speed\030\004 \001(\002B\022\212\265\030\003m/s\221\265\030\000\000\000\000\000\000\360?H\000\210\001\001\022\033" +
-      "\n\016disc_speed_rpm\030\005 \001(\rH\001\210\001\001\022)\n\rmax_run_s" +
-      "peed\030\006 \001(\002B\022\212\265\030\003m/s\221\265\030\000\000\000\000\000\000\360?\022\032\n\022max_di" +
-      "sc_speed_rpm\030\007 \001(\r\022\021\n\ttemporary\030\010 \001(\010B\014\n" +
-      "\n_run_speedB\021\n\017_disc_speed_rpm\"\273\004\n\020TaskS" +
-      "tatusReport\022\017\n\007task_id\030\001 \001(\t\022!\n\005state\030\002 " +
-      "\001(\0162\022.sl_link.TaskState\022\020\n\010progress\030\003 \001(" +
-      "\002\022\023\n\013map_version\030\004 \001(\r\022\017\n\007message\030\005 \001(\t\022" +
-      "!\n\010position\030\006 \001(\0132\017.sl_link.Pose2D\022\030\n\020re" +
-      "plan_requested\030\007 \001(\010\022\030\n\020path_point_count" +
-      "\030\010 \001(\r\022\024\n\014path_version\030\t \001(\r\022-\n\022total_wo" +
-      "rk_area_m2\030\n \001(\002B\021\212\265\030\002m2\221\265\030\000\000\000\000\000\000\360?\0221\n\026r" +
-      "emaining_work_area_m2\030\013 \001(\002B\021\212\265\030\002m2\221\265\030\000\000" +
-      "\000\000\000\000\360?\022*\n\020remaining_time_s\030\014 \001(\002B\020\212\265\030\001s\221" +
-      "\265\030\000\000\000\000\000\000\360?\022\031\n\021current_region_id\030\r \001(\t\022#\n" +
-      "\033current_region_repeat_index\030\016 \001(\r\022#\n\033cu" +
-      "rrent_region_repeat_total\030\017 \001(\r\022\031\n\021align" +
-      "ment_yaw_deg\030\020 \001(\002\022@\n\027localization_covar" +
-      "iance\030\021 \001(\0132\037.sl_link.LocalizationCovari" +
-      "ance\"\327\002\n\024PathPointPlanRequest\022\017\n\007task_id" +
-      "\030\001 \001(\t\022\026\n\016max_chunk_size\030\002 \001(\r\022\022\n\nreques" +
-      "t_id\030\003 \001(\t\022\024\n\014force_replan\030\004 \001(\010\022#\n\nstar" +
-      "t_pose\030\005 \001(\0132\017.sl_link.Pose2D\022!\n\010end_pos" +
-      "e\030\006 \001(\0132\017.sl_link.Pose2D\022\030\n\020global_direc" +
-      "tion\030\007 \001(\t\022\016\n\006map_id\030\010 \001(\t\022\030\n\020drawing_dr" +
-      "aft_id\030\t \001(\t\022\035\n\025drawing_draft_version\030\n " +
-      "\001(\r\022.\n\014edit_binding\030\013 \001(\0132\030.sl_link.MapD" +
-      "raftBinding\022\021\n\tread_only\030\014 \001(\010\"\323\003\n\025PathP" +
-      "ointPlanResponse\022\017\n\007task_id\030\001 \001(\t\022\023\n\013chu" +
-      "nk_index\030\002 \001(\r\022\024\n\014total_chunks\030\003 \001(\r\022\024\n\014" +
-      "path_version\030\004 \001(\r\022\014\n\004data\030\005 \001(\014\022\022\n\nrequ" +
-      "est_id\030\006 \001(\t\022\016\n\006map_id\030\007 \001(\t\022#\n\006result\030\010" +
-      " \001(\0162\023.sl_link.ResultCode\022\017\n\007message\030\t \001" +
-      "(\t\022\017\n\007planned\030\n \001(\010\022\023\n\013map_version\030\013 \001(\r" +
-      "\022\030\n\020path_point_count\030\014 \001(\r\022\025\n\rpath_lengt" +
-      "h_m\030\r \001(\002\022-\n\022total_work_area_m2\030\016 \001(\002B\021\212" +
-      "\265\030\002m2\221\265\030\000\000\000\000\000\000\360?\022*\n\020estimated_time_s\030\017 \001" +
-      "(\002B\020\212\265\030\001s\221\265\030\000\000\000\000\000\000\360?\022\020\n\010frame_id\030\020 \001(\t\022\035" +
-      "\n\025drawing_layer_version\030\021 \001(\r\022\035\n\025drawing" +
-      "_draft_version\030\022 \001(\r\"d\n\021MapPreviewReques" +
-      "t\022\020\n\010max_edge\030\001 \001(\r\022\024\n\014image_format\030\002 \001(" +
-      "\t\022\027\n\017include_overlay\030\003 \001(\010\022\016\n\006map_id\030\004 \001" +
-      "(\t\"\344\003\n\022MapPreviewResponse\022#\n\006result\030\001 \001(" +
-      "\0162\023.sl_link.ResultCode\022\017\n\007message\030\002 \001(\t\022" +
-      "\023\n\013map_version\030\003 \001(\r\022\r\n\005width\030\004 \001(\r\022\016\n\006h" +
-      "eight\030\005 \001(\r\022\022\n\nresolution\030\006 \001(\002\022\037\n\006origi" +
-      "n\030\007 \001(\0132\017.sl_link.Pose2D\022\020\n\010frame_id\030\010 \001" +
-      "(\t\022\022\n\nimage_data\030\t \001(\014\022\024\n\014overlay_json\030\n" +
-      " \001(\t\022\027\n\017preview_scale_x\030\013 \001(\002\022\027\n\017preview" +
-      "_scale_y\030\014 \001(\002\022@\n\027localization_covarianc" +
-      "e\030\r \001(\0132\037.sl_link.LocalizationCovariance" +
-      "\022\031\n\021alignment_yaw_deg\030\016 \001(\002\022\030\n\020app_rotat" +
-      "ion_deg\030\017 \001(\002\022$\n\034rotation_alignment_delt" +
-      "a_deg\030\020 \001(\002\022\016\n\006map_id\030\021 \001(\t\022\024\n\014map_revis" +
-      "ion\030\022 \001(\t\"\'\n\025MapRegionPointRequest\022\016\n\006ma" +
-      "p_id\030\001 \001(\t\"\277\001\n\023WorkRegionPointInfo\022&\n\006re" +
-      "gion\030\001 \001(\0132\026.sl_link.PolygonRegion\022\034\n\024st" +
-      "art_pose_available\030\002 \001(\010\022#\n\nstart_pose\030\003" +
-      " \001(\0132\017.sl_link.Pose2D\022\032\n\022end_pose_availa" +
-      "ble\030\004 \001(\010\022!\n\010end_pose\030\005 \001(\0132\017.sl_link.Po" +
-      "se2D\"\372\003\n\026MapRegionPointResponse\022#\n\006resul" +
-      "t\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007message\030" +
-      "\002 \001(\t\022\016\n\006map_id\030\003 \001(\t\022\023\n\013map_version\030\004 \001" +
-      "(\r\0222\n\014work_regions\030\005 \003(\0132\034.sl_link.WorkR" +
-      "egionPointInfo\0220\n\020obstacle_regions\030\006 \003(\013" +
-      "2\026.sl_link.PolygonRegion\022-\n\rerase_region" +
-      "s\030\007 \003(\0132\026.sl_link.PolygonRegion\022\035\n\025crop_" +
-      "region_available\030\010 \001(\010\022+\n\013crop_region\030\t " +
-      "\001(\0132\026.sl_link.PolygonRegion\0228\n\rdrawing_l" +
-      "ayer\030\n \001(\0132!.sl_link.DrawingObstacleLaye" +
-      "rInfo\022\023\n\013transfer_id\030\013 \001(\t\022\023\n\013chunk_inde" +
-      "x\030\014 \001(\r\022\024\n\014total_chunks\030\r \001(\r\022\022\n\nchunk_d" +
-      "ata\030\016 \001(\014\022\026\n\016payload_sha256\030\017 \001(\t\"\341\003\n\016Ma" +
-      "pEditCommand\022\017\n\007edit_id\030\001 \001(\t\022,\n\toperati" +
-      "on\030\002 \001(\0162\031.sl_link.MapEditOperation\022\023\n\013r" +
-      "egion_name\030\003 \001(\t\022&\n\006region\030\004 \001(\0132\026.sl_li" +
-      "nk.PolygonRegion\022&\n\007polygon\030\005 \003(\0132\025.sl_l" +
-      "ink.PolygonPoint\022\024\n\014brush_radius\030\006 \001(\002\022\023" +
-      "\n\013paint_value\030\007 \001(\005\022\030\n\020target_region_id\030" +
-      "\010 \001(\t\022/\n\022target_region_type\030\t \001(\0162\023.sl_l" +
-      "ink.RegionType\022\034\n\024expected_map_version\030\n" +
-      " \001(\r\022\017\n\007dry_run\030\013 \001(\010\022#\n\nstart_pose\030\014 \001(" +
-      "\0132\017.sl_link.Pose2D\022!\n\010end_pose\030\r \001(\0132\017.s" +
-      "l_link.Pose2D\022\016\n\006map_id\030\016 \001(\t\022.\n\014edit_bi" +
-      "nding\030\017 \001(\0132\030.sl_link.MapDraftBinding\"\214\001" +
-      "\n\017MapEditResponse\022#\n\006result\030\001 \001(\0162\023.sl_l" +
-      "ink.ResultCode\022\017\n\007message\030\002 \001(\t\022\023\n\013map_v" +
-      "ersion\030\003 \001(\r\022.\n\014edit_binding\030\004 \001(\0132\030.sl_" +
-      "link.MapDraftBinding\"W\n\023MapEditStatusRep" +
-      "ort\022\023\n\013map_version\030\001 \001(\r\022\032\n\022applied_to_p" +
-      "lanner\030\002 \001(\010\022\017\n\007message\030\003 \001(\t\"/\n\026VideoSt" +
-      "reamInfoRequest\022\025\n\rinclude_debug\030\001 \001(\010\"\263" +
-      "\001\n\027VideoStreamInfoResponse\022#\n\006result\030\001 \001" +
-      "(\0162\023.sl_link.ResultCode\022\017\n\007message\030\002 \001(\t" +
-      "\022\022\n\nstream_url\030\003 \001(\t\022\r\n\005codec\030\004 \001(\t\022\r\n\005w" +
-      "idth\030\005 \001(\r\022\016\n\006height\030\006 \001(\r\022\016\n\006online\030\007 \001" +
-      "(\010\022\020\n\010utc_time\030\010 \001(\r\"\333\002\n\017PathPlanRequest" +
-      "\022\022\n\nrequest_id\030\001 \001(\t\022\017\n\007task_id\030\002 \001(\t\022\024\n" +
-      "\014force_replan\030\003 \001(\010\022\032\n\022return_path_chunk" +
-      "s\030\004 \001(\010\022\026\n\016max_chunk_size\030\005 \001(\r\022#\n\nstart" +
-      "_pose\030\006 \001(\0132\017.sl_link.Pose2D\022!\n\010end_pose" +
-      "\030\007 \001(\0132\017.sl_link.Pose2D\022\030\n\020global_direct" +
-      "ion\030\010 \001(\t\022\016\n\006map_id\030\t \001(\t\022\030\n\020drawing_dra" +
-      "ft_id\030\n \001(\t\022\035\n\025drawing_draft_version\030\013 \001" +
-      "(\r\022.\n\014edit_binding\030\014 \001(\0132\030.sl_link.MapDr" +
-      "aftBinding\"\355\005\n\020PathPlanResponse\022#\n\006resul" +
-      "t\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007message\030" +
-      "\002 \001(\t\022\022\n\nrequest_id\030\003 \001(\t\022\017\n\007task_id\030\004 \001" +
-      "(\t\022\023\n\013map_version\030\005 \001(\r\022\024\n\014path_version\030" +
-      "\006 \001(\r\022\030\n\020path_point_count\030\007 \001(\r\022\025\n\rpath_" +
-      "length_m\030\010 \001(\002\022\017\n\007planned\030\t \001(\010\022\024\n\014path_" +
-      "chunked\030\n \001(\010\022\025\n\rpreview_image\030\013 \001(\014\022\026\n\016" +
-      "preview_format\030\014 \001(\t\022\r\n\005width\030\r \001(\r\022\016\n\006h" +
-      "eight\030\016 \001(\r\022\022\n\nresolution\030\017 \001(\002\022\037\n\006origi" +
-      "n\030\020 \001(\0132\017.sl_link.Pose2D\022\020\n\010frame_id\030\021 \001" +
-      "(\t\022\027\n\017preview_scale_x\030\022 \001(\002\022\027\n\017preview_s" +
-      "cale_y\030\023 \001(\002\022-\n\022total_work_area_m2\030\024 \001(\002" +
-      "B\021\212\265\030\002m2\221\265\030\000\000\000\000\000\000\360?\022*\n\020estimated_time_s\030" +
-      "\025 \001(\002B\020\212\265\030\001s\221\265\030\000\000\000\000\000\000\360?\022@\n\027localization_" +
-      "covariance\030\026 \001(\0132\037.sl_link.LocalizationC" +
-      "ovariance\022\031\n\021alignment_yaw_deg\030\027 \001(\002\022\030\n\020" +
-      "app_rotation_deg\030\030 \001(\002\022$\n\034rotation_align" +
-      "ment_delta_deg\030\031 \001(\002\022\035\n\025drawing_layer_ve" +
-      "rsion\030\032 \001(\r\022\035\n\025drawing_draft_version\030\033 \001" +
-      "(\r\"m\n\016MapSyncRequest\022,\n\toperation\030\001 \001(\0162" +
-      "\031.sl_link.MapSyncOperation\022\016\n\006map_id\030\002 \001" +
-      "(\t\022\035\n\025update_navigation_map\030\003 \001(\010\"\226\002\n\017Ma" +
-      "pSyncResponse\022#\n\006result\030\001 \001(\0162\023.sl_link." +
-      "ResultCode\022\017\n\007message\030\002 \001(\t\022,\n\toperation" +
-      "\030\003 \001(\0162\031.sl_link.MapSyncOperation\022\016\n\006map" +
-      "_id\030\004 \001(\t\022\020\n\010map_name\030\010 \001(\t\022\024\n\014map_revis" +
-      "ion\030\t \001(\t\022\025\n\rmap_yaml_path\030\005 \001(\t\022\026\n\016map_" +
-      "image_path\030\006 \001(\t\022\037\n\027navigation_map_reloa" +
-      "ded\030\007 \001(\010\022\027\n\017lifecycle_state\030\n \001(\t\")\n\027Ma" +
-      "pImportToRadarRequest\022\016\n\006map_id\030\001 \001(\t\"\263\001" +
-      "\n\030MapImportToRadarResponse\022#\n\006result\030\001 \001" +
-      "(\0162\023.sl_link.ResultCode\022\017\n\007message\030\002 \001(\t" +
-      "\022\016\n\006map_id\030\003 \001(\t\022\020\n\010map_name\030\004 \001(\t\022\020\n\010im" +
-      "ported\030\005 \001(\010\022\024\n\014map_revision\030\006 \001(\t\022\027\n\017li" +
-      "fecycle_state\030\007 \001(\t\"W\n\016MapModeRequest\022\"\n" +
-      "\004mode\030\001 \001(\0162\024.sl_link.MapModeType\022\017\n\007ena" +
-      "bled\030\002 \001(\010\022\020\n\010map_kind\030\003 \001(\005\"\345\001\n\017MapMode" +
-      "Response\022#\n\006result\030\001 \001(\0162\023.sl_link.Resul" +
-      "tCode\022\017\n\007message\030\002 \001(\t\022\"\n\004mode\030\003 \001(\0162\024.s" +
-      "l_link.MapModeType\022\017\n\007enabled\030\004 \001(\010\022\020\n\010m" +
-      "ap_kind\030\005 \001(\005\022\027\n\017lifecycle_state\030\006 \001(\t\022\016" +
-      "\n\006map_id\030\007 \001(\t\022\024\n\014map_revision\030\010 \001(\t\022\026\n\016" +
-      "residual_nodes\030\t \003(\t\"k\n\023MapAlignmentRequ" +
-      "est\022\016\n\006map_id\030\001 \001(\t\022\024\n\014rotation_deg\030\002 \001(" +
-      "\002\022.\n\014edit_binding\030\003 \001(\0132\030.sl_link.MapDra",
-      "ftBinding\"\311\001\n\024MapAlignmentResponse\022#\n\006re" +
-      "sult\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007messa" +
-      "ge\030\002 \001(\t\022\016\n\006map_id\030\003 \001(\t\022\024\n\014rotation_deg" +
-      "\030\004 \001(\002\022\024\n\014rotation_rad\030\005 \001(\002\022\031\n\021alignmen" +
-      "t_yaw_deg\030\006 \001(\002\022$\n\034rotation_alignment_de" +
-      "lta_deg\030\007 \001(\002\"\023\n\021MapCatalogRequest\"\235\003\n\016M" +
-      "apCatalogItem\022\016\n\006map_id\030\001 \001(\t\022\014\n\004name\030\002 " +
-      "\001(\t\022\022\n\nsize_bytes\030\003 \001(\004\022\020\n\010saved_at\030\004 \001(" +
-      "\004\022-\n\022total_work_area_m2\030\005 \001(\002B\021\212\265\030\002m2\221\265\030" +
-      "\000\000\000\000\000\000\360?\022*\n\020estimated_time_s\030\006 \001(\002B\020\212\265\030\001" +
-      "s\221\265\030\000\000\000\000\000\000\360?\022\030\n\020thumbnail_format\030\007 \001(\t\022\027" +
-      "\n\017thumbnail_width\030\010 \001(\r\022\030\n\020thumbnail_hei" +
-      "ght\030\t \001(\r\022\033\n\023thumbnail_image_b64\030\n \001(\t\022\022" +
-      "\n\ncreated_at\030\013 \001(\t\022\024\n\014map_revision\030\014 \001(\t" +
-      "\0229\n\024drawing_layer_status\030\r \001(\0162\033.sl_link" +
-      ".DrawingLayerStatus\022\035\n\025drawing_layer_ver" +
-      "sion\030\016 \001(\r\"\207\001\n\022MapCatalogResponse\022#\n\006res" +
-      "ult\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007messag" +
-      "e\030\002 \001(\t\022\023\n\013total_count\030\003 \001(\r\022&\n\005items\030\004 " +
-      "\003(\0132\027.sl_link.MapCatalogItem\"\"\n\020MapDelet" +
-      "eRequest\022\016\n\006map_id\030\001 \001(\t\"\312\001\n\021MapDeleteRe" +
-      "sponse\022#\n\006result\030\001 \001(\0162\023.sl_link.ResultC" +
-      "ode\022\017\n\007message\030\002 \001(\t\022\016\n\006map_id\030\003 \001(\t\022\020\n\010" +
-      "map_name\030\004 \001(\t\022\017\n\007deleted\030\005 \001(\010\022\025\n\rlocal" +
-      "_deleted\030\006 \001(\010\022\026\n\016remote_deleted\030\007 \001(\010\022\035" +
-      "\n\025remote_delete_pending\030\010 \001(\010\"\337\001\n\016MapSav" +
-      "eRequest\022\020\n\010map_name\030\001 \001(\t\022\016\n\006map_id\030\002 \001" +
-      "(\t\022\030\n\020has_rotation_deg\030\003 \001(\010\022\024\n\014rotation" +
-      "_deg\030\004 \001(\002\022\030\n\020drawing_draft_id\030\005 \001(\t\022\035\n\025" +
-      "drawing_draft_version\030\006 \001(\r\022\022\n\nrequest_i" +
-      "d\030\007 \001(\t\022.\n\014edit_binding\030\010 \001(\0132\030.sl_link." +
-      "MapDraftBinding\"\331\003\n\017MapSaveResponse\022#\n\006r" +
-      "esult\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007mess" +
-      "age\030\002 \001(\t\022\016\n\006map_id\030\003 \001(\t\022\020\n\010map_name\030\004 " +
-      "\001(\t\022\025\n\rmap_yaml_path\030\005 \001(\t\022\026\n\016map_image_" +
-      "path\030\006 \001(\t\022\037\n\027navigation_map_reloaded\030\007 " +
-      "\001(\010\022-\n\022total_work_area_m2\030\010 \001(\002B\021\212\265\030\002m2\221" +
-      "\265\030\000\000\000\000\000\000\360?\022*\n\020estimated_time_s\030\t \001(\002B\020\212\265" +
-      "\030\001s\221\265\030\000\000\000\000\000\000\360?\022\022\n\ncreated_at\030\n \001(\t\022\024\n\014ma" +
-      "p_revision\030\013 \001(\t\022\027\n\017lifecycle_state\030\014 \001(" +
-      "\t\022\027\n\017mapping_stopped\030\r \001(\010\022\034\n\024localizati" +
-      "on_started\030\016 \001(\010\022\026\n\016residual_nodes\030\017 \003(\t" +
-      "\022\022\n\nrequest_id\030\020 \001(\t\022\035\n\025drawing_layer_ve" +
-      "rsion\030\021 \001(\r\"#\n\021MapMetricsRequest\022\016\n\006map_" +
-      "id\030\001 \001(\t\"\233\001\n\021RegionMetricsItem\022\021\n\tregion" +
-      "_id\030\001 \001(\t\022\023\n\013region_name\030\002 \001(\t\022\016\n\006repeat" +
-      "\030\003 \001(\r\022\"\n\007area_m2\030\004 \001(\002B\021\212\265\030\002m2\221\265\030\000\000\000\000\000\000" +
-      "\360?\022*\n\020estimated_time_h\030\005 \001(\002B\020\212\265\030\001h\221\265\030\000\000" +
-      "\000\000\000\000\360?\"\240\001\n\022MapMetricsResponse\022#\n\006result\030" +
-      "\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007message\030\002 " +
-      "\001(\t\022\016\n\006map_id\030\003 \001(\t\022\020\n\010map_name\030\004 \001(\t\0222\n" +
-      "\016region_metrics\030\005 \003(\0132\032.sl_link.RegionMe" +
-      "tricsItem\"S\n\021TaskResultRequest\022\016\n\006map_id" +
-      "\030\001 \001(\t\022\017\n\007task_id\030\002 \001(\t\022\035\n\025max_execution" +
-      "_records\030\003 \001(\r\"\234\001\n\024TaskResultRegionItem\022" +
-      "\021\n\tregion_id\030\001 \001(\t\022\023\n\013region_name\030\002 \001(\t\022" +
-      "\025\n\rtarget_repeat\030\003 \001(\r\022\027\n\017executed_repea" +
-      "t\030\004 \001(\r\022\021\n\tcompleted\030\005 \001(\010\022\031\n\021unfinished" +
-      "_reason\030\006 \001(\t\"\341\002\n\023TaskExecutionRecord\022\024\n" +
-      "\014execution_id\030\001 \001(\t\022\016\n\006map_id\030\002 \001(\t\022\017\n\007t" +
-      "ask_id\030\003 \001(\t\022\'\n\013final_state\030\004 \001(\0162\022.sl_l" +
-      "ink.TaskState\022\023\n\013stop_reason\030\005 \001(\t\022\022\n\nst" +
-      "arted_at\030\006 \001(\004\022\023\n\013finished_at\030\007 \001(\004\022*\n\017p" +
-      "lanned_area_m2\030\010 \001(\002B\021\212\265\030\002m2\221\265\030\000\000\000\000\000\000\360?\022" +
-      "+\n\020executed_area_m2\030\t \001(\002B\021\212\265\030\002m2\221\265\030\000\000\000\000" +
-      "\000\000\360?\022&\n\010progress\030\n \001(\002B\024\212\265\030\005ratio\221\265\030\000\000\000\000" +
-      "\000\000\360?\022\024\n\014path_version\030\013 \001(\r\022\025\n\rall_comple" +
-      "ted\030\014 \001(\010\"\244\006\n\022TaskResultResponse\022#\n\006resu" +
-      "lt\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007message" +
-      "\030\002 \001(\t\022\016\n\006map_id\030\003 \001(\t\022\017\n\007task_id\030\004 \001(\t\022" +
-      "\'\n\013final_state\030\005 \001(\0162\022.sl_link.TaskState" +
-      "\022\025\n\rall_completed\030\006 \001(\010\022\023\n\013stop_reason\030\007" +
-      " \001(\t\022\024\n\014path_version\030\010 \001(\r\022\024\n\014image_form" +
-      "at\030\t \001(\t\022\022\n\nimage_data\030\n \001(\014\022\023\n\013image_wi" +
-      "dth\030\013 \001(\r\022\024\n\014image_height\030\014 \001(\r\022\023\n\013finis" +
-      "hed_at\030\r \001(\004\022 \n\030selected_work_region_ids" +
-      "\030\016 \003(\t\0225\n\016region_results\030\017 \003(\0132\035.sl_link" +
-      ".TaskResultRegionItem\022@\n\027localization_co" +
-      "variance\030\020 \001(\0132\037.sl_link.LocalizationCov" +
-      "ariance\022\031\n\021alignment_yaw_deg\030\021 \001(\002\022\030\n\020ap" +
-      "p_rotation_deg\030\022 \001(\002\022$\n\034rotation_alignme" +
-      "nt_delta_deg\030\023 \001(\002\022\024\n\014execution_id\030\024 \001(\t" +
-      "\022\022\n\nstarted_at\030\025 \001(\004\022*\n\017planned_area_m2\030" +
-      "\026 \001(\002B\021\212\265\030\002m2\221\265\030\000\000\000\000\000\000\360?\022+\n\020executed_are" +
-      "a_m2\030\027 \001(\002B\021\212\265\030\002m2\221\265\030\000\000\000\000\000\000\360?\0220\n\022executi" +
-      "on_progress\030\030 \001(\002B\024\212\265\030\005ratio\221\265\030\000\000\000\000\000\000\360?\022" +
-      "7\n\021execution_records\030\031 \003(\0132\034.sl_link.Tas" +
-      "kExecutionRecord\"|\n\033TaskExecutionHistory" +
-      "Request\022\016\n\006map_id\030\001 \001(\t\022\017\n\007task_id\030\002 \001(\t" +
-      "\022\022\n\nstart_time\030\003 \001(\004\022\020\n\010end_time\030\004 \001(\004\022\026" +
-      "\n\016max_chunk_size\030\005 \001(\r\"\314\001\n\031TaskExecution" +
-      "HistoryChunk\022#\n\006result\030\001 \001(\0162\023.sl_link.R" +
-      "esultCode\022\017\n\007message\030\002 \001(\t\022\023\n\013chunk_inde" +
-      "x\030\003 \001(\r\022\024\n\014total_chunks\030\004 \001(\r\022\032\n\022total_r" +
-      "ecord_count\030\005 \001(\r\022\014\n\004data\030\006 \001(\014\022\022\n\nstart" +
-      "_time\030\007 \001(\004\022\020\n\010end_time\030\010 \001(\004\"2\n\032TaskExe" +
-      "cutionDeleteRequest\022\024\n\014execution_id\030\001 \001(" +
-      "\t\"\274\001\n\033TaskExecutionDeleteResponse\022#\n\006res" +
-      "ult\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007messag" +
-      "e\030\002 \001(\t\022\024\n\014execution_id\030\003 \001(\t\022\017\n\007task_id" +
-      "\030\004 \001(\t\022\016\n\006map_id\030\005 \001(\t\022\017\n\007deleted\030\006 \001(\010\022" +
-      "\037\n\027execution_files_deleted\030\007 \001(\010\"\272\001\n\025Tas" +
-      "kTrajectoryRequest\022\024\n\014execution_id\030\001 \001(\t" +
-      "\022\017\n\007task_id\030\002 \001(\t\022\022\n\nstart_time\030\003 \001(\004\022\020\n" +
-      "\010end_time\030\004 \001(\004\022\023\n\013start_index\030\005 \001(\r\022\022\n\n" +
-      "max_points\030\006 \001(\r\022\023\n\013sample_step\030\007 \001(\r\022\026\n" +
-      "\016max_chunk_size\030\010 \001(\r\"\221\002\n\023TaskTrajectory" +
-      "Point\022\r\n\005index\030\001 \001(\r\022\021\n\toffset_ms\030\002 \001(\r\022" +
-      "\014\n\004x_mm\030\003 \001(\021\022\014\n\004y_mm\030\004 \001(\021\022\024\n\014heading_m" +
-      "deg\030\005 \001(\021\022\031\n\021linear_speed_mmps\030\006 \001(\021\022\034\n\024" +
-      "angular_speed_mradps\030\007 \001(\021\022\026\n\016disc_speed" +
-      "_rpm\030\010 \001(\r\022\027\n\017speed_available\030\t \001(\010\022\024\n\014d" +
-      "isc_enabled\030\n \001(\010\022&\n\ntask_state\030\013 \001(\0162\022." +
-      "sl_link.TaskState\"\243\007\n\023TaskTrajectoryChun" +
-      "k\022#\n\006result\030\001 \001(\0162\023.sl_link.ResultCode\022\017" +
-      "\n\007message\030\002 \001(\t\022\024\n\014execution_id\030\003 \001(\t\022\023\n" +
-      "\013chunk_index\030\004 \001(\r\022\024\n\014total_chunks\030\005 \001(\r" +
-      "\022\031\n\021total_point_count\030\006 \001(\r\022\034\n\024returned_" +
-      "point_count\030\007 \001(\r\022\023\n\013start_index\030\010 \001(\r\022\022" +
-      "\n\nnext_index\030\t \001(\r\022\020\n\010has_more\030\n \001(\010\022\025\n\r" +
-      "started_at_ms\030\013 \001(\004\022,\n\006points\030\014 \003(\0132\034.sl" +
-      "_link.TaskTrajectoryPoint\022\017\n\007task_id\030\r \001" +
-      "(\t\022\016\n\006map_id\030\016 \001(\t\022\022\n\nstart_time\030\017 \001(\004\022\020" +
-      "\n\010end_time\030\020 \001(\004\022\023\n\013sample_step\030\021 \001(\r\022\025\n" +
-      "\rmap_available\030\022 \001(\010\022\023\n\013map_message\030\023 \001(" +
-      "\t\022\023\n\013map_version\030\024 \001(\r\022\030\n\020map_source_wid" +
-      "th\030\025 \001(\r\022\031\n\021map_source_height\030\026 \001(\r\022\026\n\016m" +
-      "ap_resolution\030\027 \001(\002\022#\n\nmap_origin\030\030 \001(\0132" +
-      "\017.sl_link.Pose2D\022\024\n\014map_frame_id\030\031 \001(\t\022\030" +
-      "\n\020map_image_format\030\032 \001(\t\022\027\n\017map_image_wi" +
-      "dth\030\033 \001(\r\022\030\n\020map_image_height\030\034 \001(\r\022\033\n\023m" +
-      "ap_preview_scale_x\030\035 \001(\002\022\033\n\023map_preview_" +
-      "scale_y\030\036 \001(\002\022\026\n\016map_image_data\030\037 \001(\014\022\035\n" +
-      "\025map_image_chunk_index\030  \001(\r\022\036\n\026map_imag" +
-      "e_total_chunks\030! \001(\r\022\031\n\021alignment_yaw_de" +
-      "g\030\" \001(\002\022\030\n\020app_rotation_deg\030# \001(\002\022$\n\034rot" +
-      "ation_alignment_delta_deg\030$ \001(\002\"\032\n\030LiveM" +
-      "apCacheClearRequest\"Q\n\031LiveMapCacheClear" +
-      "Response\022#\n\006result\030\001 \001(\0162\023.sl_link.Resul" +
-      "tCode\022\017\n\007message\030\002 \001(\t\"h\n\027SystemCacheCle" +
-      "arRequest\022\032\n\022clear_memory_cache\030\001 \001(\010\022\035\n" +
-      "\025clear_temporary_files\030\002 \001(\010\022\022\n\nclear_lo" +
-      "gs\030\003 \001(\010\"\376\001\n\030SystemCacheClearResponse\022#\n" +
-      "\006result\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007me" +
-      "ssage\030\002 \001(\t\022\034\n\024memory_cache_cleared\030\003 \001(" +
-      "\010\022\037\n\027temporary_files_cleared\030\004 \001(\r\022 \n\030te" +
-      "mporary_bytes_released\030\005 \001(\004\022\031\n\021log_file" +
-      "s_cleared\030\006 \001(\r\022\032\n\022log_bytes_released\030\007 " +
-      "\001(\004\022\024\n\014failed_items\030\010 \001(\r\"\033\n\031RadarMapCac" +
-      "heClearRequest\"R\n\032RadarMapCacheClearResp" +
+      "eed_rpm\030\003 \001(\rH\001\210\001\001\022#\n\026disc_uturn_speed_r" +
+      "atio\030\004 \001(\002H\002\210\001\001\022!\n\024pillar_low_speed_rpm\030" +
+      "\005 \001(\rH\003\210\001\001B\014\n\n_run_speedB\021\n\017_disc_speed_" +
+      "rpmB\031\n\027_disc_uturn_speed_ratioB\027\n\025_pilla" +
+      "r_low_speed_rpm\"\350\003\n\033TaskRuntimeSettingsR" +
+      "esponse\022#\n\006result\030\001 \001(\0162\023.sl_link.Result" +
+      "Code\022\017\n\007message\030\002 \001(\t\022\017\n\007task_id\030\003 \001(\t\022*" +
+      "\n\trun_speed\030\004 \001(\002B\022\212\265\030\003m/s\221\265\030\000\000\000\000\000\000\360?H\000\210" +
+      "\001\001\022\033\n\016disc_speed_rpm\030\005 \001(\rH\001\210\001\001\022)\n\rmax_r" +
+      "un_speed\030\006 \001(\002B\022\212\265\030\003m/s\221\265\030\000\000\000\000\000\000\360?\022\032\n\022ma" +
+      "x_disc_speed_rpm\030\007 \001(\r\022\021\n\ttemporary\030\010 \001(" +
+      "\010\022#\n\026disc_uturn_speed_ratio\030\t \001(\002H\002\210\001\001\022!" +
+      "\n\024pillar_low_speed_rpm\030\n \001(\rH\003\210\001\001\022%\n\030min" +
+      "_pillar_low_speed_rpm\030\013 \001(\rH\004\210\001\001B\014\n\n_run" +
+      "_speedB\021\n\017_disc_speed_rpmB\031\n\027_disc_uturn" +
+      "_speed_ratioB\027\n\025_pillar_low_speed_rpmB\033\n" +
+      "\031_min_pillar_low_speed_rpm\"\273\004\n\020TaskStatu" +
+      "sReport\022\017\n\007task_id\030\001 \001(\t\022!\n\005state\030\002 \001(\0162" +
+      "\022.sl_link.TaskState\022\020\n\010progress\030\003 \001(\002\022\023\n" +
+      "\013map_version\030\004 \001(\r\022\017\n\007message\030\005 \001(\t\022!\n\010p" +
+      "osition\030\006 \001(\0132\017.sl_link.Pose2D\022\030\n\020replan" +
+      "_requested\030\007 \001(\010\022\030\n\020path_point_count\030\010 \001" +
+      "(\r\022\024\n\014path_version\030\t \001(\r\022-\n\022total_work_a" +
+      "rea_m2\030\n \001(\002B\021\212\265\030\002m2\221\265\030\000\000\000\000\000\000\360?\0221\n\026remai" +
+      "ning_work_area_m2\030\013 \001(\002B\021\212\265\030\002m2\221\265\030\000\000\000\000\000\000" +
+      "\360?\022*\n\020remaining_time_s\030\014 \001(\002B\020\212\265\030\001s\221\265\030\000\000" +
+      "\000\000\000\000\360?\022\031\n\021current_region_id\030\r \001(\t\022#\n\033cur" +
+      "rent_region_repeat_index\030\016 \001(\r\022#\n\033curren" +
+      "t_region_repeat_total\030\017 \001(\r\022\031\n\021alignment" +
+      "_yaw_deg\030\020 \001(\002\022@\n\027localization_covarianc" +
+      "e\030\021 \001(\0132\037.sl_link.LocalizationCovariance" +
+      "\"\327\002\n\024PathPointPlanRequest\022\017\n\007task_id\030\001 \001" +
+      "(\t\022\026\n\016max_chunk_size\030\002 \001(\r\022\022\n\nrequest_id" +
+      "\030\003 \001(\t\022\024\n\014force_replan\030\004 \001(\010\022#\n\nstart_po" +
+      "se\030\005 \001(\0132\017.sl_link.Pose2D\022!\n\010end_pose\030\006 " +
+      "\001(\0132\017.sl_link.Pose2D\022\030\n\020global_direction" +
+      "\030\007 \001(\t\022\016\n\006map_id\030\010 \001(\t\022\030\n\020drawing_draft_" +
+      "id\030\t \001(\t\022\035\n\025drawing_draft_version\030\n \001(\r\022" +
+      ".\n\014edit_binding\030\013 \001(\0132\030.sl_link.MapDraft" +
+      "Binding\022\021\n\tread_only\030\014 \001(\010\"\323\003\n\025PathPoint" +
+      "PlanResponse\022\017\n\007task_id\030\001 \001(\t\022\023\n\013chunk_i" +
+      "ndex\030\002 \001(\r\022\024\n\014total_chunks\030\003 \001(\r\022\024\n\014path" +
+      "_version\030\004 \001(\r\022\014\n\004data\030\005 \001(\014\022\022\n\nrequest_" +
+      "id\030\006 \001(\t\022\016\n\006map_id\030\007 \001(\t\022#\n\006result\030\010 \001(\016" +
+      "2\023.sl_link.ResultCode\022\017\n\007message\030\t \001(\t\022\017" +
+      "\n\007planned\030\n \001(\010\022\023\n\013map_version\030\013 \001(\r\022\030\n\020" +
+      "path_point_count\030\014 \001(\r\022\025\n\rpath_length_m\030" +
+      "\r \001(\002\022-\n\022total_work_area_m2\030\016 \001(\002B\021\212\265\030\002m" +
+      "2\221\265\030\000\000\000\000\000\000\360?\022*\n\020estimated_time_s\030\017 \001(\002B\020" +
+      "\212\265\030\001s\221\265\030\000\000\000\000\000\000\360?\022\020\n\010frame_id\030\020 \001(\t\022\035\n\025dr" +
+      "awing_layer_version\030\021 \001(\r\022\035\n\025drawing_dra" +
+      "ft_version\030\022 \001(\r\"d\n\021MapPreviewRequest\022\020\n" +
+      "\010max_edge\030\001 \001(\r\022\024\n\014image_format\030\002 \001(\t\022\027\n" +
+      "\017include_overlay\030\003 \001(\010\022\016\n\006map_id\030\004 \001(\t\"\344" +
+      "\003\n\022MapPreviewResponse\022#\n\006result\030\001 \001(\0162\023." +
+      "sl_link.ResultCode\022\017\n\007message\030\002 \001(\t\022\023\n\013m" +
+      "ap_version\030\003 \001(\r\022\r\n\005width\030\004 \001(\r\022\016\n\006heigh" +
+      "t\030\005 \001(\r\022\022\n\nresolution\030\006 \001(\002\022\037\n\006origin\030\007 " +
+      "\001(\0132\017.sl_link.Pose2D\022\020\n\010frame_id\030\010 \001(\t\022\022" +
+      "\n\nimage_data\030\t \001(\014\022\024\n\014overlay_json\030\n \001(\t" +
+      "\022\027\n\017preview_scale_x\030\013 \001(\002\022\027\n\017preview_sca" +
+      "le_y\030\014 \001(\002\022@\n\027localization_covariance\030\r " +
+      "\001(\0132\037.sl_link.LocalizationCovariance\022\031\n\021" +
+      "alignment_yaw_deg\030\016 \001(\002\022\030\n\020app_rotation_" +
+      "deg\030\017 \001(\002\022$\n\034rotation_alignment_delta_de" +
+      "g\030\020 \001(\002\022\016\n\006map_id\030\021 \001(\t\022\024\n\014map_revision\030" +
+      "\022 \001(\t\"\'\n\025MapRegionPointRequest\022\016\n\006map_id" +
+      "\030\001 \001(\t\"\277\001\n\023WorkRegionPointInfo\022&\n\006region" +
+      "\030\001 \001(\0132\026.sl_link.PolygonRegion\022\034\n\024start_" +
+      "pose_available\030\002 \001(\010\022#\n\nstart_pose\030\003 \001(\013" +
+      "2\017.sl_link.Pose2D\022\032\n\022end_pose_available\030" +
+      "\004 \001(\010\022!\n\010end_pose\030\005 \001(\0132\017.sl_link.Pose2D" +
+      "\"\372\003\n\026MapRegionPointResponse\022#\n\006result\030\001 " +
+      "\001(\0162\023.sl_link.ResultCode\022\017\n\007message\030\002 \001(" +
+      "\t\022\016\n\006map_id\030\003 \001(\t\022\023\n\013map_version\030\004 \001(\r\0222" +
+      "\n\014work_regions\030\005 \003(\0132\034.sl_link.WorkRegio" +
+      "nPointInfo\0220\n\020obstacle_regions\030\006 \003(\0132\026.s" +
+      "l_link.PolygonRegion\022-\n\rerase_regions\030\007 " +
+      "\003(\0132\026.sl_link.PolygonRegion\022\035\n\025crop_regi" +
+      "on_available\030\010 \001(\010\022+\n\013crop_region\030\t \001(\0132" +
+      "\026.sl_link.PolygonRegion\0228\n\rdrawing_layer" +
+      "\030\n \001(\0132!.sl_link.DrawingObstacleLayerInf" +
+      "o\022\023\n\013transfer_id\030\013 \001(\t\022\023\n\013chunk_index\030\014 " +
+      "\001(\r\022\024\n\014total_chunks\030\r \001(\r\022\022\n\nchunk_data\030" +
+      "\016 \001(\014\022\026\n\016payload_sha256\030\017 \001(\t\"\341\003\n\016MapEdi" +
+      "tCommand\022\017\n\007edit_id\030\001 \001(\t\022,\n\toperation\030\002" +
+      " \001(\0162\031.sl_link.MapEditOperation\022\023\n\013regio" +
+      "n_name\030\003 \001(\t\022&\n\006region\030\004 \001(\0132\026.sl_link.P" +
+      "olygonRegion\022&\n\007polygon\030\005 \003(\0132\025.sl_link." +
+      "PolygonPoint\022\024\n\014brush_radius\030\006 \001(\002\022\023\n\013pa" +
+      "int_value\030\007 \001(\005\022\030\n\020target_region_id\030\010 \001(" +
+      "\t\022/\n\022target_region_type\030\t \001(\0162\023.sl_link." +
+      "RegionType\022\034\n\024expected_map_version\030\n \001(\r" +
+      "\022\017\n\007dry_run\030\013 \001(\010\022#\n\nstart_pose\030\014 \001(\0132\017." +
+      "sl_link.Pose2D\022!\n\010end_pose\030\r \001(\0132\017.sl_li" +
+      "nk.Pose2D\022\016\n\006map_id\030\016 \001(\t\022.\n\014edit_bindin" +
+      "g\030\017 \001(\0132\030.sl_link.MapDraftBinding\"\214\001\n\017Ma" +
+      "pEditResponse\022#\n\006result\030\001 \001(\0162\023.sl_link." +
+      "ResultCode\022\017\n\007message\030\002 \001(\t\022\023\n\013map_versi" +
+      "on\030\003 \001(\r\022.\n\014edit_binding\030\004 \001(\0132\030.sl_link" +
+      ".MapDraftBinding\"W\n\023MapEditStatusReport\022" +
+      "\023\n\013map_version\030\001 \001(\r\022\032\n\022applied_to_plann" +
+      "er\030\002 \001(\010\022\017\n\007message\030\003 \001(\t\"/\n\026VideoStream" +
+      "InfoRequest\022\025\n\rinclude_debug\030\001 \001(\010\"\263\001\n\027V" +
+      "ideoStreamInfoResponse\022#\n\006result\030\001 \001(\0162\023" +
+      ".sl_link.ResultCode\022\017\n\007message\030\002 \001(\t\022\022\n\n" +
+      "stream_url\030\003 \001(\t\022\r\n\005codec\030\004 \001(\t\022\r\n\005width" +
+      "\030\005 \001(\r\022\016\n\006height\030\006 \001(\r\022\016\n\006online\030\007 \001(\010\022\020" +
+      "\n\010utc_time\030\010 \001(\r\"\333\002\n\017PathPlanRequest\022\022\n\n" +
+      "request_id\030\001 \001(\t\022\017\n\007task_id\030\002 \001(\t\022\024\n\014for" +
+      "ce_replan\030\003 \001(\010\022\032\n\022return_path_chunks\030\004 " +
+      "\001(\010\022\026\n\016max_chunk_size\030\005 \001(\r\022#\n\nstart_pos" +
+      "e\030\006 \001(\0132\017.sl_link.Pose2D\022!\n\010end_pose\030\007 \001" +
+      "(\0132\017.sl_link.Pose2D\022\030\n\020global_direction\030" +
+      "\010 \001(\t\022\016\n\006map_id\030\t \001(\t\022\030\n\020drawing_draft_i" +
+      "d\030\n \001(\t\022\035\n\025drawing_draft_version\030\013 \001(\r\022." +
+      "\n\014edit_binding\030\014 \001(\0132\030.sl_link.MapDraftB" +
+      "inding\"\355\005\n\020PathPlanResponse\022#\n\006result\030\001 " +
+      "\001(\0162\023.sl_link.ResultCode\022\017\n\007message\030\002 \001(" +
+      "\t\022\022\n\nrequest_id\030\003 \001(\t\022\017\n\007task_id\030\004 \001(\t\022\023" +
+      "\n\013map_version\030\005 \001(\r\022\024\n\014path_version\030\006 \001(" +
+      "\r\022\030\n\020path_point_count\030\007 \001(\r\022\025\n\rpath_leng" +
+      "th_m\030\010 \001(\002\022\017\n\007planned\030\t \001(\010\022\024\n\014path_chun" +
+      "ked\030\n \001(\010\022\025\n\rpreview_image\030\013 \001(\014\022\026\n\016prev" +
+      "iew_format\030\014 \001(\t\022\r\n\005width\030\r \001(\r\022\016\n\006heigh" +
+      "t\030\016 \001(\r\022\022\n\nresolution\030\017 \001(\002\022\037\n\006origin\030\020 " +
+      "\001(\0132\017.sl_link.Pose2D\022\020\n\010frame_id\030\021 \001(\t\022\027" +
+      "\n\017preview_scale_x\030\022 \001(\002\022\027\n\017preview_scale" +
+      "_y\030\023 \001(\002\022-\n\022total_work_area_m2\030\024 \001(\002B\021\212\265" +
+      "\030\002m2\221\265\030\000\000\000\000\000\000\360?\022*\n\020estimated_time_s\030\025 \001(" +
+      "\002B\020\212\265\030\001s\221\265\030\000\000\000\000\000\000\360?\022@\n\027localization_cova" +
+      "riance\030\026 \001(\0132\037.sl_link.LocalizationCovar" +
+      "iance\022\031\n\021alignment_yaw_deg\030\027 \001(\002\022\030\n\020app_" +
+      "rotation_deg\030\030 \001(\002\022$\n\034rotation_alignment" +
+      "_delta_deg\030\031 \001(\002\022\035\n\025drawing_layer_versio" +
+      "n\030\032 \001(\r\022\035\n\025drawing_draft_version\030\033 \001(\r\"m" +
+      "\n\016MapSyncRequest\022,\n\toperation\030\001 \001(\0162\031.sl" +
+      "_link.MapSyncOperation\022\016\n\006map_id\030\002 \001(\t\022\035" +
+      "\n\025update_navigation_map\030\003 \001(\010\"\226\002\n\017MapSyn" +
+      "cResponse\022#\n\006result\030\001 \001(\0162\023.sl_link.Resu" +
+      "ltCode\022\017\n\007message\030\002 \001(\t\022,\n\toperation\030\003 \001" +
+      "(\0162\031.sl_link.MapSyncOperation\022\016\n\006map_id\030" +
+      "\004 \001(\t\022\020\n\010map_name\030\010 \001(\t\022\024\n\014map_revision\030" +
+      "\t \001(\t\022\025\n\rmap_yaml_path\030\005 \001(\t\022\026\n\016map_imag" +
+      "e_path\030\006 \001(\t\022\037\n\027navigation_map_reloaded\030" +
+      "\007 \001(\010\022\027\n\017lifecycle_state\030\n \001(\t\")\n\027MapImp" +
+      "ortToRadarRequest\022\016\n\006map_id\030\001 \001(\t\"\263\001\n\030Ma" +
+      "pImportToRadarResponse\022#\n\006result\030\001 \001(\0162\023" +
+      ".sl_link.ResultCode\022\017\n\007message\030\002 \001(\t\022\016\n\006" +
+      "map_id\030\003 \001(\t\022\020\n\010map_name\030\004 \001(\t\022\020\n\010import" +
+      "ed\030\005 \001(\010\022\024\n\014map_revision\030\006 \001(\t\022\027\n\017lifecy" +
+      "cle_state\030\007 \001(\t\"W\n\016MapModeRequest\022\"\n\004mod" +
+      "e\030\001 \001(\0162\024.sl_link.MapModeType\022\017\n\007enabled" +
+      "\030\002 \001(\010\022\020\n\010map_kind\030\003 \001(\005\"\345\001\n\017MapModeResp",
       "onse\022#\n\006result\030\001 \001(\0162\023.sl_link.ResultCod" +
-      "e\022\017\n\007message\030\002 \001(\t\"\032\n\030RadarSystemStatusR" +
-      "equest\"\212\001\n\031RadarSystemStatusResponse\022#\n\006" +
+      "e\022\017\n\007message\030\002 \001(\t\022\"\n\004mode\030\003 \001(\0162\024.sl_li" +
+      "nk.MapModeType\022\017\n\007enabled\030\004 \001(\010\022\020\n\010map_k" +
+      "ind\030\005 \001(\005\022\027\n\017lifecycle_state\030\006 \001(\t\022\016\n\006ma" +
+      "p_id\030\007 \001(\t\022\024\n\014map_revision\030\010 \001(\t\022\026\n\016resi" +
+      "dual_nodes\030\t \003(\t\"k\n\023MapAlignmentRequest\022" +
+      "\016\n\006map_id\030\001 \001(\t\022\024\n\014rotation_deg\030\002 \001(\002\022.\n" +
+      "\014edit_binding\030\003 \001(\0132\030.sl_link.MapDraftBi" +
+      "nding\"\311\001\n\024MapAlignmentResponse\022#\n\006result" +
+      "\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007message\030\002" +
+      " \001(\t\022\016\n\006map_id\030\003 \001(\t\022\024\n\014rotation_deg\030\004 \001" +
+      "(\002\022\024\n\014rotation_rad\030\005 \001(\002\022\031\n\021alignment_ya" +
+      "w_deg\030\006 \001(\002\022$\n\034rotation_alignment_delta_" +
+      "deg\030\007 \001(\002\"\023\n\021MapCatalogRequest\"\235\003\n\016MapCa" +
+      "talogItem\022\016\n\006map_id\030\001 \001(\t\022\014\n\004name\030\002 \001(\t\022" +
+      "\022\n\nsize_bytes\030\003 \001(\004\022\020\n\010saved_at\030\004 \001(\004\022-\n" +
+      "\022total_work_area_m2\030\005 \001(\002B\021\212\265\030\002m2\221\265\030\000\000\000\000" +
+      "\000\000\360?\022*\n\020estimated_time_s\030\006 \001(\002B\020\212\265\030\001s\221\265\030" +
+      "\000\000\000\000\000\000\360?\022\030\n\020thumbnail_format\030\007 \001(\t\022\027\n\017th" +
+      "umbnail_width\030\010 \001(\r\022\030\n\020thumbnail_height\030" +
+      "\t \001(\r\022\033\n\023thumbnail_image_b64\030\n \001(\t\022\022\n\ncr" +
+      "eated_at\030\013 \001(\t\022\024\n\014map_revision\030\014 \001(\t\0229\n\024" +
+      "drawing_layer_status\030\r \001(\0162\033.sl_link.Dra" +
+      "wingLayerStatus\022\035\n\025drawing_layer_version" +
+      "\030\016 \001(\r\"\207\001\n\022MapCatalogResponse\022#\n\006result\030" +
+      "\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007message\030\002 " +
+      "\001(\t\022\023\n\013total_count\030\003 \001(\r\022&\n\005items\030\004 \003(\0132" +
+      "\027.sl_link.MapCatalogItem\"\"\n\020MapDeleteReq" +
+      "uest\022\016\n\006map_id\030\001 \001(\t\"\312\001\n\021MapDeleteRespon" +
+      "se\022#\n\006result\030\001 \001(\0162\023.sl_link.ResultCode\022" +
+      "\017\n\007message\030\002 \001(\t\022\016\n\006map_id\030\003 \001(\t\022\020\n\010map_" +
+      "name\030\004 \001(\t\022\017\n\007deleted\030\005 \001(\010\022\025\n\rlocal_del" +
+      "eted\030\006 \001(\010\022\026\n\016remote_deleted\030\007 \001(\010\022\035\n\025re" +
+      "mote_delete_pending\030\010 \001(\010\"\337\001\n\016MapSaveReq" +
+      "uest\022\020\n\010map_name\030\001 \001(\t\022\016\n\006map_id\030\002 \001(\t\022\030" +
+      "\n\020has_rotation_deg\030\003 \001(\010\022\024\n\014rotation_deg" +
+      "\030\004 \001(\002\022\030\n\020drawing_draft_id\030\005 \001(\t\022\035\n\025draw" +
+      "ing_draft_version\030\006 \001(\r\022\022\n\nrequest_id\030\007 " +
+      "\001(\t\022.\n\014edit_binding\030\010 \001(\0132\030.sl_link.MapD" +
+      "raftBinding\"\331\003\n\017MapSaveResponse\022#\n\006resul" +
+      "t\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007message\030" +
+      "\002 \001(\t\022\016\n\006map_id\030\003 \001(\t\022\020\n\010map_name\030\004 \001(\t\022" +
+      "\025\n\rmap_yaml_path\030\005 \001(\t\022\026\n\016map_image_path" +
+      "\030\006 \001(\t\022\037\n\027navigation_map_reloaded\030\007 \001(\010\022" +
+      "-\n\022total_work_area_m2\030\010 \001(\002B\021\212\265\030\002m2\221\265\030\000\000" +
+      "\000\000\000\000\360?\022*\n\020estimated_time_s\030\t \001(\002B\020\212\265\030\001s\221" +
+      "\265\030\000\000\000\000\000\000\360?\022\022\n\ncreated_at\030\n \001(\t\022\024\n\014map_re" +
+      "vision\030\013 \001(\t\022\027\n\017lifecycle_state\030\014 \001(\t\022\027\n" +
+      "\017mapping_stopped\030\r \001(\010\022\034\n\024localization_s" +
+      "tarted\030\016 \001(\010\022\026\n\016residual_nodes\030\017 \003(\t\022\022\n\n" +
+      "request_id\030\020 \001(\t\022\035\n\025drawing_layer_versio" +
+      "n\030\021 \001(\r\"#\n\021MapMetricsRequest\022\016\n\006map_id\030\001" +
+      " \001(\t\"\233\001\n\021RegionMetricsItem\022\021\n\tregion_id\030" +
+      "\001 \001(\t\022\023\n\013region_name\030\002 \001(\t\022\016\n\006repeat\030\003 \001" +
+      "(\r\022\"\n\007area_m2\030\004 \001(\002B\021\212\265\030\002m2\221\265\030\000\000\000\000\000\000\360?\022*" +
+      "\n\020estimated_time_h\030\005 \001(\002B\020\212\265\030\001h\221\265\030\000\000\000\000\000\000" +
+      "\360?\"\240\001\n\022MapMetricsResponse\022#\n\006result\030\001 \001(" +
+      "\0162\023.sl_link.ResultCode\022\017\n\007message\030\002 \001(\t\022" +
+      "\016\n\006map_id\030\003 \001(\t\022\020\n\010map_name\030\004 \001(\t\0222\n\016reg" +
+      "ion_metrics\030\005 \003(\0132\032.sl_link.RegionMetric" +
+      "sItem\"S\n\021TaskResultRequest\022\016\n\006map_id\030\001 \001" +
+      "(\t\022\017\n\007task_id\030\002 \001(\t\022\035\n\025max_execution_rec" +
+      "ords\030\003 \001(\r\"\234\001\n\024TaskResultRegionItem\022\021\n\tr" +
+      "egion_id\030\001 \001(\t\022\023\n\013region_name\030\002 \001(\t\022\025\n\rt" +
+      "arget_repeat\030\003 \001(\r\022\027\n\017executed_repeat\030\004 " +
+      "\001(\r\022\021\n\tcompleted\030\005 \001(\010\022\031\n\021unfinished_rea" +
+      "son\030\006 \001(\t\"\341\002\n\023TaskExecutionRecord\022\024\n\014exe" +
+      "cution_id\030\001 \001(\t\022\016\n\006map_id\030\002 \001(\t\022\017\n\007task_" +
+      "id\030\003 \001(\t\022\'\n\013final_state\030\004 \001(\0162\022.sl_link." +
+      "TaskState\022\023\n\013stop_reason\030\005 \001(\t\022\022\n\nstarte" +
+      "d_at\030\006 \001(\004\022\023\n\013finished_at\030\007 \001(\004\022*\n\017plann" +
+      "ed_area_m2\030\010 \001(\002B\021\212\265\030\002m2\221\265\030\000\000\000\000\000\000\360?\022+\n\020e" +
+      "xecuted_area_m2\030\t \001(\002B\021\212\265\030\002m2\221\265\030\000\000\000\000\000\000\360?" +
+      "\022&\n\010progress\030\n \001(\002B\024\212\265\030\005ratio\221\265\030\000\000\000\000\000\000\360?" +
+      "\022\024\n\014path_version\030\013 \001(\r\022\025\n\rall_completed\030" +
+      "\014 \001(\010\"\244\006\n\022TaskResultResponse\022#\n\006result\030\001" +
+      " \001(\0162\023.sl_link.ResultCode\022\017\n\007message\030\002 \001" +
+      "(\t\022\016\n\006map_id\030\003 \001(\t\022\017\n\007task_id\030\004 \001(\t\022\'\n\013f" +
+      "inal_state\030\005 \001(\0162\022.sl_link.TaskState\022\025\n\r" +
+      "all_completed\030\006 \001(\010\022\023\n\013stop_reason\030\007 \001(\t" +
+      "\022\024\n\014path_version\030\010 \001(\r\022\024\n\014image_format\030\t" +
+      " \001(\t\022\022\n\nimage_data\030\n \001(\014\022\023\n\013image_width\030" +
+      "\013 \001(\r\022\024\n\014image_height\030\014 \001(\r\022\023\n\013finished_" +
+      "at\030\r \001(\004\022 \n\030selected_work_region_ids\030\016 \003" +
+      "(\t\0225\n\016region_results\030\017 \003(\0132\035.sl_link.Tas" +
+      "kResultRegionItem\022@\n\027localization_covari" +
+      "ance\030\020 \001(\0132\037.sl_link.LocalizationCovaria" +
+      "nce\022\031\n\021alignment_yaw_deg\030\021 \001(\002\022\030\n\020app_ro" +
+      "tation_deg\030\022 \001(\002\022$\n\034rotation_alignment_d" +
+      "elta_deg\030\023 \001(\002\022\024\n\014execution_id\030\024 \001(\t\022\022\n\n" +
+      "started_at\030\025 \001(\004\022*\n\017planned_area_m2\030\026 \001(" +
+      "\002B\021\212\265\030\002m2\221\265\030\000\000\000\000\000\000\360?\022+\n\020executed_area_m2" +
+      "\030\027 \001(\002B\021\212\265\030\002m2\221\265\030\000\000\000\000\000\000\360?\0220\n\022execution_p" +
+      "rogress\030\030 \001(\002B\024\212\265\030\005ratio\221\265\030\000\000\000\000\000\000\360?\0227\n\021e" +
+      "xecution_records\030\031 \003(\0132\034.sl_link.TaskExe" +
+      "cutionRecord\"|\n\033TaskExecutionHistoryRequ" +
+      "est\022\016\n\006map_id\030\001 \001(\t\022\017\n\007task_id\030\002 \001(\t\022\022\n\n" +
+      "start_time\030\003 \001(\004\022\020\n\010end_time\030\004 \001(\004\022\026\n\016ma" +
+      "x_chunk_size\030\005 \001(\r\"\314\001\n\031TaskExecutionHist" +
+      "oryChunk\022#\n\006result\030\001 \001(\0162\023.sl_link.Resul" +
+      "tCode\022\017\n\007message\030\002 \001(\t\022\023\n\013chunk_index\030\003 " +
+      "\001(\r\022\024\n\014total_chunks\030\004 \001(\r\022\032\n\022total_recor" +
+      "d_count\030\005 \001(\r\022\014\n\004data\030\006 \001(\014\022\022\n\nstart_tim" +
+      "e\030\007 \001(\004\022\020\n\010end_time\030\010 \001(\004\"2\n\032TaskExecuti" +
+      "onDeleteRequest\022\024\n\014execution_id\030\001 \001(\t\"\274\001" +
+      "\n\033TaskExecutionDeleteResponse\022#\n\006result\030" +
+      "\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007message\030\002 " +
+      "\001(\t\022\024\n\014execution_id\030\003 \001(\t\022\017\n\007task_id\030\004 \001" +
+      "(\t\022\016\n\006map_id\030\005 \001(\t\022\017\n\007deleted\030\006 \001(\010\022\037\n\027e" +
+      "xecution_files_deleted\030\007 \001(\010\"\272\001\n\025TaskTra" +
+      "jectoryRequest\022\024\n\014execution_id\030\001 \001(\t\022\017\n\007" +
+      "task_id\030\002 \001(\t\022\022\n\nstart_time\030\003 \001(\004\022\020\n\010end" +
+      "_time\030\004 \001(\004\022\023\n\013start_index\030\005 \001(\r\022\022\n\nmax_" +
+      "points\030\006 \001(\r\022\023\n\013sample_step\030\007 \001(\r\022\026\n\016max" +
+      "_chunk_size\030\010 \001(\r\"\221\002\n\023TaskTrajectoryPoin" +
+      "t\022\r\n\005index\030\001 \001(\r\022\021\n\toffset_ms\030\002 \001(\r\022\014\n\004x" +
+      "_mm\030\003 \001(\021\022\014\n\004y_mm\030\004 \001(\021\022\024\n\014heading_mdeg\030" +
+      "\005 \001(\021\022\031\n\021linear_speed_mmps\030\006 \001(\021\022\034\n\024angu" +
+      "lar_speed_mradps\030\007 \001(\021\022\026\n\016disc_speed_rpm" +
+      "\030\010 \001(\r\022\027\n\017speed_available\030\t \001(\010\022\024\n\014disc_" +
+      "enabled\030\n \001(\010\022&\n\ntask_state\030\013 \001(\0162\022.sl_l" +
+      "ink.TaskState\"\243\007\n\023TaskTrajectoryChunk\022#\n" +
+      "\006result\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007me" +
+      "ssage\030\002 \001(\t\022\024\n\014execution_id\030\003 \001(\t\022\023\n\013chu" +
+      "nk_index\030\004 \001(\r\022\024\n\014total_chunks\030\005 \001(\r\022\031\n\021" +
+      "total_point_count\030\006 \001(\r\022\034\n\024returned_poin" +
+      "t_count\030\007 \001(\r\022\023\n\013start_index\030\010 \001(\r\022\022\n\nne" +
+      "xt_index\030\t \001(\r\022\020\n\010has_more\030\n \001(\010\022\025\n\rstar" +
+      "ted_at_ms\030\013 \001(\004\022,\n\006points\030\014 \003(\0132\034.sl_lin" +
+      "k.TaskTrajectoryPoint\022\017\n\007task_id\030\r \001(\t\022\016" +
+      "\n\006map_id\030\016 \001(\t\022\022\n\nstart_time\030\017 \001(\004\022\020\n\010en" +
+      "d_time\030\020 \001(\004\022\023\n\013sample_step\030\021 \001(\r\022\025\n\rmap" +
+      "_available\030\022 \001(\010\022\023\n\013map_message\030\023 \001(\t\022\023\n" +
+      "\013map_version\030\024 \001(\r\022\030\n\020map_source_width\030\025" +
+      " \001(\r\022\031\n\021map_source_height\030\026 \001(\r\022\026\n\016map_r" +
+      "esolution\030\027 \001(\002\022#\n\nmap_origin\030\030 \001(\0132\017.sl" +
+      "_link.Pose2D\022\024\n\014map_frame_id\030\031 \001(\t\022\030\n\020ma" +
+      "p_image_format\030\032 \001(\t\022\027\n\017map_image_width\030" +
+      "\033 \001(\r\022\030\n\020map_image_height\030\034 \001(\r\022\033\n\023map_p" +
+      "review_scale_x\030\035 \001(\002\022\033\n\023map_preview_scal" +
+      "e_y\030\036 \001(\002\022\026\n\016map_image_data\030\037 \001(\014\022\035\n\025map" +
+      "_image_chunk_index\030  \001(\r\022\036\n\026map_image_to" +
+      "tal_chunks\030! \001(\r\022\031\n\021alignment_yaw_deg\030\" " +
+      "\001(\002\022\030\n\020app_rotation_deg\030# \001(\002\022$\n\034rotatio" +
+      "n_alignment_delta_deg\030$ \001(\002\"\032\n\030LiveMapCa" +
+      "cheClearRequest\"Q\n\031LiveMapCacheClearResp" +
+      "onse\022#\n\006result\030\001 \001(\0162\023.sl_link.ResultCod" +
+      "e\022\017\n\007message\030\002 \001(\t\"h\n\027SystemCacheClearRe" +
+      "quest\022\032\n\022clear_memory_cache\030\001 \001(\010\022\035\n\025cle" +
+      "ar_temporary_files\030\002 \001(\010\022\022\n\nclear_logs\030\003" +
+      " \001(\010\"\376\001\n\030SystemCacheClearResponse\022#\n\006res" +
+      "ult\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007messag" +
+      "e\030\002 \001(\t\022\034\n\024memory_cache_cleared\030\003 \001(\010\022\037\n" +
+      "\027temporary_files_cleared\030\004 \001(\r\022 \n\030tempor" +
+      "ary_bytes_released\030\005 \001(\004\022\031\n\021log_files_cl" +
+      "eared\030\006 \001(\r\022\032\n\022log_bytes_released\030\007 \001(\004\022" +
+      "\024\n\014failed_items\030\010 \001(\r\"\033\n\031RadarMapCacheCl" +
+      "earRequest\"R\n\032RadarMapCacheClearResponse" +
+      "\022#\n\006result\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n" +
+      "\007message\030\002 \001(\t\"\032\n\030RadarSystemStatusReque" +
+      "st\"\212\001\n\031RadarSystemStatusResponse\022#\n\006resu" +
+      "lt\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007message" +
+      "\030\002 \001(\t\022\021\n\tavailable\030\003 \001(\010\022\016\n\006status\030\004 \001(" +
+      "\t\022\024\n\014timestamp_ns\030\005 \001(\004\"\025\n\023RadarMapSyncR" +
+      "equest\"Z\n\024RadarMapSyncResponse\022#\n\006result" +
+      "\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007message\030\002" +
+      " \001(\t\022\014\n\004sent\030\003 \001(\010\"\313\001\n\032RadarRelocalizati" +
+      "onRequest\022\036\n\026initial_pose_available\030\001 \001(" +
+      "\010\022%\n\014initial_pose\030\002 \001(\0132\017.sl_link.Pose2D" +
+      "\022@\n\027initial_pose_covariance\030\003 \001(\0132\037.sl_l" +
+      "ink.LocalizationCovariance\022\016\n\006map_id\030\004 \001" +
+      "(\t\022\024\n\014map_revision\030\005 \001(\t\"\264\001\n\033RadarReloca" +
+      "lizationResponse\022#\n\006result\030\001 \001(\0162\023.sl_li" +
+      "nk.ResultCode\022\017\n\007message\030\002 \001(\t\022\020\n\010accept" +
+      "ed\030\003 \001(\010\022\016\n\006status\030\004 \001(\t\022\016\n\006map_id\030\005 \001(\t" +
+      "\022\024\n\014map_revision\030\006 \001(\t\022\027\n\017lifecycle_stat" +
+      "e\030\007 \001(\t\"\"\n RadarRelocalizationStatusRequ" +
+      "est\"\353\003\n!RadarRelocalizationStatusRespons" +
+      "e\022\022\n\nraw_status\030\005 \001(\t\022\024\n\014timestamp_ns\030\n " +
+      "\001(\004\022\027\n\017lifecycle_state\030\013 \001(\t\022\016\n\006detail\030\014" +
+      " \001(\t\022\016\n\006map_id\030\r \001(\t\022\024\n\014map_revision\030\016 \001" +
+      "(\t\022\023\n\013good_frames\030\017 \001(\r\022\027\n\017required_fram" +
+      "es\030\020 \001(\r\022\"\n\032registration_quality_valid\030\021" +
+      " \001(\010\022\034\n\024registration_fitness\030\022 \001(\002\022!\n\031re" +
+      "gistration_inlier_ratio\030\023 \001(\002\022\026\n\016residua" +
+      "l_nodes\030\024 \003(\tJ\004\010\001\020\002J\004\010\002\020\003J\004\010\003\020\004J\004\010\004\020\005J\004\010" +
+      "\006\020\007J\004\010\007\020\010J\004\010\010\020\tJ\004\010\t\020\nR\006resultR\007messageR\t" +
+      "availableR\006statusR\rsystem_statusR\016odom_a" +
+      "vailableR\025odom_linear_speed_mpsR\030odom_an" +
+      "gular_speed_radps\"<\n\017DiscLiftControl\022)\n\007" +
+      "command\030\001 \001(\0162\030.sl_link.DiscLiftCommand\"" +
+      "\"\n\017LightingControl\022\017\n\007enabled\030\001 \001(\010\"&\n\023C" +
+      "hassisPowerControl\022\017\n\007enabled\030\001 \001(\010\"1\n\013D" +
+      "iscControl\022\017\n\007enabled\030\001 \001(\010\022\021\n\tspeed_rpm" +
+      "\030\002 \001(\r\"y\n\025ChannelSessionRequest\022-\n\006actio" +
+      "n\030\001 \001(\0162\035.sl_link.ChannelSessionAction\022\"" +
+      "\n\004role\030\002 \001(\0162\024.sl_link.ChannelRole\022\r\n\005to" +
+      "ken\030\003 \001(\t\"\363\001\n\026ChannelSessionResponse\022#\n\006" +
       "result\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007mes" +
-      "sage\030\002 \001(\t\022\021\n\tavailable\030\003 \001(\010\022\016\n\006status\030" +
-      "\004 \001(\t\022\024\n\014timestamp_ns\030\005 \001(\004\"\025\n\023RadarMapS" +
-      "yncRequest\"Z\n\024RadarMapSyncResponse\022#\n\006re" +
-      "sult\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007messa" +
-      "ge\030\002 \001(\t\022\014\n\004sent\030\003 \001(\010\"\313\001\n\032RadarRelocali" +
-      "zationRequest\022\036\n\026initial_pose_available\030" +
-      "\001 \001(\010\022%\n\014initial_pose\030\002 \001(\0132\017.sl_link.Po" +
-      "se2D\022@\n\027initial_pose_covariance\030\003 \001(\0132\037." +
-      "sl_link.LocalizationCovariance\022\016\n\006map_id" +
-      "\030\004 \001(\t\022\024\n\014map_revision\030\005 \001(\t\"\264\001\n\033RadarRe" +
-      "localizationResponse\022#\n\006result\030\001 \001(\0162\023.s" +
-      "l_link.ResultCode\022\017\n\007message\030\002 \001(\t\022\020\n\010ac" +
-      "cepted\030\003 \001(\010\022\016\n\006status\030\004 \001(\t\022\016\n\006map_id\030\005" +
-      " \001(\t\022\024\n\014map_revision\030\006 \001(\t\022\027\n\017lifecycle_" +
-      "state\030\007 \001(\t\"\"\n RadarRelocalizationStatus" +
-      "Request\"\353\003\n!RadarRelocalizationStatusRes" +
-      "ponse\022\022\n\nraw_status\030\005 \001(\t\022\024\n\014timestamp_n" +
-      "s\030\n \001(\004\022\027\n\017lifecycle_state\030\013 \001(\t\022\016\n\006deta" +
-      "il\030\014 \001(\t\022\016\n\006map_id\030\r \001(\t\022\024\n\014map_revision" +
-      "\030\016 \001(\t\022\023\n\013good_frames\030\017 \001(\r\022\027\n\017required_" +
-      "frames\030\020 \001(\r\022\"\n\032registration_quality_val" +
-      "id\030\021 \001(\010\022\034\n\024registration_fitness\030\022 \001(\002\022!" +
-      "\n\031registration_inlier_ratio\030\023 \001(\002\022\026\n\016res" +
-      "idual_nodes\030\024 \003(\tJ\004\010\001\020\002J\004\010\002\020\003J\004\010\003\020\004J\004\010\004\020" +
-      "\005J\004\010\006\020\007J\004\010\007\020\010J\004\010\010\020\tJ\004\010\t\020\nR\006resultR\007messa" +
-      "geR\tavailableR\006statusR\rsystem_statusR\016od" +
-      "om_availableR\025odom_linear_speed_mpsR\030odo" +
-      "m_angular_speed_radps\"<\n\017DiscLiftControl" +
-      "\022)\n\007command\030\001 \001(\0162\030.sl_link.DiscLiftComm" +
-      "and\"\"\n\017LightingControl\022\017\n\007enabled\030\001 \001(\010\"" +
-      "&\n\023ChassisPowerControl\022\017\n\007enabled\030\001 \001(\010\"" +
-      "1\n\013DiscControl\022\017\n\007enabled\030\001 \001(\010\022\021\n\tspeed" +
-      "_rpm\030\002 \001(\r\"y\n\025ChannelSessionRequest\022-\n\006a" +
-      "ction\030\001 \001(\0162\035.sl_link.ChannelSessionActi" +
-      "on\022\"\n\004role\030\002 \001(\0162\024.sl_link.ChannelRole\022\r" +
-      "\n\005token\030\003 \001(\t\"\363\001\n\026ChannelSessionResponse" +
-      "\022#\n\006result\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n" +
-      "\007message\030\002 \001(\t\022\"\n\004role\030\003 \001(\0162\024.sl_link.C" +
-      "hannelRole\022\r\n\005token\030\004 \001(\t\022\035\n\025heartbeat_i" +
-      "nterval_ms\030\005 \001(\r\022\032\n\022session_timeout_ms\030\006" +
-      " \001(\r\022\025\n\rcontrol_ready\030\007 \001(\010\022\036\n\026emergency" +
-      "_stop_latched\030\010 \001(\010\"\'\n\024EmergencyStopCont" +
-      "rol\022\017\n\007enabled\030\001 \001(\010\"\260\001\n\022ManualDriveCont" +
-      "rol\022,\n\006motion\030\001 \001(\0162\034.sl_link.ManualMoti" +
-      "onCommand\022\023\n\013speed_ratio\030\002 \001(\002\022\020\n\010remote" +
-      "_x\030\003 \001(\002\022\020\n\010remote_y\030\004 \001(\002\022\025\n\rmax_speed_" +
-      "mps\030\005 \001(\002\022\034\n\024max_turn_speed_ratio\030\006 \001(\002\"" +
-      "\313\002\n\016ControlCommand\022-\n\tdisc_lift\030\001 \001(\0132\030." +
-      "sl_link.DiscLiftControlH\000\022,\n\010lighting\030\002 " +
-      "\001(\0132\030.sl_link.LightingControlH\000\0223\n\014manua" +
-      "l_drive\030\003 \001(\0132\033.sl_link.ManualDriveContr" +
-      "olH\000\0225\n\rchassis_power\030\004 \001(\0132\034.sl_link.Ch" +
-      "assisPowerControlH\000\022,\n\014disc_control\030\005 \001(" +
-      "\0132\024.sl_link.DiscControlH\000\0227\n\016emergency_s" +
-      "top\030\006 \001(\0132\035.sl_link.EmergencyStopControl" +
-      "H\000B\t\n\007command\"\200\001\n\026ControlCommandResponse" +
-      "\022#\n\006result\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n" +
-      "\007message\030\002 \001(\t\0220\n\017applied_command\030\003 \001(\0132" +
-      "\027.sl_link.ControlCommand\"\206\001\n\023DrawingCont" +
-      "rolPoint\022\024\n\014drawing_x_mm\030\001 \001(\001\022\024\n\014drawin" +
-      "g_y_mm\030\002 \001(\001\022\017\n\007map_x_m\030\003 \001(\001\022\017\n\007map_y_m" +
-      "\030\004 \001(\001\022\022\n\nresidual_m\030\005 \001(\001\022\r\n\005label\030\006 \001(" +
-      "\t\"\303\001\n\020DrawingTransform\022\021\n\ttheta_deg\030\001 \001(" +
-      "\001\022\014\n\004tx_m\030\002 \001(\001\022\014\n\004ty_m\030\003 \001(\001\022\r\n\005scale\030\004" +
-      " \001(\001\022\r\n\005rms_m\030\005 \001(\001\0224\n\016control_points\030\006 " +
-      "\003(\0132\034.sl_link.DrawingControlPoint\022\024\n\014sca" +
-      "le_locked\030\007 \001(\010\022\026\n\016measured_scale\030\010 \001(\001\"" +
-      "\247\001\n\021DrawingMapBinding\022\r\n\005width\030\001 \001(\r\022\016\n\006" +
-      "height\030\002 \001(\r\022\022\n\nresolution\030\003 \001(\001\022\020\n\010orig" +
-      "in_x\030\004 \001(\001\022\020\n\010origin_y\030\005 \001(\001\022\023\n\013heading_" +
-      "deg\030\006 \001(\001\022\020\n\010frame_id\030\007 \001(\t\022\024\n\014map_revis" +
-      "ion\030\010 \001(\t\"\240\002\n\030DrawingObstacleLayerInfo\022\020" +
-      "\n\010layer_id\030\001 \001(\t\022\017\n\007version\030\002 \001(\r\022+\n\006sta" +
-      "tus\030\003 \001(\0162\033.sl_link.DrawingLayerStatus\022\024" +
-      "\n\014stale_reason\030\004 \001(\t\022\023\n\013source_file\030\005 \001(" +
-      "\t\022\025\n\rsource_sha256\030\006 \001(\t\022,\n\ttransform\030\007 " +
-      "\001(\0132\031.sl_link.DrawingTransform\022\027\n\017publis" +
-      "hed_at_ms\030\010 \001(\004\022+\n\007binding\030\t \001(\0132\032.sl_li" +
-      "nk.DrawingMapBinding\"\211\001\n\023DrawingLayerPay" +
-      "load\022/\n\004info\030\001 \001(\0132!.sl_link.DrawingObst" +
-      "acleLayerInfo\022+\n\013foundations\030\002 \003(\0132\026.sl_" +
-      "link.PolygonRegion\022\024\n\014remove_layer\030\003 \001(\010" +
-      "\"\266\002\n\023DrawingDraftRequest\022\022\n\nrequest_id\030\001" +
-      " \001(\t\022\016\n\006map_id\030\002 \001(\t\0221\n\toperation\030\003 \001(\0162" +
-      "\036.sl_link.DrawingDraftOperation\022\020\n\010draft" +
-      "_id\030\004 \001(\t\022\025\n\rdraft_version\030\005 \001(\r\022\014\n\004data" +
-      "\030\006 \001(\014\022\023\n\013chunk_index\030\007 \001(\r\022\024\n\014total_chu" +
-      "nks\030\010 \001(\r\022\026\n\016payload_sha256\030\t \001(\t\022\036\n\026exp" +
-      "ected_layer_version\030\n \001(\r\022.\n\014edit_bindin" +
-      "g\030\013 \001(\0132\030.sl_link.MapDraftBinding\"|\n\020Dra" +
-      "wingCheckItem\022\r\n\005level\030\001 \001(\t\022\014\n\004code\030\002 \001" +
-      "(\t\022\021\n\tregion_id\030\003 \001(\t\022\017\n\007message\030\004 \001(\t\022\'" +
-      "\n\010position\030\005 \001(\0132\025.sl_link.PolygonPoint\"" +
-      "\252\002\n\024DrawingDraftResponse\022#\n\006result\030\001 \001(\016" +
-      "2\023.sl_link.ResultCode\022\017\n\007message\030\002 \001(\t\022\022" +
-      "\n\nrequest_id\030\003 \001(\t\022\020\n\010draft_id\030\004 \001(\t\022\025\n\r" +
-      "draft_version\030\005 \001(\r\022\020\n\010complete\030\006 \001(\010\022)\n" +
-      "\006checks\030\007 \003(\0132\031.sl_link.DrawingCheckItem" +
-      "\022\027\n\017feature_version\030\010 \001(\r\022\027\n\017max_chunk_b" +
-      "ytes\030\t \001(\r\0220\n\005layer\030\n \001(\0132!.sl_link.Draw" +
-      "ingObstacleLayerInfo\"N\n\017MapDraftBinding\022" +
-      "\016\n\006map_id\030\001 \001(\t\022\025\n\rbase_revision\030\002 \001(\t\022\024" +
-      "\n\014edit_version\030\003 \001(\r\"\224\001\n\017MapDraftRequest" +
-      "\022\022\n\nrequest_id\030\001 \001(\t\022-\n\toperation\030\002 \001(\0162" +
-      "\032.sl_link.MapDraftOperation\022\016\n\006map_id\030\003 " +
-      "\001(\t\022.\n\014edit_binding\030\004 \001(\0132\030.sl_link.MapD" +
-      "raftBinding\"\311\001\n\020MapDraftResponse\022\022\n\nrequ" +
-      "est_id\030\001 \001(\t\022#\n\006result\030\002 \001(\0162\023.sl_link.R" +
-      "esultCode\022\017\n\007message\030\003 \001(\t\022)\n\007binding\030\004 " +
-      "\001(\0132\030.sl_link.MapDraftBinding\022\016\n\006exists\030" +
-      "\005 \001(\010\022\027\n\017mapping_stopped\030\006 \001(\010\022\027\n\017featur" +
-      "e_version\030\007 \001(\r*\212\026\n\tMessageId\022\022\n\016MSG_ID_" +
-      "UNKNOWN\020\000\022\027\n\022MSG_ID_WIFI_CONFIG\020\201\004\022\036\n\031MS" +
-      "G_ID_WIFI_STATUS_REPORT\020\202\004\022!\n\034MSG_ID_SET" +
-      "TINGS_READ_REQUEST\020\203\004\022\"\n\035MSG_ID_SETTINGS" +
-      "_READ_RESPONSE\020\204\004\022\"\n\035MSG_ID_SETTINGS_WRI" +
-      "TE_REQUEST\020\205\004\022#\n\036MSG_ID_SETTINGS_WRITE_R" +
-      "ESPONSE\020\206\004\022 \n\033MSG_ID_DEVICE_STATUS_REPOR" +
-      "T\020\201\006\022 \n\033MSG_ID_CAMERA_FRAME_REQUEST\020\202\006\022\036" +
-      "\n\031MSG_ID_CAMERA_FRAME_CHUNK\020\203\006\022\027\n\022MSG_ID" +
-      "_MAP_REQUEST\020\204\006\022\025\n\020MSG_ID_MAP_CHUNK\020\205\006\022\036" +
-      "\n\031MSG_ID_MAP_REQUEST_RESULT\020\206\006\022\033\n\026MSG_ID" +
-      "_CONTROL_COMMAND\020\201\010\022$\n\037MSG_ID_CONTROL_CO" +
-      "MMAND_RESPONSE\020\202\010\022#\n\036MSG_ID_CHANNEL_SESS" +
-      "ION_REQUEST\020\203\010\022$\n\037MSG_ID_CHANNEL_SESSION" +
-      "_RESPONSE\020\204\010\022\027\n\022MSG_ID_TASK_CONFIG\020\200\n\022 \n" +
-      "\033MSG_ID_TASK_CONFIG_RESPONSE\020\201\n\022\030\n\023MSG_I" +
-      "D_TASK_COMMAND\020\202\n\022!\n\034MSG_ID_TASK_COMMAND" +
-      "_RESPONSE\020\203\n\022\036\n\031MSG_ID_TASK_STATUS_REPOR" +
-      "T\020\204\n\022#\n\036MSG_ID_PATH_POINT_PLAN_REQUEST\020\205" +
-      "\n\022$\n\037MSG_ID_PATH_POINT_PLAN_RESPONSE\020\206\n\022" +
-      "\037\n\032MSG_ID_MAP_PREVIEW_REQUEST\020\207\n\022 \n\033MSG_" +
-      "ID_MAP_PREVIEW_RESPONSE\020\210\n\022\034\n\027MSG_ID_MAP" +
-      "_EDIT_COMMAND\020\211\n\022\035\n\030MSG_ID_MAP_EDIT_RESP" +
-      "ONSE\020\212\n\022\"\n\035MSG_ID_MAP_EDIT_STATUS_REPORT" +
-      "\020\213\n\022%\n MSG_ID_VIDEO_STREAM_INFO_REQUEST\020" +
-      "\214\n\022&\n!MSG_ID_VIDEO_STREAM_INFO_RESPONSE\020" +
-      "\215\n\022\035\n\030MSG_ID_PATH_PLAN_REQUEST\020\216\n\022\036\n\031MSG" +
-      "_ID_PATH_PLAN_RESPONSE\020\217\n\022\034\n\027MSG_ID_MAP_" +
-      "SYNC_REQUEST\020\220\n\022\035\n\030MSG_ID_MAP_SYNC_RESPO" +
-      "NSE\020\221\n\022\034\n\027MSG_ID_MAP_MODE_REQUEST\020\222\n\022\035\n\030" +
-      "MSG_ID_MAP_MODE_RESPONSE\020\223\n\022\037\n\032MSG_ID_MA" +
-      "P_CATALOG_REQUEST\020\224\n\022 \n\033MSG_ID_MAP_CATAL" +
-      "OG_RESPONSE\020\225\n\022\036\n\031MSG_ID_MAP_DELETE_REQU" +
-      "EST\020\226\n\022\037\n\032MSG_ID_MAP_DELETE_RESPONSE\020\227\n\022" +
-      "\034\n\027MSG_ID_MAP_SAVE_REQUEST\020\230\n\022\035\n\030MSG_ID_" +
-      "MAP_SAVE_RESPONSE\020\231\n\022\037\n\032MSG_ID_MAP_METRI" +
-      "CS_REQUEST\020\232\n\022 \n\033MSG_ID_MAP_METRICS_RESP" +
-      "ONSE\020\233\n\022\037\n\032MSG_ID_TASK_RESULT_REQUEST\020\234\n" +
-      "\022 \n\033MSG_ID_TASK_RESULT_RESPONSE\020\235\n\022(\n#MS" +
-      "G_ID_LIVE_MAP_CACHE_CLEAR_REQUEST\020\236\n\022)\n$" +
-      "MSG_ID_LIVE_MAP_CACHE_CLEAR_RESPONSE\020\237\n\022" +
-      ")\n$MSG_ID_RADAR_MAP_CACHE_CLEAR_REQUEST\020" +
-      "\240\n\022*\n%MSG_ID_RADAR_MAP_CACHE_CLEAR_RESPO" +
-      "NSE\020\241\n\022\'\n\"MSG_ID_MAP_IMPORT_TO_RADAR_REQ" +
-      "UEST\020\242\n\022(\n#MSG_ID_MAP_IMPORT_TO_RADAR_RE" +
-      "SPONSE\020\243\n\022!\n\034MSG_ID_MAP_ALIGNMENT_REQUES" +
-      "T\020\244\n\022\"\n\035MSG_ID_MAP_ALIGNMENT_RESPONSE\020\245\n" +
-      "\022\'\n\"MSG_ID_RADAR_SYSTEM_STATUS_REQUEST\020\246" +
-      "\n\022(\n#MSG_ID_RADAR_SYSTEM_STATUS_RESPONSE" +
-      "\020\247\n\022\"\n\035MSG_ID_RADAR_MAP_SYNC_REQUEST\020\250\n\022" +
-      "#\n\036MSG_ID_RADAR_MAP_SYNC_RESPONSE\020\251\n\022(\n#" +
-      "MSG_ID_RADAR_RELOCALIZATION_REQUEST\020\252\n\022)" +
-      "\n$MSG_ID_RADAR_RELOCALIZATION_RESPONSE\020\253" +
-      "\n\022/\n*MSG_ID_RADAR_RELOCALIZATION_STATUS_" +
-      "REQUEST\020\254\n\0220\n+MSG_ID_RADAR_RELOCALIZATIO" +
-      "N_STATUS_RESPONSE\020\255\n\022$\n\037MSG_ID_MAP_REGIO" +
-      "N_POINT_REQUEST\020\256\n\022%\n MSG_ID_MAP_REGION_" +
-      "POINT_RESPONSE\020\257\n\022*\n%MSG_ID_TASK_EXECUTI" +
-      "ON_HISTORY_REQUEST\020\260\n\022(\n#MSG_ID_TASK_EXE" +
-      "CUTION_HISTORY_CHUNK\020\261\n\022#\n\036MSG_ID_TASK_T" +
-      "RAJECTORY_REQUEST\020\262\n\022!\n\034MSG_ID_TASK_TRAJ" +
-      "ECTORY_CHUNK\020\263\n\022)\n$MSG_ID_TASK_EXECUTION" +
-      "_DELETE_REQUEST\020\264\n\022*\n%MSG_ID_TASK_EXECUT" +
-      "ION_DELETE_RESPONSE\020\265\n\022&\n!MSG_ID_SYSTEM_" +
-      "CACHE_CLEAR_REQUEST\020\266\n\022\'\n\"MSG_ID_SYSTEM_" +
-      "CACHE_CLEAR_RESPONSE\020\267\n\022)\n$MSG_ID_TASK_R" +
-      "UNTIME_SETTINGS_REQUEST\020\270\n\022*\n%MSG_ID_TAS" +
-      "K_RUNTIME_SETTINGS_RESPONSE\020\271\n\022!\n\034MSG_ID" +
-      "_DRAWING_DRAFT_REQUEST\020\272\n\022\"\n\035MSG_ID_DRAW" +
-      "ING_DRAFT_RESPONSE\020\273\n\022\035\n\030MSG_ID_MAP_DRAF" +
-      "T_REQUEST\020\274\n\022\036\n\031MSG_ID_MAP_DRAFT_RESPONS" +
-      "E\020\275\n*X\n\010DeviceId\022\023\n\017DEVICE_RESERVED\020\000\022\016\n" +
-      "\nDEVICE_APP\020\001\022\020\n\014DEVICE_LOWER\020\020\022\025\n\020DEVIC" +
-      "E_BROADCAST\020\377\001*v\n\013ComponentId\022\017\n\013COMP_SY" +
-      "STEM\020\000\022\r\n\tCOMP_WIFI\020\004\022\021\n\rCOMP_SETTINGS\020\005" +
-      "\022\016\n\nCOMP_MEDIA\020\006\022\020\n\014COMP_CONTROL\020\007\022\022\n\016CO" +
-      "MP_SCHEDULER\020\010*v\n\nResultCode\022\022\n\016RESULT_S" +
-      "UCCESS\020\000\022\030\n\024RESULT_INVALID_PARAM\020\001\022\026\n\022RE" +
-      "SULT_UNSUPPORTED\020\002\022\017\n\013RESULT_BUSY\020\003\022\021\n\rR" +
-      "ESULT_FAILED\020\004*;\n\014SystemStatus\022\025\n\021SYS_ST" +
-      "ATUS_NORMAL\020\000\022\024\n\020SYS_STATUS_ERROR\020\001*Q\n\nW" +
-      "ifiResult\022\020\n\014WIFI_PENDING\020\000\022\020\n\014WIFI_SUCC" +
-      "ESS\020\001\022\r\n\tWIFI_FAIL\020\002\022\020\n\014WIFI_TIMEOUT\020\003*s" +
-      "\n\010WorkMode\022\025\n\021WORK_MODE_UNKNOWN\020\000\022\024\n\020WOR" +
-      "K_MODE_MANUAL\020\001\022\022\n\016WORK_MODE_AUTO\020\002\022\022\n\016W" +
-      "ORK_MODE_EDGE\020\003\022\022\n\016WORK_MODE_DOCK\020\004*z\n\rD" +
-      "iscLiftState\022\033\n\027DISC_LIFT_STATE_UNKNOWN\020" +
-      "\000\022\026\n\022DISC_LIFT_STATE_UP\020\001\022\030\n\024DISC_LIFT_S" +
-      "TATE_DOWN\020\002\022\032\n\026DISC_LIFT_STATE_MOVING\020\003*" +
-      "W\n\017DiscLiftCommand\022\026\n\022DISC_LIFT_CMD_STOP" +
-      "\020\000\022\024\n\020DISC_LIFT_CMD_UP\020\001\022\026\n\022DISC_LIFT_CM" +
-      "D_DOWN\020\002*\350\001\n\023ManualMotionCommand\022\026\n\022MANU" +
-      "AL_MOTION_STOP\020\000\022\031\n\025MANUAL_MOTION_FORWAR" +
-      "D\020\001\022\032\n\026MANUAL_MOTION_BACKWARD\020\002\022\036\n\032MANUA" +
-      "L_MOTION_FORWARD_LEFT\020\003\022\037\n\033MANUAL_MOTION" +
-      "_FORWARD_RIGHT\020\004\022\037\n\033MANUAL_MOTION_BACKWA" +
-      "RD_LEFT\020\005\022 \n\034MANUAL_MOTION_BACKWARD_RIGH" +
-      "T\020\006*;\n\013CameraCodec\022\025\n\021CAMERA_CODEC_JPEG\020" +
-      "\000\022\025\n\021CAMERA_CODEC_H264\020\001*[\n\013MapEncoding\022" +
-      "\037\n\033MAP_ENCODING_OCCUPANCY_GRID\020\000\022\024\n\020MAP_" +
-      "ENCODING_PNG\020\001\022\025\n\021MAP_ENCODING_JSON\020\002*\202\001" +
-      "\n\nRegionType\022\027\n\023REGION_TYPE_UNKNOWN\020\000\022\024\n" +
-      "\020REGION_TYPE_WORK\020\001\022\030\n\024REGION_TYPE_OBSTA" +
-      "CLE\020\002\022\025\n\021REGION_TYPE_ERASE\020\003\022\024\n\020REGION_T" +
-      "YPE_CROP\020\004*\306\001\n\tTaskState\022\023\n\017TASK_STATE_I" +
-      "DLE\020\000\022\024\n\020TASK_STATE_READY\020\001\022\027\n\023TASK_STAT" +
-      "E_PLANNING\020\002\022\026\n\022TASK_STATE_RUNNING\020\003\022\025\n\021" +
-      "TASK_STATE_PAUSED\020\004\022\030\n\024TASK_STATE_COMPLE" +
-      "TED\020\005\022\026\n\022TASK_STATE_STOPPED\020\006\022\024\n\020TASK_ST" +
-      "ATE_ERROR\020\007*a\n\017TaskCommandType\022\022\n\016TASK_C" +
-      "MD_START\020\000\022\022\n\016TASK_CMD_PAUSE\020\001\022\023\n\017TASK_C" +
-      "MD_RESUME\020\002\022\021\n\rTASK_CMD_STOP\020\003*\337\002\n\020MapEd" +
-      "itOperation\022\027\n\023MAP_EDIT_OP_UNKNOWN\020\000\022\"\n\036" +
-      "MAP_EDIT_OP_UPSERT_WORK_REGION\020\001\022&\n\"MAP_" +
-      "EDIT_OP_UPSERT_OBSTACLE_REGION\020\002\022\035\n\031MAP_" +
-      "EDIT_OP_DELETE_REGION\020\003\022\032\n\026MAP_EDIT_OP_P" +
-      "AINT_FREE\020\004\022\036\n\032MAP_EDIT_OP_PAINT_OCCUPIE" +
-      "D\020\005\022\035\n\031MAP_EDIT_OP_PAINT_UNKNOWN\020\006\022#\n\037MA" +
-      "P_EDIT_OP_CLEAR_OVERLAY_PATCH\020\007\022#\n\037MAP_E" +
-      "DIT_OP_UPSERT_ERASE_REGION\020\010\022\"\n\036MAP_EDIT" +
-      "_OP_UPSERT_CROP_REGION\020\t*s\n\020MapSyncOpera" +
-      "tion\022\027\n\023MAP_SYNC_OP_UNKNOWN\020\000\022$\n MAP_SYN" +
-      "C_OP_DOWNLOAD_FROM_AURORA\020\001\022 \n\034MAP_SYNC_" +
-      "OP_UPLOAD_TO_AURORA\020\002*T\n\013MapModeType\022\024\n\020" +
-      "MAP_MODE_UNKNOWN\020\000\022\024\n\020MAP_MODE_MAPPING\020\001" +
-      "\022\031\n\025MAP_MODE_LOCALIZATION\020\002*\262\001\n\020MapReque" +
-      "stStatus\022\036\n\032MAP_REQUEST_STATUS_UNKNOWN\020\000" +
-      "\022\034\n\030MAP_REQUEST_STATUS_READY\020\001\022 \n\034MAP_RE" +
-      "QUEST_STATUS_NOT_READY\020\002\022 \n\034MAP_REQUEST_" +
-      "STATUS_NOT_FOUND\020\003\022\034\n\030MAP_REQUEST_STATUS" +
-      "_ERROR\020\004*>\n\013ChannelRole\022\025\n\021CHANNEL_ROLE_" +
-      "DATA\020\000\022\030\n\024CHANNEL_ROLE_CONTROL\020\001*\243\001\n\024Cha" +
-      "nnelSessionAction\022\030\n\024CHANNEL_SESSION_OPE" +
-      "N\020\000\022\030\n\024CHANNEL_SESSION_BIND\020\001\022\035\n\031CHANNEL" +
-      "_SESSION_HEARTBEAT\020\002\022\033\n\027CHANNEL_SESSION_",
-      "RELEASE\020\003\022\033\n\027CHANNEL_SESSION_RECOVER\020\004*>" +
-      "\n\025DrawingObstacleAction\022\021\n\rDRAWING_AVOID" +
-      "\020\000\022\022\n\016DRAWING_IGNORE\020\001*P\n\022DrawingLayerSt" +
-      "atus\022\020\n\014DRAWING_NONE\020\000\022\025\n\021DRAWING_PUBLIS" +
-      "HED\020\001\022\021\n\rDRAWING_STALE\020\002*p\n\025DrawingDraft" +
-      "Operation\022\030\n\024DRAWING_CAPABILITIES\020\000\022\022\n\016D" +
-      "RAWING_UPLOAD\020\001\022\024\n\020DRAWING_VALIDATE\020\002\022\023\n" +
-      "\017DRAWING_DISCARD\020\003*\202\001\n\021MapDraftOperation" +
-      "\022\023\n\017MAP_DRAFT_QUERY\020\000\022\024\n\020MAP_DRAFT_FREEZ" +
-      "E\020\001\022\024\n\020MAP_DRAFT_RESUME\020\002\022\025\n\021MAP_DRAFT_R" +
-      "ESTART\020\003\022\025\n\021MAP_DRAFT_DISCARD\020\004:-\n\004unit\022" +
-      "\035.google.protobuf.FieldOptions\030\321\206\003 \001(\t:." +
-      "\n\005scale\022\035.google.protobuf.FieldOptions\030\322" +
-      "\206\003 \001(\001b\006proto3"
+      "sage\030\002 \001(\t\022\"\n\004role\030\003 \001(\0162\024.sl_link.Chann" +
+      "elRole\022\r\n\005token\030\004 \001(\t\022\035\n\025heartbeat_inter" +
+      "val_ms\030\005 \001(\r\022\032\n\022session_timeout_ms\030\006 \001(\r" +
+      "\022\025\n\rcontrol_ready\030\007 \001(\010\022\036\n\026emergency_sto" +
+      "p_latched\030\010 \001(\010\"\'\n\024EmergencyStopControl\022" +
+      "\017\n\007enabled\030\001 \001(\010\"\260\001\n\022ManualDriveControl\022" +
+      ",\n\006motion\030\001 \001(\0162\034.sl_link.ManualMotionCo" +
+      "mmand\022\023\n\013speed_ratio\030\002 \001(\002\022\020\n\010remote_x\030\003" +
+      " \001(\002\022\020\n\010remote_y\030\004 \001(\002\022\025\n\rmax_speed_mps\030" +
+      "\005 \001(\002\022\034\n\024max_turn_speed_ratio\030\006 \001(\002\"\313\002\n\016" +
+      "ControlCommand\022-\n\tdisc_lift\030\001 \001(\0132\030.sl_l" +
+      "ink.DiscLiftControlH\000\022,\n\010lighting\030\002 \001(\0132" +
+      "\030.sl_link.LightingControlH\000\0223\n\014manual_dr" +
+      "ive\030\003 \001(\0132\033.sl_link.ManualDriveControlH\000" +
+      "\0225\n\rchassis_power\030\004 \001(\0132\034.sl_link.Chassi" +
+      "sPowerControlH\000\022,\n\014disc_control\030\005 \001(\0132\024." +
+      "sl_link.DiscControlH\000\0227\n\016emergency_stop\030" +
+      "\006 \001(\0132\035.sl_link.EmergencyStopControlH\000B\t" +
+      "\n\007command\"\200\001\n\026ControlCommandResponse\022#\n\006" +
+      "result\030\001 \001(\0162\023.sl_link.ResultCode\022\017\n\007mes" +
+      "sage\030\002 \001(\t\0220\n\017applied_command\030\003 \001(\0132\027.sl" +
+      "_link.ControlCommand\"\206\001\n\023DrawingControlP" +
+      "oint\022\024\n\014drawing_x_mm\030\001 \001(\001\022\024\n\014drawing_y_" +
+      "mm\030\002 \001(\001\022\017\n\007map_x_m\030\003 \001(\001\022\017\n\007map_y_m\030\004 \001" +
+      "(\001\022\022\n\nresidual_m\030\005 \001(\001\022\r\n\005label\030\006 \001(\t\"\303\001" +
+      "\n\020DrawingTransform\022\021\n\ttheta_deg\030\001 \001(\001\022\014\n" +
+      "\004tx_m\030\002 \001(\001\022\014\n\004ty_m\030\003 \001(\001\022\r\n\005scale\030\004 \001(\001" +
+      "\022\r\n\005rms_m\030\005 \001(\001\0224\n\016control_points\030\006 \003(\0132" +
+      "\034.sl_link.DrawingControlPoint\022\024\n\014scale_l" +
+      "ocked\030\007 \001(\010\022\026\n\016measured_scale\030\010 \001(\001\"\247\001\n\021" +
+      "DrawingMapBinding\022\r\n\005width\030\001 \001(\r\022\016\n\006heig" +
+      "ht\030\002 \001(\r\022\022\n\nresolution\030\003 \001(\001\022\020\n\010origin_x" +
+      "\030\004 \001(\001\022\020\n\010origin_y\030\005 \001(\001\022\023\n\013heading_deg\030" +
+      "\006 \001(\001\022\020\n\010frame_id\030\007 \001(\t\022\024\n\014map_revision\030" +
+      "\010 \001(\t\"\240\002\n\030DrawingObstacleLayerInfo\022\020\n\010la" +
+      "yer_id\030\001 \001(\t\022\017\n\007version\030\002 \001(\r\022+\n\006status\030" +
+      "\003 \001(\0162\033.sl_link.DrawingLayerStatus\022\024\n\014st" +
+      "ale_reason\030\004 \001(\t\022\023\n\013source_file\030\005 \001(\t\022\025\n" +
+      "\rsource_sha256\030\006 \001(\t\022,\n\ttransform\030\007 \001(\0132" +
+      "\031.sl_link.DrawingTransform\022\027\n\017published_" +
+      "at_ms\030\010 \001(\004\022+\n\007binding\030\t \001(\0132\032.sl_link.D" +
+      "rawingMapBinding\"\211\001\n\023DrawingLayerPayload" +
+      "\022/\n\004info\030\001 \001(\0132!.sl_link.DrawingObstacle" +
+      "LayerInfo\022+\n\013foundations\030\002 \003(\0132\026.sl_link" +
+      ".PolygonRegion\022\024\n\014remove_layer\030\003 \001(\010\"\266\002\n" +
+      "\023DrawingDraftRequest\022\022\n\nrequest_id\030\001 \001(\t" +
+      "\022\016\n\006map_id\030\002 \001(\t\0221\n\toperation\030\003 \001(\0162\036.sl" +
+      "_link.DrawingDraftOperation\022\020\n\010draft_id\030" +
+      "\004 \001(\t\022\025\n\rdraft_version\030\005 \001(\r\022\014\n\004data\030\006 \001" +
+      "(\014\022\023\n\013chunk_index\030\007 \001(\r\022\024\n\014total_chunks\030" +
+      "\010 \001(\r\022\026\n\016payload_sha256\030\t \001(\t\022\036\n\026expecte" +
+      "d_layer_version\030\n \001(\r\022.\n\014edit_binding\030\013 " +
+      "\001(\0132\030.sl_link.MapDraftBinding\"|\n\020Drawing" +
+      "CheckItem\022\r\n\005level\030\001 \001(\t\022\014\n\004code\030\002 \001(\t\022\021" +
+      "\n\tregion_id\030\003 \001(\t\022\017\n\007message\030\004 \001(\t\022\'\n\010po" +
+      "sition\030\005 \001(\0132\025.sl_link.PolygonPoint\"\252\002\n\024" +
+      "DrawingDraftResponse\022#\n\006result\030\001 \001(\0162\023.s" +
+      "l_link.ResultCode\022\017\n\007message\030\002 \001(\t\022\022\n\nre" +
+      "quest_id\030\003 \001(\t\022\020\n\010draft_id\030\004 \001(\t\022\025\n\rdraf" +
+      "t_version\030\005 \001(\r\022\020\n\010complete\030\006 \001(\010\022)\n\006che" +
+      "cks\030\007 \003(\0132\031.sl_link.DrawingCheckItem\022\027\n\017" +
+      "feature_version\030\010 \001(\r\022\027\n\017max_chunk_bytes" +
+      "\030\t \001(\r\0220\n\005layer\030\n \001(\0132!.sl_link.DrawingO" +
+      "bstacleLayerInfo\"N\n\017MapDraftBinding\022\016\n\006m" +
+      "ap_id\030\001 \001(\t\022\025\n\rbase_revision\030\002 \001(\t\022\024\n\014ed" +
+      "it_version\030\003 \001(\r\"\224\001\n\017MapDraftRequest\022\022\n\n" +
+      "request_id\030\001 \001(\t\022-\n\toperation\030\002 \001(\0162\032.sl" +
+      "_link.MapDraftOperation\022\016\n\006map_id\030\003 \001(\t\022" +
+      ".\n\014edit_binding\030\004 \001(\0132\030.sl_link.MapDraft" +
+      "Binding\"\311\001\n\020MapDraftResponse\022\022\n\nrequest_" +
+      "id\030\001 \001(\t\022#\n\006result\030\002 \001(\0162\023.sl_link.Resul" +
+      "tCode\022\017\n\007message\030\003 \001(\t\022)\n\007binding\030\004 \001(\0132" +
+      "\030.sl_link.MapDraftBinding\022\016\n\006exists\030\005 \001(" +
+      "\010\022\027\n\017mapping_stopped\030\006 \001(\010\022\027\n\017feature_ve" +
+      "rsion\030\007 \001(\r*\212\026\n\tMessageId\022\022\n\016MSG_ID_UNKN" +
+      "OWN\020\000\022\027\n\022MSG_ID_WIFI_CONFIG\020\201\004\022\036\n\031MSG_ID" +
+      "_WIFI_STATUS_REPORT\020\202\004\022!\n\034MSG_ID_SETTING" +
+      "S_READ_REQUEST\020\203\004\022\"\n\035MSG_ID_SETTINGS_REA" +
+      "D_RESPONSE\020\204\004\022\"\n\035MSG_ID_SETTINGS_WRITE_R" +
+      "EQUEST\020\205\004\022#\n\036MSG_ID_SETTINGS_WRITE_RESPO" +
+      "NSE\020\206\004\022 \n\033MSG_ID_DEVICE_STATUS_REPORT\020\201\006" +
+      "\022 \n\033MSG_ID_CAMERA_FRAME_REQUEST\020\202\006\022\036\n\031MS" +
+      "G_ID_CAMERA_FRAME_CHUNK\020\203\006\022\027\n\022MSG_ID_MAP" +
+      "_REQUEST\020\204\006\022\025\n\020MSG_ID_MAP_CHUNK\020\205\006\022\036\n\031MS" +
+      "G_ID_MAP_REQUEST_RESULT\020\206\006\022\033\n\026MSG_ID_CON" +
+      "TROL_COMMAND\020\201\010\022$\n\037MSG_ID_CONTROL_COMMAN" +
+      "D_RESPONSE\020\202\010\022#\n\036MSG_ID_CHANNEL_SESSION_" +
+      "REQUEST\020\203\010\022$\n\037MSG_ID_CHANNEL_SESSION_RES" +
+      "PONSE\020\204\010\022\027\n\022MSG_ID_TASK_CONFIG\020\200\n\022 \n\033MSG" +
+      "_ID_TASK_CONFIG_RESPONSE\020\201\n\022\030\n\023MSG_ID_TA" +
+      "SK_COMMAND\020\202\n\022!\n\034MSG_ID_TASK_COMMAND_RES" +
+      "PONSE\020\203\n\022\036\n\031MSG_ID_TASK_STATUS_REPORT\020\204\n" +
+      "\022#\n\036MSG_ID_PATH_POINT_PLAN_REQUEST\020\205\n\022$\n" +
+      "\037MSG_ID_PATH_POINT_PLAN_RESPONSE\020\206\n\022\037\n\032M" +
+      "SG_ID_MAP_PREVIEW_REQUEST\020\207\n\022 \n\033MSG_ID_M" +
+      "AP_PREVIEW_RESPONSE\020\210\n\022\034\n\027MSG_ID_MAP_EDI" +
+      "T_COMMAND\020\211\n\022\035\n\030MSG_ID_MAP_EDIT_RESPONSE" +
+      "\020\212\n\022\"\n\035MSG_ID_MAP_EDIT_STATUS_REPORT\020\213\n\022" +
+      "%\n MSG_ID_VIDEO_STREAM_INFO_REQUEST\020\214\n\022&" +
+      "\n!MSG_ID_VIDEO_STREAM_INFO_RESPONSE\020\215\n\022\035" +
+      "\n\030MSG_ID_PATH_PLAN_REQUEST\020\216\n\022\036\n\031MSG_ID_" +
+      "PATH_PLAN_RESPONSE\020\217\n\022\034\n\027MSG_ID_MAP_SYNC" +
+      "_REQUEST\020\220\n\022\035\n\030MSG_ID_MAP_SYNC_RESPONSE\020" +
+      "\221\n\022\034\n\027MSG_ID_MAP_MODE_REQUEST\020\222\n\022\035\n\030MSG_" +
+      "ID_MAP_MODE_RESPONSE\020\223\n\022\037\n\032MSG_ID_MAP_CA" +
+      "TALOG_REQUEST\020\224\n\022 \n\033MSG_ID_MAP_CATALOG_R" +
+      "ESPONSE\020\225\n\022\036\n\031MSG_ID_MAP_DELETE_REQUEST\020" +
+      "\226\n\022\037\n\032MSG_ID_MAP_DELETE_RESPONSE\020\227\n\022\034\n\027M" +
+      "SG_ID_MAP_SAVE_REQUEST\020\230\n\022\035\n\030MSG_ID_MAP_" +
+      "SAVE_RESPONSE\020\231\n\022\037\n\032MSG_ID_MAP_METRICS_R" +
+      "EQUEST\020\232\n\022 \n\033MSG_ID_MAP_METRICS_RESPONSE" +
+      "\020\233\n\022\037\n\032MSG_ID_TASK_RESULT_REQUEST\020\234\n\022 \n\033" +
+      "MSG_ID_TASK_RESULT_RESPONSE\020\235\n\022(\n#MSG_ID" +
+      "_LIVE_MAP_CACHE_CLEAR_REQUEST\020\236\n\022)\n$MSG_" +
+      "ID_LIVE_MAP_CACHE_CLEAR_RESPONSE\020\237\n\022)\n$M" +
+      "SG_ID_RADAR_MAP_CACHE_CLEAR_REQUEST\020\240\n\022*" +
+      "\n%MSG_ID_RADAR_MAP_CACHE_CLEAR_RESPONSE\020" +
+      "\241\n\022\'\n\"MSG_ID_MAP_IMPORT_TO_RADAR_REQUEST" +
+      "\020\242\n\022(\n#MSG_ID_MAP_IMPORT_TO_RADAR_RESPON" +
+      "SE\020\243\n\022!\n\034MSG_ID_MAP_ALIGNMENT_REQUEST\020\244\n" +
+      "\022\"\n\035MSG_ID_MAP_ALIGNMENT_RESPONSE\020\245\n\022\'\n\"" +
+      "MSG_ID_RADAR_SYSTEM_STATUS_REQUEST\020\246\n\022(\n" +
+      "#MSG_ID_RADAR_SYSTEM_STATUS_RESPONSE\020\247\n\022" +
+      "\"\n\035MSG_ID_RADAR_MAP_SYNC_REQUEST\020\250\n\022#\n\036M" +
+      "SG_ID_RADAR_MAP_SYNC_RESPONSE\020\251\n\022(\n#MSG_" +
+      "ID_RADAR_RELOCALIZATION_REQUEST\020\252\n\022)\n$MS" +
+      "G_ID_RADAR_RELOCALIZATION_RESPONSE\020\253\n\022/\n" +
+      "*MSG_ID_RADAR_RELOCALIZATION_STATUS_REQU" +
+      "EST\020\254\n\0220\n+MSG_ID_RADAR_RELOCALIZATION_ST" +
+      "ATUS_RESPONSE\020\255\n\022$\n\037MSG_ID_MAP_REGION_PO" +
+      "INT_REQUEST\020\256\n\022%\n MSG_ID_MAP_REGION_POIN" +
+      "T_RESPONSE\020\257\n\022*\n%MSG_ID_TASK_EXECUTION_H" +
+      "ISTORY_REQUEST\020\260\n\022(\n#MSG_ID_TASK_EXECUTI" +
+      "ON_HISTORY_CHUNK\020\261\n\022#\n\036MSG_ID_TASK_TRAJE" +
+      "CTORY_REQUEST\020\262\n\022!\n\034MSG_ID_TASK_TRAJECTO" +
+      "RY_CHUNK\020\263\n\022)\n$MSG_ID_TASK_EXECUTION_DEL" +
+      "ETE_REQUEST\020\264\n\022*\n%MSG_ID_TASK_EXECUTION_" +
+      "DELETE_RESPONSE\020\265\n\022&\n!MSG_ID_SYSTEM_CACH" +
+      "E_CLEAR_REQUEST\020\266\n\022\'\n\"MSG_ID_SYSTEM_CACH" +
+      "E_CLEAR_RESPONSE\020\267\n\022)\n$MSG_ID_TASK_RUNTI" +
+      "ME_SETTINGS_REQUEST\020\270\n\022*\n%MSG_ID_TASK_RU" +
+      "NTIME_SETTINGS_RESPONSE\020\271\n\022!\n\034MSG_ID_DRA" +
+      "WING_DRAFT_REQUEST\020\272\n\022\"\n\035MSG_ID_DRAWING_" +
+      "DRAFT_RESPONSE\020\273\n\022\035\n\030MSG_ID_MAP_DRAFT_RE" +
+      "QUEST\020\274\n\022\036\n\031MSG_ID_MAP_DRAFT_RESPONSE\020\275\n" +
+      "*X\n\010DeviceId\022\023\n\017DEVICE_RESERVED\020\000\022\016\n\nDEV" +
+      "ICE_APP\020\001\022\020\n\014DEVICE_LOWER\020\020\022\025\n\020DEVICE_BR" +
+      "OADCAST\020\377\001*v\n\013ComponentId\022\017\n\013COMP_SYSTEM" +
+      "\020\000\022\r\n\tCOMP_WIFI\020\004\022\021\n\rCOMP_SETTINGS\020\005\022\016\n\n" +
+      "COMP_MEDIA\020\006\022\020\n\014COMP_CONTROL\020\007\022\022\n\016COMP_S" +
+      "CHEDULER\020\010*v\n\nResultCode\022\022\n\016RESULT_SUCCE" +
+      "SS\020\000\022\030\n\024RESULT_INVALID_PARAM\020\001\022\026\n\022RESULT" +
+      "_UNSUPPORTED\020\002\022\017\n\013RESULT_BUSY\020\003\022\021\n\rRESUL" +
+      "T_FAILED\020\004*;\n\014SystemStatus\022\025\n\021SYS_STATUS" +
+      "_NORMAL\020\000\022\024\n\020SYS_STATUS_ERROR\020\001*Q\n\nWifiR" +
+      "esult\022\020\n\014WIFI_PENDING\020\000\022\020\n\014WIFI_SUCCESS\020" +
+      "\001\022\r\n\tWIFI_FAIL\020\002\022\020\n\014WIFI_TIMEOUT\020\003*s\n\010Wo" +
+      "rkMode\022\025\n\021WORK_MODE_UNKNOWN\020\000\022\024\n\020WORK_MO" +
+      "DE_MANUAL\020\001\022\022\n\016WORK_MODE_AUTO\020\002\022\022\n\016WORK_" +
+      "MODE_EDGE\020\003\022\022\n\016WORK_MODE_DOCK\020\004*z\n\rDiscL" +
+      "iftState\022\033\n\027DISC_LIFT_STATE_UNKNOWN\020\000\022\026\n" +
+      "\022DISC_LIFT_STATE_UP\020\001\022\030\n\024DISC_LIFT_STATE" +
+      "_DOWN\020\002\022\032\n\026DISC_LIFT_STATE_MOVING\020\003*W\n\017D" +
+      "iscLiftCommand\022\026\n\022DISC_LIFT_CMD_STOP\020\000\022\024" +
+      "\n\020DISC_LIFT_CMD_UP\020\001\022\026\n\022DISC_LIFT_CMD_DO" +
+      "WN\020\002*\350\001\n\023ManualMotionCommand\022\026\n\022MANUAL_M" +
+      "OTION_STOP\020\000\022\031\n\025MANUAL_MOTION_FORWARD\020\001\022" +
+      "\032\n\026MANUAL_MOTION_BACKWARD\020\002\022\036\n\032MANUAL_MO" +
+      "TION_FORWARD_LEFT\020\003\022\037\n\033MANUAL_MOTION_FOR" +
+      "WARD_RIGHT\020\004\022\037\n\033MANUAL_MOTION_BACKWARD_L" +
+      "EFT\020\005\022 \n\034MANUAL_MOTION_BACKWARD_RIGHT\020\006*" +
+      ";\n\013CameraCodec\022\025\n\021CAMERA_CODEC_JPEG\020\000\022\025\n" +
+      "\021CAMERA_CODEC_H264\020\001*[\n\013MapEncoding\022\037\n\033M" +
+      "AP_ENCODING_OCCUPANCY_GRID\020\000\022\024\n\020MAP_ENCO" +
+      "DING_PNG\020\001\022\025\n\021MAP_ENCODING_JSON\020\002*\202\001\n\nRe" +
+      "gionType\022\027\n\023REGION_TYPE_UNKNOWN\020\000\022\024\n\020REG" +
+      "ION_TYPE_WORK\020\001\022\030\n\024REGION_TYPE_OBSTACLE\020" +
+      "\002\022\025\n\021REGION_TYPE_ERASE\020\003\022\024\n\020REGION_TYPE_" +
+      "CROP\020\004*\306\001\n\tTaskState\022\023\n\017TASK_STATE_IDLE\020" +
+      "\000\022\024\n\020TASK_STATE_READY\020\001\022\027\n\023TASK_STATE_PL" +
+      "ANNING\020\002\022\026\n\022TASK_STATE_RUNNING\020\003\022\025\n\021TASK" +
+      "_STATE_PAUSED\020\004\022\030\n\024TASK_STATE_COMPLETED\020" +
+      "\005\022\026\n\022TASK_STATE_STOPPED\020\006\022\024\n\020TASK_STATE_" +
+      "ERROR\020\007*a\n\017TaskCommandType\022\022\n\016TASK_CMD_S" +
+      "TART\020\000\022\022\n\016TASK_CMD_PAUSE\020\001\022\023\n\017TASK_CMD_R" +
+      "ESUME\020\002\022\021\n\rTASK_CMD_STOP\020\003*\337\002\n\020MapEditOp" +
+      "eration\022\027\n\023MAP_EDIT_OP_UNKNOWN\020\000\022\"\n\036MAP_" +
+      "EDIT_OP_UPSERT_WORK_REGION\020\001\022&\n\"MAP_EDIT" +
+      "_OP_UPSERT_OBSTACLE_REGION\020\002\022\035\n\031MAP_EDIT" +
+      "_OP_DELETE_REGION\020\003\022\032\n\026MAP_EDIT_OP_PAINT" +
+      "_FREE\020\004\022\036\n\032MAP_EDIT_OP_PAINT_OCCUPIED\020\005\022" +
+      "\035\n\031MAP_EDIT_OP_PAINT_UNKNOWN\020\006\022#\n\037MAP_ED" +
+      "IT_OP_CLEAR_OVERLAY_PATCH\020\007\022#\n\037MAP_EDIT_" +
+      "OP_UPSERT_ERASE_REGION\020\010\022\"\n\036MAP_EDIT_OP_" +
+      "UPSERT_CROP_REGION\020\t*s\n\020MapSyncOperation" +
+      "\022\027\n\023MAP_SYNC_OP_UNKNOWN\020\000\022$\n MAP_SYNC_OP" +
+      "_DOWNLOAD_FROM_AURORA\020\001\022 \n\034MAP_SYNC_OP_U" +
+      "PLOAD_TO_AURORA\020\002*T\n\013MapModeType\022\024\n\020MAP_" +
+      "MODE_UNKNOWN\020\000\022\024\n\020MAP_MODE_MAPPING\020\001\022\031\n\025" +
+      "MAP_MODE_LOCALIZATION\020\002*\262\001\n\020MapRequestSt" +
+      "atus\022\036\n\032MAP_REQUEST_STATUS_UNKNOWN\020\000\022\034\n\030",
+      "MAP_REQUEST_STATUS_READY\020\001\022 \n\034MAP_REQUES" +
+      "T_STATUS_NOT_READY\020\002\022 \n\034MAP_REQUEST_STAT" +
+      "US_NOT_FOUND\020\003\022\034\n\030MAP_REQUEST_STATUS_ERR" +
+      "OR\020\004*>\n\013ChannelRole\022\025\n\021CHANNEL_ROLE_DATA" +
+      "\020\000\022\030\n\024CHANNEL_ROLE_CONTROL\020\001*\243\001\n\024Channel" +
+      "SessionAction\022\030\n\024CHANNEL_SESSION_OPEN\020\000\022" +
+      "\030\n\024CHANNEL_SESSION_BIND\020\001\022\035\n\031CHANNEL_SES" +
+      "SION_HEARTBEAT\020\002\022\033\n\027CHANNEL_SESSION_RELE" +
+      "ASE\020\003\022\033\n\027CHANNEL_SESSION_RECOVER\020\004*>\n\025Dr" +
+      "awingObstacleAction\022\021\n\rDRAWING_AVOID\020\000\022\022" +
+      "\n\016DRAWING_IGNORE\020\001*P\n\022DrawingLayerStatus" +
+      "\022\020\n\014DRAWING_NONE\020\000\022\025\n\021DRAWING_PUBLISHED\020" +
+      "\001\022\021\n\rDRAWING_STALE\020\002*p\n\025DrawingDraftOper" +
+      "ation\022\030\n\024DRAWING_CAPABILITIES\020\000\022\022\n\016DRAWI" +
+      "NG_UPLOAD\020\001\022\024\n\020DRAWING_VALIDATE\020\002\022\023\n\017DRA" +
+      "WING_DISCARD\020\003*\202\001\n\021MapDraftOperation\022\023\n\017" +
+      "MAP_DRAFT_QUERY\020\000\022\024\n\020MAP_DRAFT_FREEZE\020\001\022" +
+      "\024\n\020MAP_DRAFT_RESUME\020\002\022\025\n\021MAP_DRAFT_RESTA" +
+      "RT\020\003\022\025\n\021MAP_DRAFT_DISCARD\020\004:-\n\004unit\022\035.go" +
+      "ogle.protobuf.FieldOptions\030\321\206\003 \001(\t:.\n\005sc" +
+      "ale\022\035.google.protobuf.FieldOptions\030\322\206\003 \001" +
+      "(\001b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -143236,13 +143743,13 @@ public final class SlLink {
     internal_static_sl_link_TaskRuntimeSettingsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_sl_link_TaskRuntimeSettingsRequest_descriptor,
-        new java.lang.String[] { "TaskId", "RunSpeed", "DiscSpeedRpm", });
+        new java.lang.String[] { "TaskId", "RunSpeed", "DiscSpeedRpm", "DiscUturnSpeedRatio", "PillarLowSpeedRpm", });
     internal_static_sl_link_TaskRuntimeSettingsResponse_descriptor =
       getDescriptor().getMessageTypes().get(28);
     internal_static_sl_link_TaskRuntimeSettingsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_sl_link_TaskRuntimeSettingsResponse_descriptor,
-        new java.lang.String[] { "Result", "Message", "TaskId", "RunSpeed", "DiscSpeedRpm", "MaxRunSpeed", "MaxDiscSpeedRpm", "Temporary", });
+        new java.lang.String[] { "Result", "Message", "TaskId", "RunSpeed", "DiscSpeedRpm", "MaxRunSpeed", "MaxDiscSpeedRpm", "Temporary", "DiscUturnSpeedRatio", "PillarLowSpeedRpm", "MinPillarLowSpeedRpm", });
     internal_static_sl_link_TaskStatusReport_descriptor =
       getDescriptor().getMessageTypes().get(29);
     internal_static_sl_link_TaskStatusReport_fieldAccessorTable = new

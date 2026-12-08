@@ -15,6 +15,8 @@ class TaskRuntimeSettingsProtocolTest {
         val decoded = SlLink.TaskRuntimeSettingsRequest.parseFrom(frame.payload)
         assertFalse(decoded.hasRunSpeed())
         assertFalse(decoded.hasDiscSpeedRpm())
+        assertFalse(decoded.hasDiscUturnSpeedRatio())
+        assertFalse(decoded.hasPillarLowSpeedRpm())
     }
 
     @Test fun zeroRpmUpdatePreservesOptionalPresenceWithoutChangingSpeed() {
@@ -30,5 +32,15 @@ class TaskRuntimeSettingsProtocolTest {
         val ticket = tracker.register(frame, "task")
         assertNull(tracker.complete(12, 0x10, "task", CommandReply(0, "ok"), requireExactAck = true))
         assertSame(ticket, tracker.complete(0, 0x10, "task", CommandReply(0, "ok"), requireExactAck = true))
+    }
+
+    @Test fun cornerAndSecondPassUpdatesHaveIndependentPresence() {
+        val corner = SlLink.TaskRuntimeSettingsRequest.newBuilder().setTaskId("task").setDiscUturnSpeedRatio(.75f).build()
+        val decoded = SlLink.TaskRuntimeSettingsRequest.parseFrom(corner.toByteArray())
+        assertEquals(.75f, decoded.discUturnSpeedRatio, 0f)
+        assertFalse(decoded.hasPillarLowSpeedRpm())
+        val pillar = corner.toBuilder().clearDiscUturnSpeedRatio().setPillarLowSpeedRpm(140).build()
+        assertFalse(pillar.hasDiscUturnSpeedRatio())
+        assertEquals(140, pillar.pillarLowSpeedRpm)
     }
 }

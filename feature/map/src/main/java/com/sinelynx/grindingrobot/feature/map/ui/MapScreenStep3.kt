@@ -293,9 +293,10 @@ fun MapScreenStep3(
     }
     val mapImageBitmap = rememberWorkflowBitmap(uiState.mapImageBytes)
     var mapPanelSize by remember { mutableStateOf(IntSize.Zero) }
+    var boundaryEditorMode by remember { mutableStateOf(BoundaryDrawMode.RECTANGLE) }
     var showBoundaryRect by remember { mutableStateOf(true) }
     var boundaryTopLeft by remember { mutableStateOf(Offset(120f, 120f)) }
-    var boundarySize by remember { mutableStateOf(IntSize(160, 160)) }
+    var boundarySize by remember { mutableStateOf(Size(160f, 160f)) }
     var boundaryRotationDeg by remember { mutableStateOf(0f) }
     var polygonPoints by remember { mutableStateOf(listOf<Offset>()) }
     var confirmedBoundaryRectCorners by remember { mutableStateOf<List<Offset>>(emptyList()) }
@@ -325,7 +326,7 @@ fun MapScreenStep3(
     var lastTappedWorldPoint by remember { mutableStateOf<Pair<Float, Float>?>(null) }
     var boundaryMoveStartTopLeft by remember { mutableStateOf<Offset?>(null) }
     var boundaryResizeStartTopLeft by remember { mutableStateOf<Offset?>(null) }
-    var boundaryResizeStartSize by remember { mutableStateOf<IntSize?>(null) }
+    var boundaryResizeStartSize by remember { mutableStateOf<Size?>(null) }
     var boundaryRotateStartDeg by remember { mutableStateOf<Float?>(null) }
     var forbiddenMoveStartShape by remember { mutableStateOf<ForbiddenShape?>(null) }
     var forbiddenResizeStartShape by remember { mutableStateOf<ForbiddenShape?>(null) }
@@ -428,19 +429,40 @@ fun MapScreenStep3(
         boundaryRotationDeg = initialBoundaryRotationDeg()
         if (placement == null) {
             boundaryTopLeft = Offset(120f, 120f)
-            boundarySize = IntSize(
-                width = (160f / contentScale).roundToInt().coerceAtLeast(1),
-                height = (160f / contentScale).roundToInt().coerceAtLeast(1)
+            boundarySize = Size(
+                width = (160f / contentScale).coerceAtLeast(1f),
+                height = (160f / contentScale).coerceAtLeast(1f)
             )
             return
         }
 
         val contentCenter = toContentPoint(placement.screenRect.center)
-        boundarySize = placement.contentSize
+        boundarySize = Size(placement.contentSize.width.toFloat(), placement.contentSize.height.toFloat())
         boundaryTopLeft = Offset(
             x = contentCenter.x - placement.contentSize.width / 2f,
             y = contentCenter.y - placement.contentSize.height / 2f
         )
+    }
+
+    fun beginBoundaryGeometryEdit(mode: BoundaryDrawMode) {
+        boundaryEditorMode = mode
+        pendingAnchorPlacement = null
+        if (mode == BoundaryDrawMode.POLYGON) {
+            polygonPoints = confirmedBoundaryPolygon
+        } else {
+            showBoundaryRect = true
+            val corners = confirmedBoundaryRectCorners
+            if (corners.size == 4) {
+                val topEdge = corners[1] - corners[0]
+                val leftEdge = corners[3] - corners[0]
+                val center = midpoint(corners[0], corners[2])
+                boundarySize = Size(topEdge.getDistance(), leftEdge.getDistance())
+                boundaryTopLeft = center - Offset(boundarySize.width / 2f, boundarySize.height / 2f)
+                boundaryRotationDeg = Math.toDegrees(atan2(topEdge.y, topEdge.x).toDouble()).toFloat()
+            } else {
+                placeInitialBoundaryRect()
+            }
+        }
     }
 
     fun isTapInsideVisibleMap(tapOffset: Offset): Boolean {
@@ -675,6 +697,7 @@ fun MapScreenStep3(
                     panelMode = uiState.panelMode,
                     workspaces = uiState.workspaces,
                     workspaceDraft = uiState.workspaceDraft,
+                    boundaryEditorMode = boundaryEditorMode,
                     isEditingWorkspace = uiState.editingWorkspaceRegionId != null,
                     isWorkspaceSaving = uiState.isWorkspaceSaving,
                     onAddWorkspace = {
@@ -718,23 +741,16 @@ fun MapScreenStep3(
                         }
                     },
                     onOpenBoundaryEditor = {
-                        confirmedBoundaryRectCorners = emptyList()
-                        confirmedBoundaryPolygon = emptyList()
-                        polygonPoints = emptyList()
-                        showBoundaryRect = true
-                        placeInitialBoundaryRect()
+                        beginBoundaryGeometryEdit(uiState.workspaceDraft.boundaryDrawMode)
                         viewModel.openBoundaryEditor()
                     },
                     onCloseBoundaryEditor = viewModel::closeBoundaryEditor,
                     onSelectBoundaryDrawMode = { mode ->
-                        pendingAnchorPlacement = null
-                        showBoundaryRect = true
-                        if (mode == BoundaryDrawMode.POLYGON) {
-                            polygonPoints = emptyList()
-                        } else if (uiState.workspaceDraft.boundaryDrawMode != BoundaryDrawMode.RECTANGLE) {
-                            placeInitialBoundaryRect()
+                        if (mode != boundaryEditorMode ||
+                            (mode == BoundaryDrawMode.RECTANGLE && !showBoundaryRect)
+                        ) {
+                            beginBoundaryGeometryEdit(mode)
                         }
-                        viewModel.setBoundaryDrawMode(mode)
                     },
                     onOpenForbiddenEditor = {
                         pendingAnchorPlacement = null
@@ -1004,7 +1020,13 @@ fun MapScreenStep3(
                                             }
                                         }
                                     }
-                                if (confirmedBoundaryRectCorners.size == 4) {
+                                val boundaryPreviewActive =
+                                    uiState.panelMode == WorkspacePanelMode.BOUNDARY_EDITOR &&
+                                        when (boundaryEditorMode) {
+                                            BoundaryDrawMode.RECTANGLE -> showBoundaryRect
+                                            BoundaryDrawMode.POLYGON -> polygonPoints.isNotEmpty()
+                                        }
+                                if (!boundaryPreviewActive && confirmedBoundaryRectCorners.size == 4) {
                                     val rectPath = pathFromCorners(confirmedBoundaryRectCorners)
                                     drawPath(path = rectPath, color = Color(0x223AB54A))
                                     drawPath(
@@ -1021,7 +1043,7 @@ fun MapScreenStep3(
                                         )
                                     )
                                 }
-                                if (confirmedBoundaryPolygon.size >= 3) {
+                                if (!boundaryPreviewActive && confirmedBoundaryPolygon.size >= 3) {
                                     val polygon = Path().apply {
                                         moveTo(
                                             confirmedBoundaryPolygon.first().x,
@@ -1811,11 +1833,11 @@ fun MapScreenStep3(
 
                         val enableBoundaryRectOverlay =
                             uiState.panelMode == WorkspacePanelMode.BOUNDARY_EDITOR &&
-                                    uiState.workspaceDraft.boundaryDrawMode == BoundaryDrawMode.RECTANGLE &&
+                                    boundaryEditorMode == BoundaryDrawMode.RECTANGLE &&
                                     showBoundaryRect
                         val enableBoundaryPolygonOverlay =
                             uiState.panelMode == WorkspacePanelMode.BOUNDARY_EDITOR &&
-                                    uiState.workspaceDraft.boundaryDrawMode == BoundaryDrawMode.POLYGON
+                                    boundaryEditorMode == BoundaryDrawMode.POLYGON
 
                         if (enableBoundaryPolygonOverlay) {
                             val polygonScreenPoints = polygonPoints.map { toScreenPoint(it) }
@@ -2035,10 +2057,7 @@ fun MapScreenStep3(
                                             )
                                         )
                                         val nextSize = clampRectSizeToBounds(
-                                            startSize = Size(
-                                                startSize.width.toFloat(),
-                                                startSize.height.toFloat()
-                                            ),
+                                            startSize = startSize,
                                             requestedDelta = contentDelta,
                                             minimumSize = Size(1f, 1f),
                                             bounds = mapScreenBounds
@@ -2053,10 +2072,7 @@ fun MapScreenStep3(
                                             ) ?: Rect.Zero
                                         }
                                         boundaryTopLeft = topLeftForSize(nextSize)
-                                        boundarySize = IntSize(
-                                            nextSize.width.roundToInt().coerceAtLeast(1),
-                                            nextSize.height.roundToInt().coerceAtLeast(1)
-                                        )
+                                        boundarySize = nextSize
                                     },
                                     onEnd = {
                                         boundaryResizeStartTopLeft = null
@@ -2990,6 +3006,7 @@ private fun WorkspacePanel(
     panelMode: WorkspacePanelMode,
     workspaces: List<WorkspaceItem>,
     workspaceDraft: WorkspaceDraft,
+    boundaryEditorMode: BoundaryDrawMode,
     isEditingWorkspace: Boolean,
     isWorkspaceSaving: Boolean,
     onAddWorkspace: () -> Unit,
@@ -3085,7 +3102,7 @@ private fun WorkspacePanel(
             )
 
             WorkspacePanelMode.BOUNDARY_EDITOR -> BoundaryEditorScreen(
-                selectedMode = workspaceDraft.boundaryDrawMode,
+                selectedMode = boundaryEditorMode,
                 onBack = onCloseBoundaryEditor,
                 onSelectMode = onSelectBoundaryDrawMode
             )

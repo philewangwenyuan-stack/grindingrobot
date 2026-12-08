@@ -114,6 +114,7 @@ fun DeviceStatusScreen(
     uiState.runtimeEditor?.let { field ->
         TaskRuntimeSettingsDialog(
             state = uiState, field = field,
+            onSelectDiscField = viewModel::selectDiscRuntimeField,
             onInputChange = viewModel::updateRuntimeInput,
             onStep = viewModel::stepRuntimeValue,
             onApply = viewModel::applyRuntimeSettings,
