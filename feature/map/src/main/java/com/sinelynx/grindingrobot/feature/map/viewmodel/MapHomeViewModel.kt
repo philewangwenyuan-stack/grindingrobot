@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.sinelynx.grindingrobot.core.data.state.AppState
 import com.sinelynx.grindingrobot.core.model.state.DevicePosePayload
 import com.sinelynx.grindingrobot.core.model.state.DeviceStatusStream
+import com.sinelynx.grindingrobot.core.model.state.MapBuildSessionStream
 import com.sinelynx.grindingrobot.core.model.state.MapCatalogStream
 import com.sinelynx.grindingrobot.core.model.state.MapModeStream
 import com.sinelynx.grindingrobot.core.model.state.MapDeleteStream
@@ -26,6 +27,7 @@ import com.sinelynx.grindingrobot.core.model.state.RadarRelocalizationStatusStre
 import com.sinelynx.grindingrobot.core.model.state.TaskSchedulerStream
 import com.sinelynx.grindingrobot.core.model.state.TaskObstacleRegionConfig
 import com.sinelynx.grindingrobot.core.model.state.TaskRegionRepeatConfig
+import com.sinelynx.grindingrobot.core.tcp.InitialMapScan
 import com.sinelynx.grindingrobot.core.tcp.TcpManager
 import com.sinelynx.grindingrobot.core.util.toast.ToastUtils
 import com.sinelynx.grindingrobot.core.util.log.LogUtils
@@ -1104,15 +1106,16 @@ class MapHomeViewModel @Inject constructor(
 
         mapModeStartJob = viewModelScope.launch {
             try {
-                val unfinished = mapDrafts.query()
-                if (unfinished.exists) {
+                val entry = mapDrafts.prepareInitialScan()
+                if (entry != InitialMapScan.LegacyStart) {
+                    if (entry == InitialMapScan.FreshScan) MapBuildSessionStream.clear()
                     _uiState.update { it.copy(isStartingMapping = false, mappingError = null) }
                     _mapModeEvents.emit(MapModeStartEvent.Ready)
                     return@launch
                 }
             } catch (error: Exception) {
                 if (error is kotlinx.coroutines.CancellationException) throw error
-                finishMappingStart(error.message ?: "查询未完成地图失败，请检查设备连接")
+                finishMappingStart(error.message ?: "准备地图扫描失败，请检查设备连接")
                 return@launch
             }
             com.sinelynx.grindingrobot.core.model.state.MapEditSession.adopt(null)
@@ -1140,6 +1143,7 @@ class MapHomeViewModel @Inject constructor(
                 return@launch
             }
 
+            MapBuildSessionStream.clear()
             _uiState.update { it.copy(isStartingMapping = false, mappingError = null) }
             _mapModeEvents.emit(MapModeStartEvent.Ready)
         }

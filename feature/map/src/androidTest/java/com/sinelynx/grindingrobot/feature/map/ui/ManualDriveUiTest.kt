@@ -181,6 +181,34 @@ class ManualDriveUiTest {
         compose.runOnIdle { assertFalse(control.state.hasMotion) }
     }
 
+    @Test fun mappingRobotMarkerMovesWithoutReceivingAnotherMapFrame() {
+        var state by mutableStateOf(MapUiState(
+            mapImageBytes = sampleMap(),
+            mapImageSize = 1400 to 450,
+            mapGeo = MapGeo(1400, 450, 0.02f, 0.0, 0.0, 0f, 0),
+            robotPose = DevicePosePayload(7f, 4.5f, 0f)
+        ))
+        compose.setContent {
+            MaterialTheme {
+                MapScreenContent(state, {}, {}, {}, { _, _ -> }, {}, {}, {}, {}, {}, {}, onRestart = {})
+            }
+        }
+
+        fun markerX(): Double {
+            val image = compose.onNodeWithTag("mapping_viewport").captureToImage().asAndroidBitmap()
+            val pixels = IntArray(image.width * image.height)
+            image.getPixels(pixels, 0, image.width, 0, 0, image.width, image.height)
+            val markerColor = 0xFF0879D1.toInt()
+            val bluePixels = pixels.indices.filter { pixels[it] == markerColor }
+            assertTrue("The robot outline is visible on the map", bluePixels.isNotEmpty())
+            return bluePixels.map { it % image.width }.average()
+        }
+
+        val firstX = markerX()
+        compose.runOnIdle { state = state.copy(robotPose = DevicePosePayload(21f, 4.5f, 0f)) }
+        assertTrue("The robot marker moves right using only the new pose", markerX() > firstX + 50)
+    }
+
     @Test fun mappingPinchZoomSurvivesLiveFramesAndResetRestoresFit() {
         var state by mutableStateOf(MapUiState(
             mapImageBytes = sampleMap(), mapImageSize = 1400 to 450,

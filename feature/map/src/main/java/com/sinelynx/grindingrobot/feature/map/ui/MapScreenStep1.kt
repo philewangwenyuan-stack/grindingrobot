@@ -132,7 +132,8 @@ internal fun MapScreenContent(
                     modifier = Modifier.weight(1f).fillMaxHeight(),
                     mapId = mapId, mapImageBytes = uiState.mapImageBytes, mapImageSize = uiState.mapImageSize,
                     mapGeo = uiState.mapGeo, mapLoadMessage = uiState.mapLoadMessage,
-                    mapLoadFailed = uiState.mapLoadFailed, robotPose = uiState.robotPose,
+                    mapLoadFailed = uiState.mapLoadFailed, isFrozen = uiState.isFrozen,
+                    robotPose = uiState.robotPose,
                     robotWidth = uiState.robotWidth, robotLength = uiState.robotLength,
                     robotFootprint = uiState.robotFootprint, onRadarMapSync = onRadarMapSync,
                 )
@@ -167,6 +168,7 @@ private fun MapPanel(
     mapGeo: com.sinelynx.grindingrobot.feature.map.viewmodel.MapGeo?,
     mapLoadMessage: String,
     mapLoadFailed: Boolean,
+    isFrozen: Boolean,
     robotPose: com.sinelynx.grindingrobot.core.model.state.DevicePosePayload?,
     robotWidth: Double?,
     robotLength: Double?,
@@ -235,7 +237,7 @@ private fun MapPanel(
                 }
 
                 FittedMapRobotMarker(
-                    pose = robotPose,
+                    pose = robotPose.takeUnless { isFrozen },
                     geo = mapGeo,
                     mapImageSize = mapImageSize,
                     bitmapSize = mapImageBitmap.width to mapImageBitmap.height,
@@ -252,6 +254,16 @@ private fun MapPanel(
 
         if (mapImageBitmap != null) {
             WorkflowZoomControl(workflow, Modifier.align(Alignment.BottomStart).padding(8.dp))
+        }
+
+        if (isFrozen) {
+            Text(
+                text = "已停止扫描 · 地图草稿",
+                modifier = Modifier.align(Alignment.TopStart).padding(12.dp)
+                    .background(Color.White, RoundedCornerShape(8.dp))
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                color = Color(0xFF202937)
+            )
         }
 
         Surface(

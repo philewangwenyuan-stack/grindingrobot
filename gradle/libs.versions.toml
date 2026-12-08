@@ -6,9 +6,9 @@
 
 # 项目基础配置
 # 构建版本
-versionCode = "47"
+versionCode = "48"
 # 版本号
-versionName = "1.0.47"
+versionName = "1.0.48"
 # 包名
 namespace = "com.sinelynx.grindingrobot"
 

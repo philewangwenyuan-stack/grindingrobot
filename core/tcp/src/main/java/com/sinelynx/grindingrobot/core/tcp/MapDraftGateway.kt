@@ -24,6 +24,12 @@ internal fun acknowledgeMapDraftEdit(result: SlLink.ResultCode, binding: SlLink.
         MapEditSession.edited(binding.mapId, binding.baseRevision, binding.editVersion)
 }
 
+enum class InitialMapScan {
+    ResumeDraft,
+    FreshScan,
+    LegacyStart
+}
+
 @Singleton
 class MapDraftGateway @Inject constructor(private val tcp: TcpManager) {
     private val mutex = Mutex()
@@ -66,11 +72,36 @@ class MapDraftGateway @Inject constructor(private val tcp: TcpManager) {
     suspend fun freeze() = mutex.withLock {
         exchange(SlLink.MapDraftOperation.MAP_DRAFT_FREEZE, id = freezeRequestId)
     }
+    suspend fun prepareInitialScan(): InitialMapScan = mutex.withLock {
+        val status = exchange(SlLink.MapDraftOperation.MAP_DRAFT_QUERY)
+        when {
+            status.exists -> InitialMapScan.ResumeDraft
+            status.featureVersion < MAPPING_RESTART_FEATURE_VERSION -> InitialMapScan.LegacyStart
+            else -> {
+                restartLocked()
+                InitialMapScan.FreshScan
+            }
+        }
+    }
+
     suspend fun restart() = mutex.withLock {
+        val status = exchange(SlLink.MapDraftOperation.MAP_DRAFT_QUERY)
+        check(status.featureVersion >= MAPPING_RESTART_FEATURE_VERSION ||
+            (status.exists && status.mappingStopped)) {
+            "当前板端版本无法重启正在运行的建图，请更新板端后重试"
+        }
+        restartLocked()
+    }
+
+    private suspend fun restartLocked(): SlLink.MapDraftResponse {
         val id = restartRequestId ?: UUID.randomUUID().toString().also { restartRequestId = it }
-        exchange(SlLink.MapDraftOperation.MAP_DRAFT_RESTART, id = id).also {
+        return exchange(SlLink.MapDraftOperation.MAP_DRAFT_RESTART, id = id).also {
             freezeRequestId = UUID.randomUUID().toString()
             restartRequestId = null
         }
+    }
+
+    private companion object {
+        const val MAPPING_RESTART_FEATURE_VERSION = 2
     }
 }
