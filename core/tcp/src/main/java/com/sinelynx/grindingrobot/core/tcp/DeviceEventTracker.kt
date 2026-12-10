@@ -22,6 +22,8 @@ internal class DeviceEventTracker(private val emit: (DeviceEventLevel, String) -
         "map_to_base_tf_invalid" -> "坐标变换失效"
         "localization_data_invalid" -> "定位数据无效"
         "localization_heartbeat_timeout" -> "定位管理器心跳中断"
+        "localization_process_exited" -> "定位进程异常退出，请重新定位"
+        "sensor_time_discontinuity" -> "传感器时间中断，等待重新同步"
         "localization_map_identity_mismatch" -> "地图身份不一致"
         else -> "定位状态异常"
     }
