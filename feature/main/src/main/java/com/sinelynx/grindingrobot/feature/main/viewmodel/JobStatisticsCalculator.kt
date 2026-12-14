@@ -60,7 +60,8 @@ internal fun calculateJobStatistics(
             durationChartData = months.map { month ->
                 ChartDataPoint(month.toString(), (grouped[month].orEmpty().sumOf { duration(it) ?: 0.0 } / 3600).toFloat())
             },
-            invalidDurationCount = items.count { duration(it) == null }
+            invalidDurationCount = items.count { duration(it) == null },
+            coveragePartial = items.any { it.coveragePartial }
         )
     }
     val names = query.mapNames.keys.joinToString("、", transform = ::mapName)
@@ -89,7 +90,8 @@ internal fun jobStatisticsCsv(result: JobStatisticsResult): String = buildString
     appendLine("任务名称,月份,作业面积(m²),执行经过时长(小时),说明")
     result.tasks.forEach { task ->
         task.areaChartData.forEachIndexed { index, point ->
-            val note = if (task.invalidDurationCount > 0)
+            val note = (if (task.coveragePartial) "所选时段含不完整覆盖记录，面积仅统计已采集部分。" else "") +
+                if (task.invalidDurationCount > 0)
                 "时长不完整：该任务有${task.invalidDurationCount}条记录时间异常，时长仅汇总有效记录" else
                 "时长为结束减开始，包含暂停；月份按执行开始时间归属"
             appendLine(listOf(

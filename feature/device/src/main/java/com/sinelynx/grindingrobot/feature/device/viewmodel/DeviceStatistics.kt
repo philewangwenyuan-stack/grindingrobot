@@ -10,7 +10,9 @@ internal data class DeviceStatistics(
     val totalAreaM2: Double,
     val todayWorkSeconds: Long?,
     val totalWorkSeconds: Long?,
-    val unsettledRecordCount: Int = 0
+    val unsettledRecordCount: Int = 0,
+    val todayPartial: Boolean = false,
+    val totalPartial: Boolean = false
 )
 
 /**
@@ -35,6 +37,8 @@ internal fun summarizeDeviceStatistics(
     return DeviceStatistics(
         todayAreaM2 = records.filter { it.startedAt in dayStart until dayEnd }.sumOf(::area),
         totalAreaM2 = records.sumOf(::area),
+        todayPartial = records.any { it.coveragePartial && it.startedAt in dayStart until dayEnd },
+        totalPartial = records.any { it.coveragePartial },
         todayWorkSeconds = counter?.todayWorkSeconds,
         totalWorkSeconds = counter?.totalWorkSeconds,
         unsettledRecordCount = counter?.incompleteRecordCount ?: 0

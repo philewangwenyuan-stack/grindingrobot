@@ -1766,7 +1766,11 @@ class SlLinkManager @Inject constructor(
                     remainTimeS = report.remainingTimeS,
                     currentRegionId = report.currentRegionId,
                     currentRegionRepeatIndex = report.currentRegionRepeatIndex,
-                    currentRegionRepeatTotal = report.currentRegionRepeatTotal
+                    currentRegionRepeatTotal = report.currentRegionRepeatTotal,
+                    coveredAreaM2 = report.coveredAreaM2.takeIf { report.hasCoveredAreaM2() && it.isFinite() && it >= 0.0 },
+                    coverageSegment = report.coverageSegment,
+                    coverageStartedAtMs = report.coverageStartedAtMs,
+                    coveragePartial = report.coveragePartial
                 )
             )
         } catch (e: Exception) {

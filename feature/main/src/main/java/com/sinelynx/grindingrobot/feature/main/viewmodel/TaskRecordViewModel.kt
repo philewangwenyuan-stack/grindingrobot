@@ -52,7 +52,8 @@ data class TaskRecordItem(
     val startTime: Long,
     val area: Float,
     val base64Image: String = "",
-    val regionRepeats: Map<String, Int> = emptyMap()
+    val regionRepeats: Map<String, Int> = emptyMap(),
+    val coveragePartial: Boolean = false
 )
 
 internal fun TaskExecutionHistoryRecordPayload.toTaskRecordItem(mapNames: Map<String, String>) =
@@ -63,7 +64,8 @@ internal fun TaskExecutionHistoryRecordPayload.toTaskRecordItem(mapNames: Map<St
         mapId = mapId,
         mapName = mapNames[mapId] ?: mapId.ifBlank { "未知地图" },
         startTime = startedAt.coerceIn(Long.MIN_VALUE / 1000L, Long.MAX_VALUE / 1000L) * 1000L,
-        area = executedAreaM2
+        area = executedAreaM2,
+        coveragePartial = this.coveragePartial
     )
 
 internal fun taskRecordDisplayName(

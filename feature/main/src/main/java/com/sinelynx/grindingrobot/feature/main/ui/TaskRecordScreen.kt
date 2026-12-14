@@ -343,7 +343,7 @@ private fun TaskRecordCard(
                         modifier = Modifier.size(12.dp)
                     )
                     Text(
-                        text = "${record.area.toInt()}m²",
+                        text = (if (record.coveragePartial) "≥" else "") + "%.2fm²".format(record.area),
                         fontSize = 14.sp,
                         color = Color(0xFF9DA3AF)
                     )

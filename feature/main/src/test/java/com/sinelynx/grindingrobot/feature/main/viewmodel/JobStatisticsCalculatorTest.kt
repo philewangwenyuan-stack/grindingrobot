@@ -59,6 +59,17 @@ class JobStatisticsCalculatorTest {
         id, map, "task", state, "", start, start + seconds, 10f, 5f, 1f, 1, state == "COMPLETED"
     )
 
+    @Test fun separateExecutionsSumOnceAndMidnightBelongsToStartMonth() {
+        val midnight = LocalDate.of(2026, 2, 1).atStartOfDay(zone).toEpochSecond()
+        val first = record("a", start = midnight - 10).copy(executedAreaM2 = 1.25f, coveragePartial = true)
+        val next = record("b", start = midnight + 30).copy(executedAreaM2 = 1.25f)
+        val result = calculateJobStatistics(query, listOf(first, first, next))
+        assertEquals(2.5f, result.totalArea, .0001f)
+        assertEquals(listOf(1.25f, 1.25f, 0f), result.tasks.first().areaChartData.map { it.value })
+        assertTrue(result.tasks.first().coveragePartial)
+        assertTrue(jobStatisticsCsv(result).contains("不完整覆盖"))
+    }
+
     @Test fun utcPickerDateUsesLocalDayBoundariesIncludingDst() {
         val day = LocalDate.of(2026, 3, 8)
         assertEquals(day, datePickerDate(datePickerMillis(day)))

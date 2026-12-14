@@ -135,8 +135,9 @@ fun JobStatisticsResultDialog(
                         MetricRow(
                             leftLabel = "任务次数",
                             leftValue = "${selectedTask?.taskCount ?: result.totalTaskCount}",
-                            rightLabel = "作业面积",
-                            rightValue = "${String.format("%.0f", selectedTask?.totalArea ?: result.totalArea)}m²"
+                            rightLabel = "去重覆盖面积",
+                            rightValue = (if (selectedTask?.coveragePartial == true) "≥" else "") +
+                                "%.2fm²".format(selectedTask?.totalArea ?: result.totalArea)
                         )
                         // 分隔线
                         Box(

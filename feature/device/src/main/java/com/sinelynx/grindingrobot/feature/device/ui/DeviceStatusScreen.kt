@@ -267,11 +267,11 @@ private fun TaskStatsCard(uiState: DeviceStatusUiState, modifier: Modifier = Mod
         }
         val hasTask = uiState.taskState != DeviceTaskUiState.IDLE
         TaskStatsPair(
-            "任务总面积", if (hasTask) uiState.totalTaskAreaText else "—",
-            "任务已磨面积", if (hasTask) uiState.doneTaskAreaText else "—"
+            "计划面积", if (hasTask) uiState.totalTaskAreaText else "—",
+            "去重覆盖面积", if (hasTask) uiState.doneTaskAreaText else "—"
         )
         TaskStatsPair(
-            "任务剩余面积", if (hasTask) uiState.remainTaskAreaText else "—",
+            "计划剩余面积", if (hasTask) uiState.remainTaskAreaText else "—",
             "当前任务剩余时间", if (hasTask) uiState.remainTimeText else "—",
             highlightLeft = true, highlightRight = true
         )

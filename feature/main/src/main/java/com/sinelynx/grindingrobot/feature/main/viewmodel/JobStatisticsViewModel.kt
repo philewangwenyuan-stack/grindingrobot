@@ -53,7 +53,8 @@ data class TaskStatisticsItem(
     val utilizationRate: Float,                   // 稼动率 (%)
     val areaChartData: List<ChartDataPoint>,      // 效率趋势（面积）
     val durationChartData: List<ChartDataPoint>,   // 时长分布
-    val invalidDurationCount: Int = 0
+    val invalidDurationCount: Int = 0,
+    val coveragePartial: Boolean = false
 )
 
 // 弹窗展示的完整统计结果

@@ -37,6 +37,7 @@ internal object TaskExecutionHistoryParser {
                 finishedAt = record.long("finished_at") ?: 0L,
                 plannedAreaM2 = record.float("planned_area_m2") ?: 0f,
                 executedAreaM2 = record.float("executed_area_m2") ?: 0f,
+                coveragePartial = record.primitive("coverage_partial")?.booleanOrNull ?: false,
                 progress = record.float("progress") ?: 0f,
                 pathVersion = record.int("path_version") ?: 0,
                 allCompleted = record.primitive("all_completed")?.booleanOrNull ?: false

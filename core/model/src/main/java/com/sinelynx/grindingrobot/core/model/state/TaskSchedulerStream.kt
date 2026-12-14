@@ -41,7 +41,11 @@ data class TaskStatusReportPayload(
     val remainTimeS: Float,
     val currentRegionId: String,
     val currentRegionRepeatIndex: Int,
-    val currentRegionRepeatTotal: Int
+    val currentRegionRepeatTotal: Int,
+    val coveredAreaM2: Double? = null,
+    val coverageSegment: Int = 0,
+    val coverageStartedAtMs: Long = 0L,
+    val coveragePartial: Boolean = false
 )
 
 data class TaskResultRegionPayload(
@@ -85,7 +89,8 @@ data class TaskExecutionHistoryRecordPayload(
     val progress: Float,
     val pathVersion: Int,
     val allCompleted: Boolean,
-    val taskName: String = ""
+    val taskName: String = "",
+    val coveragePartial: Boolean = false
 )
 
 /** Board-owned counters, stored independently of deletable execution records. */

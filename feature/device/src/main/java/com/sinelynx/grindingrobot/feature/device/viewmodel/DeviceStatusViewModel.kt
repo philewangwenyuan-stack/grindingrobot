@@ -178,6 +178,8 @@ class DeviceStatusViewModel @Inject constructor(
     private var trajectoryDiscLocalX: Float? = null
     private var trajectoryDiscLocalY: Float? = null
     private var lastTrajectoryReportAtMs = 0L
+    private var coverageStartedAtMs = 0L
+    private var coverageSegment = 0
     private var navigationWasConnected = false
     private var navigationConnectedAtMs = Long.MAX_VALUE
     private val navigationPauseTracker = NavigationPauseNoticeTracker()
@@ -324,11 +326,25 @@ class DeviceStatusViewModel @Inject constructor(
                 if (lastTrajectoryReportAtMs > 0L && receivedAt - lastTrajectoryReportAtMs > 3_000L) {
                     trajectoryAccumulator.breakContinuity()
                 }
-                val nextTrajectory = trajectoryAccumulator.accept(reportTaskId, taskState, payload.toPoseItem(),
+                if (payload.coverageStartedAtMs != coverageStartedAtMs) {
+                    trajectoryAccumulator.reset()
+                    coverageStartedAtMs = payload.coverageStartedAtMs
+                }
+                if (payload.coverageSegment != coverageSegment) {
+                    trajectoryAccumulator.breakContinuity()
+                    coverageSegment = payload.coverageSegment
+                }
+                // Keep showing the robot while the board has suspended painting.
+                val drawState = if (payload.coveredAreaM2 != null && taskState != DeviceTaskUiState.IDLE &&
+                    (coverageSegment == 0 || taskState != DeviceTaskUiState.RUNNING)
+                ) DeviceTaskUiState.READY else taskState
+                val nextTrajectory = trajectoryAccumulator.accept(reportTaskId, drawState, payload.toPoseItem(),
                     trajectoryDiscLocalX, trajectoryDiscLocalY)
                 lastTrajectoryReportAtMs = if (taskState == DeviceTaskUiState.IDLE) 0L else receivedAt
                 _uiState.update { current ->
-                    val doneTaskArea = payload.totalWorkArea - payload.remainWorkArea
+                    val doneTaskArea = payload.coveredAreaM2?.let {
+                        (if (payload.coveragePartial) "≥" else "") + String.format(Locale.US, "%.2fm²", it)
+                    } ?: formatAreaM2(payload.totalWorkArea - payload.remainWorkArea)
                     val taskChanged = reportTaskId.isNotBlank() && reportTaskId != current.currentTaskId
                     current.copy(
                         taskState = taskState,
@@ -342,7 +358,7 @@ class DeviceStatusViewModel @Inject constructor(
                         currentTaskId = payload.taskId,
                         navigationStatus = taskState.navigationLabel(),
                         totalTaskAreaText = formatAreaM2(payload.totalWorkArea),
-                        doneTaskAreaText = formatAreaM2(doneTaskArea),
+                        doneTaskAreaText = doneTaskArea,
                         remainTaskAreaText = formatAreaM2(payload.remainWorkArea),
                         remainTimeText = formatRemainTimeS(payload.remainTimeS),
                         mapImageBytes = if (taskChanged) null else current.mapImageBytes,
@@ -631,8 +647,8 @@ class DeviceStatusViewModel @Inject constructor(
         val incomplete = summary.unsettledRecordCount > 0
         _uiState.update {
             it.copy(
-                todayAreaText = String.format(Locale.US, "%.2fm²", summary.todayAreaM2),
-                totalAreaText = String.format(Locale.US, "%.2fm²", summary.totalAreaM2),
+                todayAreaText = (if (summary.todayPartial) "≥" else "") + String.format(Locale.US, "%.2fm²", summary.todayAreaM2),
+                totalAreaText = (if (summary.totalPartial) "≥" else "") + String.format(Locale.US, "%.2fm²", summary.totalAreaM2),
                 todayWorkTimeText = formatStatisticsDuration(summary.todayWorkSeconds, incomplete),
                 totalWorkTimeText = formatStatisticsDuration(summary.totalWorkSeconds, incomplete),
                 statisticsNotice = when {
