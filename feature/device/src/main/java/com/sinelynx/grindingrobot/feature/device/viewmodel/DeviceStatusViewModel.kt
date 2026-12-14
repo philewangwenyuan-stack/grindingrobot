@@ -53,7 +53,10 @@ data class DeviceStatusUiState(
     val localizationQualityAvailable: Boolean = false,
     val localizationQuality: Int = 0,
     val straightSpeedText: String = "0.0 m/s",
-    val grindRpmText: String = "0 rpm",
+    val grindRpmText: String = "—",
+    val grindFeedbackLabel: String = "回读",
+    val discSetpoint: Int? = null,
+    val discSummary: String = "",
     val configuredRunSpeed: Float? = null,
     val configuredDiscSpeedRpm: Int? = null,
     val runtimeSettings: TaskRuntimeSettingsPayload? = null,
@@ -202,7 +205,8 @@ class DeviceStatusViewModel @Inject constructor(
                 val received = appState.runtimeTaskState.value.receivedAtElapsedMs
                 if (received <= 0L || SystemClock.elapsedRealtime() - received > 3_000L) {
                     _uiState.update { it.copy(navRadarStatus = "状态过期", obstacleRadarStatus = "状态过期",
-                        localizationQualityAvailable = false) }
+                        localizationQualityAvailable = false, grindRpmText = "—",
+                        discSetpoint = null, discSummary = "") }
                 }
             }
         }
@@ -230,6 +234,27 @@ class DeviceStatusViewModel @Inject constructor(
                 navigationWasConnected = connected
                 val hasCurrentReport = connected && runtime.receivedAtElapsedMs >= navigationConnectedAtMs &&
                     SystemClock.elapsedRealtime() - runtime.receivedAtElapsedMs <= 3_000L
+                val validDisc = hasCurrentReport && runtime.discFeedbackValid != false
+                val mode = when (runtime.discControlMode) {
+                    "starting" -> "起转核验"
+                    "cover" -> "正常研磨"
+                    "uturn" -> "掉头"
+                    "transition" -> "连接行走"
+                    "repeat" -> "重复研磨"
+                    "restoring" -> "恢复转速"
+                    "stationary" -> "静止保护"
+                    "paused" -> "已暂停"
+                    "manual" -> "手动"
+                    "idle" -> "待机"
+                    "rpm_timeout" -> "起转超时"
+                    "feedback_missing" -> "测速失效"
+                    else -> ""
+                }
+                val discSummary = when {
+                    !hasCurrentReport || mode.isEmpty() -> ""
+                    !validDisc -> "$mode · 反馈无效"
+                    else -> "$mode · 目标 ${runtime.discTargetRpm ?: "—"} rpm · ${if (runtime.discEnabled) "已使能" else "未使能"}"
+                }
                 _uiState.update { current ->
                     current.copy(
                         navRadarStatus = if (!hasCurrentReport) "—" else navigationRadarLabel(
@@ -238,7 +263,10 @@ class DeviceStatusViewModel @Inject constructor(
                         ),
                         obstacleRadarStatus = if (!hasCurrentReport) "状态过期" else if (runtime.collisionImminent) "检测到障碍/数据异常" else "正常",
                         straightSpeedText = "${runtime.vehicleSpeedMps} m/s",
-                        grindRpmText = "${runtime.discSpeedRpm} rpm",
+                        grindRpmText = if (validDisc) "${runtime.discMeasuredRpm ?: runtime.discSpeedRpm} rpm" else "—",
+                        grindFeedbackLabel = if (runtime.discMeasuredRpm != null) "实测" else "回读",
+                        discSetpoint = runtime.discSetpointRpm.takeIf { hasCurrentReport },
+                        discSummary = discSummary,
                         localizationQualityAvailable = hasCurrentReport && runtime.localizationQualityAvailable,
                         localizationQuality = runtime.localizationQuality
                     )

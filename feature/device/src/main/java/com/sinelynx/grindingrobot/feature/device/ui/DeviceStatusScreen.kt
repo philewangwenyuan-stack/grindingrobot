@@ -212,15 +212,22 @@ private fun DeviceStatusContent(
             compactSpeedText(uiState.straightSpeedText), runtimeEditable, { onEditRuntime(TaskRuntimeField.RUN_SPEED) }
         )
         RuntimeSettingRow(
-            "研磨转速", (uiState.runtimeSettings?.discSpeedRpm ?: uiState.configuredDiscSpeedRpm)
+            "研磨转速", (uiState.discSetpoint ?: uiState.runtimeSettings?.discSpeedRpm ?: uiState.configuredDiscSpeedRpm)
                 ?.let { "$it rpm" },
-            uiState.grindRpmText, runtimeEditable, { onEditRuntime(TaskRuntimeField.DISC_RPM) }
+            uiState.grindRpmText, runtimeEditable, { onEditRuntime(TaskRuntimeField.DISC_RPM) },
+            uiState.grindFeedbackLabel
         )
+        if (uiState.discSummary.isNotEmpty()) {
+            SidebarText(uiState.discSummary, SidebarSecondaryColor)
+        }
     }
 }
 
 @Composable
-private fun RuntimeSettingRow(label: String, setpoint: String?, actual: String, enabled: Boolean, onClick: () -> Unit) {
+private fun RuntimeSettingRow(
+    label: String, setpoint: String?, actual: String, enabled: Boolean,
+    onClick: () -> Unit, feedbackLabel: String = "实际"
+) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -232,7 +239,7 @@ private fun RuntimeSettingRow(label: String, setpoint: String?, actual: String, 
             modifier = Modifier.weight(1f).clickable(enabled = enabled, onClick = onClick),
             color = if (enabled) Color(0xFF00A0E9) else Color(0xFFA8AFB9)
         )
-        SidebarText(text = "实际 ${sidebarDisplayValue(actual)}", color = SidebarSecondaryColor)
+        SidebarText(text = "$feedbackLabel ${sidebarDisplayValue(actual)}", color = SidebarSecondaryColor)
     }
 }
 

@@ -92,6 +92,11 @@ class AppState @Inject constructor(
         val localizationPauseLatched: Boolean? = null,
         val localizationStatusReason: String = "",
         val localizationPoseAvailable: Boolean = false,
+        val discSetpointRpm: Int? = null,
+        val discTargetRpm: Int? = null,
+        val discMeasuredRpm: Int? = null,
+        val discControlMode: String = "",
+        val discFeedbackValid: Boolean? = null,
         val receivedAtElapsedMs: Long = 0L
     )
 
@@ -419,7 +424,12 @@ class AppState @Inject constructor(
         localizationReady: Boolean? = null,
         localizationPauseLatched: Boolean? = null,
         localizationStatusReason: String = "",
-        localizationPoseAvailable: Boolean = false
+        localizationPoseAvailable: Boolean = false,
+        discSetpointRpm: Int? = null,
+        discTargetRpm: Int? = null,
+        discMeasuredRpm: Int? = null,
+        discControlMode: String = "",
+        discFeedbackValid: Boolean? = null
     ) {
         val taskStarted = discEnabled || workMode == 2 || workMode == 3
         _runtimeTaskState.value = RuntimeTaskState(
@@ -429,6 +439,11 @@ class AppState @Inject constructor(
             rightWheelSpeedMps = rightWheelSpeedMps,
             discSpeedRpm = discSpeedRpm,
             discEnabled = discEnabled,
+            discSetpointRpm = discSetpointRpm,
+            discTargetRpm = discTargetRpm,
+            discMeasuredRpm = discMeasuredRpm,
+            discControlMode = discControlMode,
+            discFeedbackValid = discFeedbackValid,
             localizationQualityAvailable = localizationQualityAvailable,
             localizationQuality = localizationQuality,
             radarSystemStatusAvailable = radarSystemStatusAvailable,

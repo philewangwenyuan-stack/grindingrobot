@@ -1936,6 +1936,15 @@ class SlLinkManager @Inject constructor(
                 rightWheelSpeedMps = report.rightWheelSpeed,
                 discSpeedRpm = report.discSpeedRpm,
                 discEnabled = report.discEnabled,
+                discSetpointRpm = report.discSetpointRpm.takeIf { report.hasDiscSetpointRpm() },
+                discTargetRpm = report.discTargetRpm.takeIf { report.hasDiscTargetRpm() },
+                discMeasuredRpm = report.discMeasuredRpm.takeIf { report.hasDiscMeasuredRpm() },
+                discControlMode = report.discControlMode,
+                discFeedbackValid = when {
+                    report.hasDiscFeedbackValid() -> report.discFeedbackValid
+                    report.hasChassisConnected() -> report.chassisConnected
+                    else -> null
+                },
                 localizationQualityAvailable = report.localizationQualityAvailable,
                 localizationQuality = report.localizationQuality,
                 radarSystemStatusAvailable = report.radarSystemStatusAvailable,

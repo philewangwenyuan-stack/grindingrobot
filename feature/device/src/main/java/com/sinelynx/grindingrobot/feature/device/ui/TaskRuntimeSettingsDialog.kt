@@ -90,7 +90,12 @@ internal fun TaskRuntimeSettingsDialog(
                     verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("仅本次任务生效，任务结束后恢复原设置。", fontSize = 20.sp,
                         lineHeight = 28.sp, color = muted, textAlign = TextAlign.Center)
-                    Text("实际：${if (field == TaskRuntimeField.RUN_SPEED) state.straightSpeedText else state.grindRpmText}")
+                    if (field == TaskRuntimeField.RUN_SPEED) {
+                        Text("实际：${state.straightSpeedText}")
+                    } else {
+                        Text("${state.grindFeedbackLabel}：${state.grindRpmText}")
+                        if (state.discSummary.isNotEmpty()) Text(state.discSummary, color = navy)
+                    }
                     when {
                         state.runtimeLoading -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                             CircularProgressIndicator(modifier = Modifier.width(24.dp))
